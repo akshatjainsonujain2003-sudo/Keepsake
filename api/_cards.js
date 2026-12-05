@@ -10,6 +10,9 @@
 // pcode:<CODE>  gets one extra field when a card is cancelled: void = true (and locked = true, so it can't be activated)
 const db = require("./_db");
 const pp = require("./_prepaid");
+const T = require("./_cardtpl");
+// The ₹99 memory card designs are built in (api/_cardtpl.js): a print run of one makes codes that open only that design.
+const builtIn = d => ({ id: d.id, name: d.name, tier: "card", builtIn: true, qrSize: 0, note: "", front: "", back: "", active: true, created: 0, img: "/assets/t-" + d.id + ".webp" });
 
 const STAGES = { printing: "At the printer", stock: "In stock", shop: "With a shop", sold: "Sold directly" };
 const TIERS = { site: "Love-story website", card: "Memory card" };
@@ -33,7 +36,7 @@ async function mgetj(keys) {
 // ---------- designs ----------
 async function designs() {
   const ids = await db.cmd("ZRANGE", "cdesigns", 0, -1, "REV");
-  return (await mgetj(ids.map(i => "cdesign:" + i))).filter(Boolean);
+  return T.DESIGNS.map(builtIn).concat((await mgetj(ids.map(i => "cdesign:" + i))).filter(Boolean));
 }
 async function saveDesign(b) {
   const name = text(b.name, 40); if (name.length < 2) return { error: "Give the design a name." };
@@ -49,12 +52,12 @@ async function saveDesign(b) {
 
 // ---------- print runs ----------
 async function createRun(b) {
-  const d = idOk(b.design) ? await db.getj("cdesign:" + b.design) : null;
+  const d = T.has(b.design) ? builtIn(T.get(b.design)) : idOk(b.design) ? await db.getj("cdesign:" + b.design) : null;
   if (!d) return { error: "Choose a card design first." };
   if (d.active === false) return { error: "This design is archived. Bring it back before printing more." };
-  const x = await pp.createBatch({ count: b.count, tier: d.tier, shop: "Cards · " + d.name, note: text(b.note, 120) });
+  const x = await pp.createBatch({ count: b.count, tier: d.tier, shop: "Cards · " + d.name, note: text(b.note, 120), ...(d.builtIn ? { design: d.id } : {}) });
   if (x.error) return { error: x.error };
-  const run = { id: x.batch.id, design: d.id, name: d.name, tier: d.tier, count: x.batch.count, note: text(b.note, 120), created: x.batch.created };
+  const run = { id: x.batch.id, design: d.id, name: d.name, tier: d.tier, count: x.batch.count, note: text(b.note, 120), created: x.batch.created, ...(d.builtIn ? { builtIn: true } : {}) };
   await db.setj("crun:" + run.id, run);
   await db.cmd("ZADD", "cruns", run.created, run.id);
   return { run };
@@ -154,7 +157,9 @@ async function handle(b) {
     case "cards-summary": return summary();
     case "cards-design-save": return saveDesign(b);
     case "cards-run-create": return createRun(b);
-    case "cards-run": { const x = await runCards(b.id); return x ? { ...x, tally: tally(x.cards), stages: STAGES } : { status: 404, error: "Print run not found." }; }
+    case "cards-run": { const x = await runCards(b.id); if (!x) return { status: 404, error: "Print run not found." };
+      const dz = x.run.builtIn ? T.get(x.run.design) : null;
+      return { ...x, tally: tally(x.cards), stages: STAGES, ...(dz ? { print: { ...dz, img: "/assets/cards99/" + dz.id + ".jpg" } } : {}) }; }
     case "cards-move": return move(b);
     case "cards-find": return lookup(b.q);
     case "cards-void": return setVoid(b.q, b.on !== false);

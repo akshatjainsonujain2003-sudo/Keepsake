@@ -49,6 +49,10 @@
       "destination": "/api/qr?code=:code"
     },
     {
+      "source": "/K/:code",
+      "destination": "/api/qr?code=:code"
+    },
+    {
       "source": "/c/:id",
       "destination": "/studio"
     },

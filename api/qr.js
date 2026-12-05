@@ -29,7 +29,8 @@ module.exports = async (req, res) => {
         if (!rec) return db.reply(res, 404, { error: "That code isn't valid." });
         let sp = "";
         if (rec.tier === "biz" && rec.status === "new") { const bt = await db.getj("pbatch:" + rec.batch); if (bt && bt.sp) sp = bt.sp; }
-        return db.reply(res, 200, { code: rec.code, tier: rec.tier, status: rec.status, locked: !!rec.locked, ...(sp ? { sp } : {}) });
+        const dz = rec.design ? require("./_cardtpl").get(rec.design) : null;
+        return db.reply(res, 200, { code: rec.code, tier: rec.tier, status: rec.status, locked: !!rec.locked, ...(sp ? { sp } : {}), ...(dz ? { design: dz.id, designName: dz.name } : {}) });
       }
       if (!rec) return page(res, 404, "This code isn't valid", "Please check the card, or message us and we'll sort it out.");
       if (rec.status === "claimed" && rec.memory) { res.setHeader("Cache-Control", "no-store"); return res.redirect(302, pp.urlFor(rec.kind, rec.memory)); }
