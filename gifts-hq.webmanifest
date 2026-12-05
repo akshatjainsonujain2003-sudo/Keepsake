@@ -1,0 +1,16 @@
+{
+  "name": "Keepsake Gifts HQ",
+  "short_name": "Gifts HQ",
+  "description": "Orders, customers, keepsakes and printed cards for Keepsake gifts.",
+  "id": "/gifts-hq",
+  "start_url": "/gifts-hq",
+  "scope": "/gifts-hq",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3D0A19",
+  "theme_color": "#3D0A19",
+  "icons": [
+    { "src": "/assets/gifts-hq-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/gifts-hq-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

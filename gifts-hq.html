@@ -4,7 +4,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Gifts HQ · Keepsake</title>
 <meta name="theme-color" content="#3D0A19">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/gifts-hq-192.png">
+<link rel="manifest" href="/gifts-hq.webmanifest"><link rel="apple-touch-icon" href="/assets/gifts-hq-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gifts HQ">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap">
 <style>
@@ -145,6 +147,7 @@ td:last-child,th:last-child{padding-right:0}
 .dt span{display:block;padding:10px 12px 12px}.dt b{display:block;font:700 15.5px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em}.dt small{color:var(--mu);font-size:12.5px}
 .runimg{float:right;width:64px;margin:0 0 8px 12px;border-radius:10px;border:1px solid var(--ln)}
 .thumb{float:right;width:58px;margin:0 0 6px 12px;border-radius:9px;border:1px solid var(--ln)}
+.inst{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 14px;border-radius:18px;background:var(--bu);color:var(--deep)}.inst img{width:40px;height:40px;border-radius:10px;flex:none}.inst span{flex:1;font-size:14px;line-height:1.35}.inst b{display:block;font-size:15px}.inst .bt{background:var(--deep)}.inst .x{border:0;background:none;color:var(--deep);font-size:22px;line-height:1;padding:4px;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:calc(var(--sa) + 92px);z-index:40;translate:-50% 0;max-width:calc(100% - 32px);padding:11px 18px;border-radius:99px;background:var(--deep);color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 14px 30px -14px #3D0A19;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -256,6 +259,23 @@ td:last-child,th:last-child{padding-right:0}
   function list(rows,fn,key,emptyHtml){var n=F[key]||30;if(!rows.length)return emptyHtml;return rows.slice(0,n).map(fn).join("")+(rows.length>n?'<button class="bt gh more" data-more="'+key+'">Show more ('+(rows.length-n)+' left)</button>':"")}
   function bindMore(redraw){$$("[data-more]").forEach(function(b){b.onclick=function(){F[b.dataset.more]=(F[b.dataset.more]||30)+50;redraw()}})}
 
+  // ---------- install as an app ----------
+  var PROMPT=null,standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("/gifts-hq-sw.js",{scope:"/gifts-hq"}).catch(function(){});
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();PROMPT=e;if(D&&/^#?(home)?$/.test(location.hash))home()});
+  window.addEventListener("appinstalled",function(){PROMPT=null;standalone=true;toast("Gifts HQ is on your home screen");if(D&&/^#?(home)?$/.test(location.hash))home()});
+  function hidden(){try{return localStorage.getItem("ks-ghq-inst")==="no"}catch(e){return false}}
+  function installBox(){
+    if(standalone||hidden())return "";
+    if(PROMPT)return '<div class="inst"><img src="/assets/gifts-hq-192.png" alt=""><span><b>Get Gifts HQ as an app</b>Opens from your home screen, full screen.</span><button class="bt sm" id="ins">Install</button><button class="x" id="insx" aria-label="Hide">×</button></div>';
+    if(ios)return '<div class="inst"><img src="/assets/gifts-hq-192.png" alt=""><span><b>Get Gifts HQ as an app</b>In Safari, tap Share, then “Add to Home Screen”.</span><button class="x" id="insx" aria-label="Hide">×</button></div>';
+    return "";
+  }
+  function bindInstall(){
+    if($("#ins"))$("#ins").onclick=async function(){var p=PROMPT;if(!p)return;p.prompt();var r=await p.userChoice.catch(function(){return {}});PROMPT=null;if(r.outcome!=="accepted")toast("You can install it later from the browser menu");home()};
+    if($("#insx"))$("#insx").onclick=function(){try{localStorage.setItem("ks-ghq-inst","no")}catch(e){}this.parentNode.remove()};
+  }
+
   // ---------- today ----------
   function home(){
     var s=D.summary||{},days=s.days||[],mx=Math.max.apply(null,days.map(function(d){return d.v}).concat(1)),ps=D.pages||[];
@@ -266,7 +286,7 @@ td:last-child,th:last-child{padding-right:0}
     var drafts=ps.filter(function(p){return !p.live&&p.updated>Date.now()-3*864e5}).length;
     if(drafts)todo.push(["#gifts/draft",drafts,"Keepsakes made but not paid","Made in the last 3 days. A nudge can turn them into orders"]);
     var t=CS&&CS.total;
-    V.innerHTML=bar()+
+    V.innerHTML=installBox()+bar()+
       '<div class="card hero"><div class="lab">Today</div><div class="big">'+money(s.today&&s.today.rev)+'<small>'+((s.today&&s.today.n)||0)+" order"+(((s.today&&s.today.n)||0)===1?"":"s")+'</small></div>'+
       '<div class="hs"><span><b>'+money(s.week&&s.week.rev)+'</b>Last 7 days</span><span><b>'+money(s.month&&s.month.rev)+'</b>Last 30 days</span></div>'+
       '<div class="chart" role="img" aria-label="Sales per day, last 30 days">'+days.map(function(d){return '<i class="'+(d.v?"on":"")+'" style="height:'+Math.max(3,d.v/mx*100)+'%" title="'+esc(d.d)+": "+money(d.v)+" · "+d.n+'"></i>'}).join("")+'</div><div class="ax"><span>30 days ago</span><span>Today</span></div></div>'+
@@ -280,7 +300,7 @@ td:last-child,th:last-child{padding-right:0}
         '<p style="margin:2px 0 0;color:var(--mu);font-size:13.5px">'+((s.referral&&s.referral.n)||0)+" order"+(((s.referral&&s.referral.n)||0)===1?"":"s")+" came with a creator code or coupon ("+money(s.referral&&s.referral.rev)+').</p></div></div>'+
       '<h2 class="sub">Latest orders</h2>'+((D.orders||[]).slice(0,6).map(orderRow).join("")||'<div class="card empty"><b>No orders yet</b>Paid website and card orders show up here.</div>')+
       ((D.orders||[]).length>6?'<a class="bt gh w" href="#orders">All orders</a>':"");
-    bindBar();
+    bindBar();bindInstall();
   }
 
   // ---------- search: one box for every problem ----------
