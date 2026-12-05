@@ -117,6 +117,8 @@ module.exports = async (req, res) => {
     }
     // Physical gift cards (/card-hq): designs, print runs, stock and card lookup
     if (typeof b.action === "string" && b.action.startsWith("cards-")) { const r = await require("./_cards").handle(b); return db.reply(res, r.status || (r.error ? 400 : 200), r); }
+    // Gifts HQ (/gifts-hq): one keepsake's details, fixes, customer sign-in links and checking an unfinished payment
+    if (typeof b.action === "string" && b.action.startsWith("gifts-")) { const r = await require("./_giftfix").handle(b); return db.reply(res, r.status || (r.error ? 400 : 200), r); }
     // Coupon generator
     if (b.action === "coupon-create") { const x = await ref.createCoupons(b); if (x.error) return db.reply(res, 400, { error: x.error }); return db.reply(res, 200, { batch: x.batch }); }
     if (b.action === "coupons") return db.reply(res, 200, { batches: await ref.couponBatches() });

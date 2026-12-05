@@ -62,7 +62,7 @@ body{margin:0;background:#EFE3E4;color:#4A0D1F;font:400 15px/1.5 "DM Sans",syste
   var q=new URLSearchParams(location.search),id=q.get("run"),key="";try{key=localStorage.getItem("ks-hq-key")||""}catch(e){}
   var T=document.getElementById("title"),st=document.getElementById("st"),base="https://getkeepsake.in";
   var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-  if(!key){T.innerHTML='Please log in<small><a style="color:#FFE08A" href="/card-hq">Open Card HQ</a> first, then come back to this page.</small>';return}
+  if(!key){T.innerHTML='Please log in<small><a style="color:#FFE08A" href="/gifts-hq#cards">Open Gifts HQ</a> first, then come back to this page.</small>';return}
   var r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":key},body:JSON.stringify({action:"cards-run",id:id})});
   var j=await r.json().catch(function(){return {}});
   if(!r.ok){T.textContent=j.error||"Could not load this print run.";return}

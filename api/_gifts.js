@@ -15,17 +15,36 @@ function buildSummary(os){
  const referred=os.filter(o=>o.ref),owners=new Set(os.map(o=>o.owner).filter(Boolean));
  return{today:{n:since(today).length,rev:rev(since(today))},week:{n:since(today-6*DAY).length,rev:rev(since(today-6*DAY))},month:{n:since(today-29*DAY).length,rev:rev(since(today-29*DAY))},all:{n:os.length,rev:rev(os),limited:os.length>=4000},mix,days,customers:owners.size,referral:{n:referred.length,rev:rev(referred)},unattributed:{n:os.length-referred.length,rev:rev(os.filter(o=>!o.ref))},recent:os.slice(0,8)};
 }
-async function pages(){
- const keys=(await scan("customer-memory:*")).filter(k=>/^customer-memory:[a-z0-9]{8,16}$/i.test(k)),ms=await mget(keys),keep=keys.map((k,i)=>ms[i]&&(ms[i].kind==="site"||ms[i].kind==="card"));
- const ids=keys.filter((k,i)=>keep[i]).map(k=>k.slice(16)),rows=ms.filter((m,i)=>keep[i]),views=await db.cmd("MGET",...(ids.length?ids.map(id=>"customer-memory-views:"+id):["-"]));
- const owners=[...new Set(rows.map(m=>m.owner).filter(Boolean))],us=await mget(owners.map(id=>"customer:"+id)),U=Object.fromEntries(owners.map((id,i)=>[id,us[i]||{}]));
- return ids.map((id,i)=>{const m=rows[i],u=U[m.owner]||{};return{id,kind:m.kind,title:m.title||"Untitled keepsake",owner_id:m.owner||"",owner:{name:u.name||m.ownerName||"",email:u.email||"",phone:u.phone||""},created:+m.created||0,updated:+m.updated||+m.created||0,views:+views[i]||0,live:m.paid!==false,plan:m.plan||"",url:(m.kind==="site"?"/s/":"/m/")+id};}).sort((a,b)=>b.updated-a.updated);
+// One pass over every saved keepsake: gift rows (websites and cards) plus the owners of business pages, so shop owners stay out of the customer list.
+async function scanMemories(){
+ const keys=(await scan("customer-memory:*")).filter(k=>/^customer-memory:[a-z0-9]{8,16}$/i.test(k)),ms=await mget(keys),biz=new Set(),gift=[];
+ keys.forEach((k,i)=>{const m=ms[i];if(!m)return;if(m.kind==="biz"){if(m.owner)biz.add(m.owner);return;}if(m.kind==="site"||m.kind==="card")gift.push([k.slice(16),m]);});
+ return{gift,biz};
 }
-async function people(os,ps){
+async function pagesFrom(gift){
+ const ids=gift.map(x=>x[0]),rows=gift.map(x=>x[1]),views=await db.cmd("MGET",...(ids.length?ids.map(id=>"customer-memory-views:"+id):["-"]));
+ const owners=[...new Set(rows.map(m=>m.owner).filter(Boolean))],us=await mget(owners.map(id=>"customer:"+id)),U=Object.fromEntries(owners.map((id,i)=>[id,us[i]||{}]));
+ return ids.map((id,i)=>{const m=rows[i],u=U[m.owner]||{};return{id,kind:m.kind,title:m.title||"Untitled keepsake",owner_id:m.owner||"",owner:{name:u.name||m.ownerName||"",email:u.email||"",phone:u.phone||""},created:+m.created||0,updated:+m.updated||+m.created||0,views:+views[i]||0,live:m.paid!==false,plan:m.plan||"",design:m.design||"",locked:!!m.lock,prepaid:m.prepaid||"",url:(m.kind==="site"?"/s/":"/m/")+id};}).sort((a,b)=>b.updated-a.updated);
+}
+async function pages(){return pagesFrom((await scanMemories()).gift);}
+// Gift customers: everyone with a keepsake or a gift order, plus new sign-ups who haven't made anything yet. Shop owners (business pages only) are left out.
+async function people(os,ps,biz){
+ if(!os)os=await orders();if(!ps||!biz){const s=await scanMemories();ps=ps||await pagesFrom(s.gift);biz=biz||s.biz;}
  const keys=(await scan("customer:*")).filter(k=>/^customer:[a-f0-9]{16,128}$/.test(k)),us=await mget(keys),spend={},count={};
  for(const o of os){if(o.owner){spend[o.owner]=(spend[o.owner]||0)+(+o.amount||0);count[o.owner]=(count[o.owner]||0)+1;}}
- return keys.map((k,i)=>{const u=us[i];if(!u)return null;const id=k.slice(9),mine=ps.filter(p=>p.owner_id===id);if(!mine.length&&!spend[id])return null;return{id,name:u.name||"",email:u.email||"",phone:u.phone||"",created:+u.created||0,spent:spend[id]||0,orders:count[id]||0,pages:mine.length,live:mine.filter(p=>p.live).length};}).filter(Boolean).sort((a,b)=>b.created-a.created);
+ return keys.map((k,i)=>{const u=us[i];if(!u)return null;const id=k.slice(9),mine=ps.filter(p=>p.owner_id===id);if(!mine.length&&!spend[id]&&biz.has(id))return null;return{id,name:u.name||"",email:u.email||"",phone:u.phone||"",created:+u.created||0,lastLogin:+u.lastLogin||0,logins:+u.logins||0,spent:spend[id]||0,orders:count[id]||0,pages:mine.length,live:mine.filter(p=>p.live).length};}).filter(Boolean).sort((a,b)=>b.created-a.created);
 }
-async function data(){const [os,ps]=await Promise.all([orders(),pages()]);const us=await people(os,ps);return{summary:buildSummary(os),orders:os,pages:ps,people:us};}
+// Sign-ins and sign-ups, newest first (kept since this was added; see customer-auth.js).
+async function logins(ids){const rows=(await db.cmd("LRANGE","gift-logins",0,299)||[]).map(x=>{try{return JSON.parse(x);}catch(e){return null;}}).filter(Boolean);return ids?rows.filter(r=>ids.has(r.id)):rows;}
+// Payments that were started for a gift but never finished (the last 7 days). The order record expires after 30 days.
+async function pending(ps){
+ const keys=(await scan("order:*",8000)).filter(k=>/^order:order_\w+$/.test(k)),os=await mget(keys),live=new Set(ps.filter(p=>p.live).map(p=>p.id)),since=Date.now()-7*DAY;
+ return keys.map((k,i)=>os[i]&&{id:k.slice(6),...os[i]}).filter(o=>o&&isGift(o)&&o.status!=="paid"&&(+o.created||0)>=since).map(o=>({id:o.id,memory:o.memory,title:o.title||"",kind:o.kind,plan:o.plan,owner:o.owner||"",name:o.name||"",email:o.email||"",phone:o.phone||"",amount:+o.amount||0,ref:o.ref||"",created:+o.created||0,nowLive:live.has(o.memory)})).sort((a,b)=>b.created-a.created);
+}
+async function data(){
+ const [os,mem]=await Promise.all([orders(),scanMemories()]),ps=await pagesFrom(mem.gift),us=await people(os,ps,mem.biz);
+ const [lg,pd]=await Promise.all([logins(new Set(us.map(u=>u.id))),pending(ps)]);
+ return{summary:buildSummary(os),orders:os,pages:ps,people:us,logins:lg,pending:pd};
+}
 async function summary(){return buildSummary(await orders());}
-module.exports={summary,orders,pages,people,data};
+module.exports={summary,orders,pages,people,logins,pending,data};
