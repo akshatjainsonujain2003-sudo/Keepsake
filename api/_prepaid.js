@@ -21,19 +21,22 @@ const same = (a, b) => { const x = Buffer.from(String(a || "")), y = Buffer.from
 
 async function get(code) { code = norm(code); return valid(code) ? await db.getj("pcode:" + code) : null; }
 
-async function createBatch({ count, tier, shop, note, comm, phone, sp }) {
+async function createBatch({ count, tier, shop, note, comm, phone, sp, design }) {
   count = Math.round(+count); if (!(count >= 1 && count <= 200)) return { error: "Make between 1 and 200 codes at a time." };
   if (!TIERS[tier]) return { error: "Choose card, website or business codes." };
+  // A printed memory card opens only its own design (see api/_cardtpl.js).
+  design = design ? String(design) : "";
+  if (design && (tier !== "card" || !require("./_cardtpl").has(design))) return { error: "That card design isn't available." };
   const id = db.rid(8), created = Date.now(), codes = [], pins = new Set();
   while (codes.length < count) {
     const code = newCode();
     let pin = newPin(); while (pins.has(pin)) pin = newPin(); // every card in a batch has a different PIN
-    const rec = { code, pin, tier, batch: id, status: "new", fails: 0, created };
+    const rec = { code, pin, tier, batch: id, status: "new", fails: 0, created, ...(design ? { design } : {}) };
     if ((await db.cmd("SET", "pcode:" + code, JSON.stringify(rec), "NX")) === "OK") codes.push(code);
   }
   comm = Math.max(0, Math.min(5000, Math.round(+comm || 0)));
   const batch = { id, shop: String(shop || "").slice(0, 60) || "Direct", tier, count, note: String(note || "").slice(0, 120), created, codes,
-    comm, phone: String(phone || "").replace(/[^\d+ ]/g, "").slice(0, 16), key: db.rid(12), paidOut: 0, payouts: [], ...(sp ? { sp } : {}) };
+    comm, phone: String(phone || "").replace(/[^\d+ ]/g, "").slice(0, 16), key: db.rid(12), paidOut: 0, payouts: [], ...(sp ? { sp } : {}), ...(design ? { design } : {}) };
   await db.setj("pbatch:" + id, batch);
   await db.cmd("ZADD", "pbatches", created, id);
   return { batch };
@@ -123,6 +126,7 @@ async function claim({ code, pin, id, user, ip }) {
     if (!fresh || fresh.status !== "new") return { status: 409, error: "This code has already been used." };
     const now = Date.now();
     memory.paid = true; memory.prepaid = code; memory.term = "life"; delete memory.expiresAt;
+    if (fresh.design && kind === "card") { const T = require("./_cardtpl"); memory.design = fresh.design; memory.data = T.fix(memory.data, fresh.design); }
     memory.plan = memory.plan || "digital"; memory.activatedAt = memory.activatedAt || now;
     await db.setj(mk, memory);
     Object.assign(fresh, { status: "claimed", memory: id, kind, owner: user.id, claimedAt: now });

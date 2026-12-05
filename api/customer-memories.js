@@ -64,7 +64,7 @@ module.exports = async (req, res) => {
       // Cards saved before payments existed have no "paid" field and stay active.
       const active = memory.paid !== false;
       const viewer = await auth.currentUser(req), isOwner = !!viewer && viewer.id === memory.owner;
-      const kind = kindOf(memory.kind), base = { id, kind, created: memory.created, locked: !!memory.lock };
+      const kind = kindOf(memory.kind), base = { id, kind, created: memory.created, locked: !!memory.lock, ...(isOwner && memory.design ? { design: memory.design } : {}) };
       if (!active) {
         if (!isOwner) return db.reply(res, 402, { error: "This keepsake isn't active yet.", inactive: true });
         return db.reply(res, 200, { ...base, ...ownerLock(memory), data: memory.data, title: memory.title, active: false, owner: true });
@@ -121,7 +121,8 @@ module.exports = async (req, res) => {
       const kind = kindOf(memory.kind);
       if (!validData(data, kind) || tooBig(data, kind, memory)) return db.reply(res, 400, { error: kind === "biz" && !bigPage(memory) && JSON.stringify(data || {}).length > MAX.biz ? "Your page is too big. Add the Online store to list all your products." : "This memory is empty or too large." });
       const lockErr = setLock(memory, b); if (lockErr) return db.reply(res, 400, { error: lockErr });
-      memory.data = data; memory.title = clip(data.t || "Our Memories", 80) || "Our Memories"; memory.updated = Date.now();
+      // A card made from a printed code keeps that card's design.
+      memory.data = memory.design && kind === "card" ? require("./_cardtpl").fix(data, memory.design) : data; memory.title = clip(data.t || "Our Memories", 80) || "Our Memories"; memory.updated = Date.now();
       await db.setj(key, memory);
       // A live shop page changed: tell Bing and the other IndexNow engines (at most once an hour per page).
       if (kind === "biz" && memory.paid !== false) await require("./_shopseo").ping(id, memory);
