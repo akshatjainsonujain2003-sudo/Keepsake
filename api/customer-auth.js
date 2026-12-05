@@ -27,6 +27,10 @@ function setSessionCookie(res, token, maxAge) {
 function clearSessionCookie(res) {
   res.setHeader("Set-Cookie", `${cookieName}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
 }
+// Sign-in log for the owner's Gifts HQ (best effort: a failure here never blocks a sign-in).
+async function track(id, how) {
+  try { await db.cmd("LPUSH", "gift-logins", JSON.stringify({ id, how, at: Date.now() })); await db.cmd("LTRIM", "gift-logins", 0, 499); } catch (e) {}
+}
 async function currentUser(req) {
   const token = readCookie(req, cookieName);
   if (!token || token.length < 40) return null;
@@ -127,7 +131,7 @@ module.exports = async (req, res) => {
       }
       const salt = crypto.randomBytes(16).toString("hex");
       const derived = await scrypt(password, salt, 64);
-      const user = { name, email, phone, salt, passwordHash: derived.toString("hex"), created: Date.now() };
+      const user = { name, email, phone, salt, passwordHash: derived.toString("hex"), created: Date.now(), lastLogin: Date.now(), logins: 1 };
       const saved = await db.cmd("SET", "customer:" + id, JSON.stringify(user), "NX");
       if (saved !== "OK") return db.reply(res, 409, { error: "An account with this email already exists. Please log in." });
       if (phone) await db.setj("customer-phone:" + phone, id);
@@ -135,6 +139,7 @@ module.exports = async (req, res) => {
       const exp = Date.now() + SESSION_SECONDS * 1000;
       await db.setj("customer-session:" + hash(token), { id, exp }, "EX", SESSION_SECONDS);
       setSessionCookie(res, token, SESSION_SECONDS);
+      await track(id, "signup");
       return db.reply(res, 201, { ok: true, user: { id, name, email, phone, created: user.created } });
     }
     if (b.action === "login") {
@@ -160,6 +165,8 @@ module.exports = async (req, res) => {
       const exp = Date.now() + SESSION_SECONDS * 1000;
       await db.setj("customer-session:" + hash(token), { id, exp }, "EX", SESSION_SECONDS);
       setSessionCookie(res, token, SESSION_SECONDS);
+      try { user.lastLogin = Date.now(); user.logins = (+user.logins || 0) + 1; await db.setj("customer:" + id, user); } catch (e) {}
+      await track(id, "login");
       return db.reply(res, 200, { ok: true, user: { id, name: user.name, email: user.email, phone: user.phone || "", created: user.created } });
     }
     return db.reply(res, 400, { error: "Unknown account action." });

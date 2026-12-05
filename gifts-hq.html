@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Gifts HQ · Keepsake</title>
+<meta name="theme-color" content="#3D0A19">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap">
+<style>
+/* Gifts HQ: the owner's one app for the gifts side (websites, memory cards and printed cards).
+   Phone first: one column, a search bar on every screen, five bottom tabs. Same colours as the gifts site. */
+:root{--bg:#FFF1EF;--card:#FFFAF8;--ln:#F6CFD3;--ink:#4A0D1F;--mu:#7E4A57;--ch:#C8143F;--deep:#3D0A19;--bu:#FFE08A;--ro:#FF8FA3;--ok:#1F7A4D;--bad:#B3261E;
+  --sa:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.5 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ch)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ch);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:"Inter Tight","DM Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.1;margin:0}
+/* login */
+#login{min-height:100dvh;display:grid;place-items:center;padding:24px;color:#FFE9EC;background:radial-gradient(70% 45% at 50% 18%,#E0446Ccc,#0000 70%),linear-gradient(#8E0F31,#4A0D1F 70%,#3D0A19)}
+#login .bx{width:min(380px,100%);text-align:center}
+#login .lg{font:400 54px/1 Parisienne,cursive;color:#fff}
+#login h1{margin:10px 0 6px;font-size:26px;color:#fff}
+#login p{margin:0 0 22px;color:#FFD9DE}
+#login .in{background:#ffffff1f;border-color:#ffffff4d;color:#fff;text-align:center}
+#login .in::placeholder{color:#ffffff99}
+#login .bt{background:var(--bu);color:var(--deep)}
+#login .err{color:var(--bu)}
+/* controls */
+.in{width:100%;min-height:48px;padding:11px 14px;border-radius:14px;border:1px solid var(--ln);background:#fff;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
+.in:focus{border-color:var(--ch);box-shadow:0 0 0 4px #C8143F1f}
+textarea.in{min-height:76px;resize:vertical}
+label.f{display:block;margin:0 0 14px;font-size:13.5px;font-weight:600;color:var(--mu)}
+label.f .in{margin-top:6px;font-weight:400;color:var(--ink)}
+label.f small{display:block;margin-top:5px;font-weight:400}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--ch);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .12s,background .15s}
+.bt:hover{background:#A30F32}.bt:active{transform:scale(.98)}.bt[disabled]{opacity:.6;cursor:wait}
+.bt.w{width:100%}.bt.gh{background:#fff;color:var(--ch);border:1px solid #C8143F40}.bt.gh:hover{background:#FFE4E6}
+.bt.sm{min-height:40px;padding:0 15px;font-size:14px}
+.bt.dz{background:#fff;color:var(--bad);border:1px solid #B3261E55}.bt.dz:hover{background:#FDECEA}
+.err{color:var(--bad);min-height:1.4em;margin:10px 0 0;font-size:14px}
+/* shell */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(var(--st) + 10px) 16px 10px;background:#3D0A19f5;color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bar .lg{font:400 30px/1 Parisienne,cursive;color:#fff;text-decoration:none}
+.bar .tg{padding:4px 9px;border-radius:99px;background:var(--bu);color:var(--deep);font:700 11.5px/1 "DM Sans",sans-serif}
+.bar .sp{flex:1}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff14;color:#fff;display:grid;place-items:center;cursor:pointer}
+.ib svg{width:19px;height:19px}.ib.spin svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+main{max-width:760px;margin:0 auto;padding:14px 16px calc(var(--sa) + 104px)}
+.hd{margin:6px 0 16px}.hd h1{font-size:30px;color:var(--ch)}.hd p{margin:6px 0 0;color:var(--mu)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:8px 8px calc(var(--sa) + 8px);background:#FFFAF8f2;border-top:1px solid var(--ln);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+nav.tabs div{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:560px}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:5px 0;border-radius:14px;font-size:12px;font-weight:600;color:var(--mu);text-decoration:none}
+nav.tabs svg{width:23px;height:23px}
+nav.tabs a.on{color:var(--ch)}
+/* search */
+.sf{position:relative;margin:0 0 14px}
+.sf svg{position:absolute;left:15px;top:50%;width:19px;height:19px;translate:0 -50%;color:var(--mu);pointer-events:none}
+.sf .in{padding-left:44px;border-radius:999px;background:#fff}
+/* cards */
+.card{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:18px;margin:0 0 12px}
+.card h2{font-size:20px;margin:0 0 4px}.card h3{font-size:17px}
+.card>p{margin:0 0 14px;color:var(--mu);font-size:14.5px}
+.lab{font-size:12.5px;font-weight:600;color:var(--mu)}
+.hero{position:relative;overflow:hidden;color:#fff;border:0;background:radial-gradient(70% 90% at 100% 0%,#E0446Ccc,#0000 65%),linear-gradient(140deg,#8E0F31,#4A0D1F)}
+.hero .lab{color:#FFD9DE}
+.big{font:700 52px/1 "Inter Tight",sans-serif;letter-spacing:-.045em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.big small{font:500 15px "DM Sans",sans-serif;letter-spacing:0;color:#FFD9DE;margin-left:8px}
+.hs{display:flex;gap:22px;margin-top:12px;font-size:14px;color:#FFD9DE}.hs b{display:block;font:700 20px "Inter Tight",sans-serif;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.g4 .card{margin:0;padding:14px 16px}
+.g4 b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+.g4 small{color:var(--mu);font-size:12.5px}
+a.card{display:block;text-decoration:none;color:inherit}
+@media (min-width:620px){.g4{grid-template-columns:repeat(4,1fr)}}
+.chart{display:flex;align-items:flex-end;gap:3px;height:96px;margin-top:14px}
+.chart i{flex:1;min-height:3px;border-radius:5px 5px 2px 2px;background:#ffffff33}
+.chart i.on{background:linear-gradient(var(--bu),var(--ro))}
+.ax{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:#FFD9DE}
+.mix{margin:12px 0 0}.mix div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.mix span{color:var(--mu)}
+.trk{height:9px;border-radius:99px;background:#F6CFD3;overflow:hidden;margin:6px 0 12px}.trk i{display:block;height:100%;background:var(--ch);border-radius:99px}.trk.b i{background:var(--ro)}
+/* needs you */
+.todo{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--ln);text-decoration:none;color:inherit}
+.todo:first-of-type{border-top:0;padding-top:4px}
+.todo .n{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:var(--bu);color:var(--deep);font:700 17px "Inter Tight",sans-serif}
+.todo b{display:block}.todo small{display:block;color:var(--mu);font-size:13.5px}
+.todo .go{margin-left:auto;color:var(--ch);font-size:20px}
+.quick{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}
+.quick a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--ln);background:#fff;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
+/* segmented filter */
+.seg{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--ln);background:#fff;color:var(--mu);font-weight:600;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+/* list rows */
+.li{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;margin:0 0 9px;cursor:pointer;color:inherit;text-decoration:none;transition:border-color .15s}
+.li:hover{border-color:var(--ch)}
+.li .t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.li .t b{font:700 17px/1.25 "Inter Tight",sans-serif;letter-spacing:-.02em;min-width:0;overflow-wrap:anywhere}
+.li .t .amt{flex:none;font:700 17px "Inter Tight",sans-serif;color:var(--ch);font-variant-numeric:tabular-nums}
+.li .t small{flex:none;color:var(--mu);font-size:13px}
+.li p{margin:3px 0 0;color:var(--mu);font-size:13.5px;overflow-wrap:anywhere}
+.li .cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.more{display:block;width:100%;margin:4px 0 12px}
+.cnt{margin:-6px 0 10px;color:var(--mu);font-size:13.5px}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600;background:#FFE4E6;color:var(--ch);white-space:nowrap}
+.chip.ok,.chip.c-active{background:#DDF3E7;color:var(--ok)}.chip.gr,.chip.c-void{background:#ECE6E8;color:#5E5459}.chip.y,.chip.c-stock{background:#FFF3C9;color:#6B4E00}.chip.c-printing{background:#F3E4E6;color:var(--mu)}
+/* detail */
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0 0 6px;padding:0;border:0;background:none;color:var(--ch);font-weight:600;cursor:pointer;text-decoration:none}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:6px 0 0;font-size:14.5px}
+.kv dt{color:var(--mu)}.kv dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mono{font:600 14px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+.fix{padding:14px 0;border-top:1px solid var(--ln)}.fix:first-of-type{border-top:0;padding-top:2px}
+.fix h3{font-size:16px;margin:0 0 3px}.fix p{margin:0 0 10px;color:var(--mu);font-size:14px}
+.fix form{display:flex;gap:8px}.fix form .in{flex:1;min-width:0}
+.log{margin:0;padding:0;list-style:none;font-size:14px}.log li{padding:8px 0;border-top:1px solid var(--ln)}.log li:first-child{border-top:0}.log small{display:block;color:var(--mu)}
+.linkbox{margin-top:12px;padding:12px;border-radius:14px;background:#fff;border:1px dashed var(--ch);font:500 13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.sub{margin:22px 0 10px;font-size:18px}
+.empty{padding:26px 10px;text-align:center;color:var(--mu)}
+.empty b{display:block;font:700 19px "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
+/* tables (cards) */
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:600;color:var(--mu);text-align:right;padding:6px 6px 8px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{padding:10px 6px;border-top:1px solid var(--ln);text-align:right}
+td:last-child,th:last-child{padding-right:0}
+.tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.sbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#F6CFD3;margin:12px 0 8px}
+.sbar i{display:block}
+.s-printing{background:#D9B8BE}.s-stock{background:var(--bu)}.s-shop{background:var(--ro)}.s-sold{background:#E0446C}.s-active{background:var(--ok)}.s-void{background:#8B8086}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mu)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:9px;height:9px;border-radius:50%}
+.pin{font:700 26px ui-monospace,Menlo,monospace;letter-spacing:.18em}
+.dg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 18px}
+@media (min-width:620px){.dg{grid-template-columns:repeat(3,1fr)}}
+.dt{display:block;width:100%;padding:0;border:1px solid var(--ln);border-radius:18px;background:var(--card);overflow:hidden;text-align:left;cursor:pointer;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.dt:hover{border-color:var(--ch);transform:translateY(-2px)}
+.dt img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#f3e4e6}
+.dt span{display:block;padding:10px 12px 12px}.dt b{display:block;font:700 15.5px/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em}.dt small{color:var(--mu);font-size:12.5px}
+.runimg{float:right;width:64px;margin:0 0 8px 12px;border-radius:10px;border:1px solid var(--ln)}
+.thumb{float:right;width:58px;margin:0 0 6px 12px;border-radius:9px;border:1px solid var(--ln)}
+#toast{position:fixed;left:50%;bottom:calc(var(--sa) + 92px);z-index:40;translate:-50% 0;max-width:calc(100% - 32px);padding:11px 18px;border-radius:99px;background:var(--deep);color:#fff;font-weight:600;font-size:14.5px;box-shadow:0 14px 30px -14px #3D0A19;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+
+<div id="login">
+  <form class="bx" id="lf">
+    <div class="lg">Keepsake</div>
+    <h1>Gifts HQ</h1>
+    <p>Orders, customers, keepsakes and printed cards.</p>
+    <input class="in" id="lk" type="password" autocomplete="current-password" placeholder="Admin key" aria-label="Admin key" required>
+    <button class="bt w" style="margin-top:12px">Open Gifts HQ</button>
+    <div class="err" id="le" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="bar"><a class="lg" href="#home">Keepsake</a><span class="tg">Gifts HQ</span><span class="sp"></span>
+    <button class="ib" id="rf" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></button>
+    <button class="ib" id="lo" aria-label="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+  </header>
+  <main id="view" aria-live="polite"></main>
+  <nav class="tabs" aria-label="Sections"><div>
+    <a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V10M10 19V5M16 19v-7M21 19H3"/></svg>Today</a>
+    <a href="#orders" data-t="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-1 16H6zM9 8a3 3 0 0 0 6 0"/></svg>Orders</a>
+    <a href="#people" data-t="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg>Customers</a>
+    <a href="#gifts" data-t="gifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>Keepsakes</a>
+    <a href="#cards" data-t="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 15h4v4h-4z"/></svg>Cards</a>
+  </div></nav>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  var KK="ks-hq-key",KEY="";try{KEY=localStorage.getItem(KK)||""}catch(e){}
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},V=$("#view");
+  var D=null,CS=null,CODES=[],COUPONS=[],LEADS=[],F={};
+  var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  var money=function(n){return "₹"+Number(n||0).toLocaleString("en-IN")};
+  var dt=function(t){return t?new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"—"};
+  var when=function(t){if(!t)return "—";var s=(Date.now()-t)/1000;if(s<60)return "just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";if(s<7*86400)return Math.floor(s/86400)+" d ago";return dt(t)};
+  var digits=function(p){return String(p||"").replace(/\D/g,"")};
+  var wa=function(p,text){var d=digits(p);if(d.length===10)d="91"+d;return "https://wa.me/"+d+(text?"?text="+encodeURIComponent(text):"")};
+  var KIND={site:"Love-story website",card:"Memory card"};
+  var STG={printing:"At the printer",stock:"In stock",shop:"With a shop",sold:"Sold directly",active:"Activated",void:"Cancelled"},ORD=["printing","stock","shop","sold","active","void"];
+  var frame=function(o){return o.plan==="frameQr"||o.plan==="frameNfc"};
+  function what(o){var k=KIND[o.kind]||"Keepsake";if(frame(o))return o.upgrade?"Photo frame for a "+k.toLowerCase():k+" + photo frame";return k}
+  function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},2600)}
+  async function api(b){
+    var r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":KEY},body:JSON.stringify(b),cache:"no-store"});
+    var j=await r.json().catch(function(){return {}});
+    if(r.status===401||r.status===429){var e=new Error(j.error||"Wrong admin key.");e.auth=true;throw e}
+    if(!r.ok)throw new Error(j.error||"Something went wrong. Try again.");
+    return j;
+  }
+  function show(on){$("#login").hidden=on;$("#app").hidden=!on}
+
+  // ---------- data ----------
+  async function load(){
+    $("#rf").classList.add("spin");
+    try{
+      var r=await Promise.allSettled([api({action:"hq-gifts-data"}),api({action:"cards-summary"}),api({action:"codes"}),api({action:"coupons"}),api({action:"leads"})]);
+      if(r[0].status!=="fulfilled")throw r[0].reason;
+      D=r[0].value;CS=r[1].status==="fulfilled"?r[1].value:null;
+      CODES=r[2].status==="fulfilled"?(r[2].value.codes||[]).filter(function(c){return c.kind!=="coupon"}):[];
+      COUPONS=r[3].status==="fulfilled"?r[3].value.batches||[]:[];LEADS=r[4].status==="fulfilled"?r[4].value.leads||[]:[];
+      show(true);route();
+    }catch(e){if(e.auth){show(false);$("#le").textContent=KEY?e.message:""}else{show(true);V.innerHTML='<div class="card empty"><b>Could not load</b>'+esc(e.message)+'<div class="acts" style="justify-content:center"><button class="bt" onclick="location.reload()">Try again</button></div></div>'}}
+    finally{$("#rf").classList.remove("spin")}
+  }
+  $("#lf").onsubmit=function(e){e.preventDefault();KEY=$("#lk").value.trim();try{localStorage.setItem(KK,KEY)}catch(x){}$("#le").textContent="";load()};
+  $("#lo").onclick=function(){KEY="";try{localStorage.removeItem(KK)}catch(x){}$("#lk").value="";show(false)};
+  $("#rf").onclick=load;
+
+  // ---------- lookups ----------
+  var person=function(id){return (D.people||[]).filter(function(p){return p.id===id})[0]};
+  var page=function(id){return (D.pages||[]).filter(function(p){return p.id===id})[0]};
+  var order=function(id){return (D.orders||[]).filter(function(o){return o.id===id})[0]};
+  var toShip=function(){return (D.orders||[]).filter(function(o){return frame(o)&&o.ship!=="shipped"})};
+  var unpaid=function(){return (D.pending||[]).filter(function(o){return !o.nowLive})};
+  var newLeads=function(){var t=Date.now()-7*864e5;return LEADS.filter(function(l){return (l.at||0)>=t})};
+
+  // ---------- router: #home, #orders, #o/ID, #people, #c/ID, #gifts, #k/ID, #cards…, #search/TEXT ----------
+  function go(h){if(location.hash==="#"+h)route();else location.hash=h}
+  window.addEventListener("hashchange",function(){if(D){route();scrollTo(0,0)}});
+  function route(){
+    var h=decodeURIComponent(location.hash.slice(1))||"home",p=h.split("/"),a=p[0],b=p.slice(1).join("/");
+    var tab={home:"home",search:"home",codes:"home",enquiries:"home",logins:"people",orders:"orders",o:"orders",unfinished:"orders",people:"people",c:"people",gifts:"gifts",k:"gifts",cards:"cards",run:"cards",design:"cards",card:"cards"}[a]||"home";
+    $$("nav.tabs a").forEach(function(x){x.classList.toggle("on",x.dataset.t===tab);x.setAttribute("aria-current",x.dataset.t===tab?"page":"false")});
+    var R={home:home,search:function(){search(b)},orders:orders,o:function(){orderView(b)},unfinished:unfinished,people:people,c:function(){customer(b)},logins:logins,gifts:gifts,k:function(){keepsake(b)},
+      cards:function(){cards(b||"home")},run:function(){openRun(b)},design:function(){designForm(b)},card:function(){findCard(b)},codes:codes,enquiries:enquiries};
+    (R[a]||home)();
+  }
+  function bar(q,ph){return '<form class="sf" id="sf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input class="in" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="'+esc(ph||"Name, email, phone, order, card code…")+'" value="'+esc(q||"")+'" aria-label="Search"></form>'}
+  function bindBar(){var f=$("#sf");if(f)f.onsubmit=function(e){e.preventDefault();var q=f.elements.q.value.trim();if(q)go("search/"+q)}}
+  function back(h,label){return '<a class="back" href="#'+h+'">← '+esc(label)+'</a>'}
+
+  // ---------- rows ----------
+  function orderRow(o){return '<a class="li" href="#o/'+esc(o.id)+'"><span class="t"><b>'+esc(o.title||"Keepsake")+'</b><span class="amt">'+money(o.amount)+'</span></span><p>'+esc(what(o))+" · "+esc(o.name||"Customer")+" · "+when(o.paidAt)+'</p>'+(o.ref||frame(o)?'<span class="cs">'+(o.ref?'<span class="chip y">Code '+esc(o.ref)+'</span>':"")+(frame(o)?'<span class="chip'+(o.ship==="shipped"?" ok":"")+'">'+(o.ship==="shipped"?"Shipped":"To ship")+"</span>":"")+"</span>":"")+'</a>'}
+  function pendRow(o){return '<div class="li" style="cursor:default"><span class="t"><b>'+esc(o.title||"Keepsake")+'</b><span class="amt">'+money(o.amount)+'</span></span><p>'+esc(KIND[o.kind])+" · "+esc(o.name||"Customer")+" · started "+when(o.created)+'</p><p>'+esc([o.email,o.phone].filter(Boolean).join(" · "))+'</p>'+
+    '<div class="acts"><button class="bt sm" data-chk="'+esc(o.id)+'">Check with Razorpay</button>'+(o.phone?'<a class="bt gh sm" href="'+esc(wa(o.phone,"Hi "+(o.name||"")+", this is Keepsake. Your payment for “"+(o.title||"your keepsake")+"” didn’t finish. Can I help you complete it?"))+'" target="_blank" rel="noopener">WhatsApp</a>':"")+(o.owner?'<a class="bt gh sm" href="#c/'+esc(o.owner)+'">Customer</a>':"")+'</div><div class="err" role="alert"></div></div>'}
+  function bindChecks(){$$("[data-chk]").forEach(function(b){b.onclick=async function(){var er=b.closest(".li").querySelector(".err");er.textContent="";b.disabled=true;b.textContent="Checking…";
+    try{var r=await api({action:"gifts-check-payment",order:b.dataset.chk});
+      if(r.paid){toast(r.already?"Already paid":"Payment found. The keepsake is live now.");await load()}
+      else{er.textContent=r.tries?"Razorpay has "+r.tries+" attempt"+(r.tries===1?"":"s")+" for this order, none paid"+(r.failed?" ("+r.failed+" failed)":"")+". No money was taken.":"No payment was made for this order. No money was taken.";er.style.color="var(--mu)";b.disabled=false;b.textContent="Check again"}}
+    catch(x){er.textContent=x.message;b.disabled=false;b.textContent="Check with Razorpay"}}})}
+  function personRow(p){return '<a class="li" href="#c/'+esc(p.id)+'"><span class="t"><b>'+esc(p.name||"Customer")+'</b>'+(p.spent?'<span class="amt">'+money(p.spent)+'</span>':'<small>No orders</small>')+'</span><p>'+esc([p.email,p.phone].filter(Boolean).join(" · "))+'</p><p>'+p.pages+" keepsake"+(p.pages===1?"":"s")+(p.live?" ("+p.live+" live)":"")+" · "+(p.lastLogin?"signed in "+when(p.lastLogin):"joined "+dt(p.created))+'</p></a>'}
+  function pageRow(p){return '<a class="li" href="#k/'+esc(p.id)+'">'+(p.design?'<img class="thumb" src="/assets/t-'+esc(p.design)+'.webp" alt="" loading="lazy">':"")+'<span class="t"><b>'+esc(p.title)+'</b><small>'+p.views+" view"+(p.views===1?"":"s")+'</small></span><p>'+esc(KIND[p.kind])+" · "+esc(p.owner.name||p.owner.email||"No account")+" · updated "+when(p.updated)+'</p><span class="cs"><span class="chip'+(p.live?" ok":" gr")+'">'+(p.live?"Live":"Not paid yet")+'</span>'+(p.locked?'<span class="chip y">Password</span>':"")+(p.prepaid?'<span class="chip">Printed card</span>':"")+'</span></a>'}
+  function list(rows,fn,key,emptyHtml){var n=F[key]||30;if(!rows.length)return emptyHtml;return rows.slice(0,n).map(fn).join("")+(rows.length>n?'<button class="bt gh more" data-more="'+key+'">Show more ('+(rows.length-n)+' left)</button>':"")}
+  function bindMore(redraw){$$("[data-more]").forEach(function(b){b.onclick=function(){F[b.dataset.more]=(F[b.dataset.more]||30)+50;redraw()}})}
+
+  // ---------- today ----------
+  function home(){
+    var s=D.summary||{},days=s.days||[],mx=Math.max.apply(null,days.map(function(d){return d.v}).concat(1)),ps=D.pages||[];
+    var todo=[];
+    if(unpaid().length)todo.push(["#unfinished",unpaid().length,"Payments that didn’t finish","Check with Razorpay, or message the customer"]);
+    if(toShip().length)todo.push(["#orders/ship",toShip().length,"Photo frames to ship","Add the tracking number when it’s sent"]);
+    if(newLeads().length)todo.push(["#enquiries",newLeads().length,"Enquiries this week","Call or WhatsApp them back"]);
+    var drafts=ps.filter(function(p){return !p.live&&p.updated>Date.now()-3*864e5}).length;
+    if(drafts)todo.push(["#gifts/draft",drafts,"Keepsakes made but not paid","Made in the last 3 days. A nudge can turn them into orders"]);
+    var t=CS&&CS.total;
+    V.innerHTML=bar()+
+      '<div class="card hero"><div class="lab">Today</div><div class="big">'+money(s.today&&s.today.rev)+'<small>'+((s.today&&s.today.n)||0)+" order"+(((s.today&&s.today.n)||0)===1?"":"s")+'</small></div>'+
+      '<div class="hs"><span><b>'+money(s.week&&s.week.rev)+'</b>Last 7 days</span><span><b>'+money(s.month&&s.month.rev)+'</b>Last 30 days</span></div>'+
+      '<div class="chart" role="img" aria-label="Sales per day, last 30 days">'+days.map(function(d){return '<i class="'+(d.v?"on":"")+'" style="height:'+Math.max(3,d.v/mx*100)+'%" title="'+esc(d.d)+": "+money(d.v)+" · "+d.n+'"></i>'}).join("")+'</div><div class="ax"><span>30 days ago</span><span>Today</span></div></div>'+
+      '<div class="card"><h2>Needs you</h2>'+(todo.length?todo.map(function(x){return '<a class="todo" href="'+x[0]+'"><span class="n">'+x[1]+'</span><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span><span class="go" aria-hidden="true">›</span></a>'}).join(""):'<p style="margin:6px 0 0;color:var(--mu)">Nothing right now. Every payment finished and every frame is shipped.</p>')+'</div>'+
+      '<div class="quick"><a href="#codes">Codes &amp; coupons</a><a href="#enquiries">Enquiries</a><a href="#logins">Sign-ins</a><a href="#cards/find">Find a card</a><a href="#unfinished">Unfinished payments</a></div>'+
+      '<div class="g4"><a class="card" href="#orders"><span class="lab">All orders</span><b>'+((s.all&&s.all.n)||0)+'</b><small>'+money(s.all&&s.all.rev)+'</small></a>'+
+        '<a class="card" href="#people"><span class="lab">Customers</span><b>'+(D.people||[]).length+'</b><small>'+(s.customers||0)+' have paid</small></a>'+
+        '<a class="card" href="#gifts"><span class="lab">Keepsakes live</span><b>'+ps.filter(function(p){return p.live}).length+'</b><small>'+ps.filter(function(p){return !p.live}).length+' not paid yet</small></a>'+
+        '<a class="card" href="#cards"><span class="lab">Printed cards</span><b>'+(t?t.active:0)+'</b><small>activated of '+(t?t.made:0)+' made</small></a></div>'+
+      '<div class="card"><h2>What sells</h2><div class="mix">'+[["Love-story websites",s.mix&&s.mix.site||{},""],["Memory cards",s.mix&&s.mix.card||{},"b"]].map(function(x){var tot=Math.max(1,((s.mix&&s.mix.site.n)||0)+((s.mix&&s.mix.card.n)||0));return '<div><b>'+x[0]+'</b><span>'+(x[1].n||0)+" order"+(x[1].n===1?"":"s")+" · "+money(x[1].rev)+'</span></div><div class="trk '+x[2]+'"><i style="width:'+((x[1].n||0)/tot*100)+'%"></i></div>'}).join("")+
+        '<p style="margin:2px 0 0;color:var(--mu);font-size:13.5px">'+((s.referral&&s.referral.n)||0)+" order"+(((s.referral&&s.referral.n)||0)===1?"":"s")+" came with a creator code or coupon ("+money(s.referral&&s.referral.rev)+').</p></div></div>'+
+      '<h2 class="sub">Latest orders</h2>'+((D.orders||[]).slice(0,6).map(orderRow).join("")||'<div class="card empty"><b>No orders yet</b>Paid website and card orders show up here.</div>')+
+      ((D.orders||[]).length>6?'<a class="bt gh w" href="#orders">All orders</a>':"");
+    bindBar();
+  }
+
+  // ---------- search: one box for every problem ----------
+  async function search(q){
+    var s=q.toLowerCase().trim(),has=function(arr){return arr.filter(Boolean).join(" ").toLowerCase().indexOf(s)>-1},dq=digits(q);
+    var phone=function(p){return dq.length>=5&&digits(p).indexOf(dq.slice(-10))>-1};
+    var P=(D.people||[]).filter(function(p){return has([p.name,p.email,p.id])||phone(p.phone)});
+    var K=(D.pages||[]).filter(function(p){return has([p.title,p.id,p.owner.name,p.owner.email,p.prepaid])||phone(p.owner.phone)});
+    var O=(D.orders||[]).filter(function(o){return has([o.id,o.paymentId,o.title,o.name,o.email,o.ref,o.memory])||phone(o.phone)});
+    var U=(D.pending||[]).filter(function(o){return has([o.id,o.title,o.name,o.email])||phone(o.phone)});
+    var L=LEADS.filter(function(l){return has([l.name,l.business,l.message])||phone(l.phone)});
+    var code=/^ks[a-z0-9]{8}$/i.test(q.trim())||/\/k\/[a-z0-9]/i.test(q);
+    var n=P.length+K.length+O.length+U.length+L.length;
+    V.innerHTML=bar(q)+'<div class="cnt">'+(n?n+" result"+(n===1?"":"s"):"")+'</div><div id="cardres"></div>'+
+      (P.length?'<h2 class="sub">Customers</h2>'+P.slice(0,10).map(personRow).join(""):"")+
+      (K.length?'<h2 class="sub">Keepsakes</h2>'+K.slice(0,10).map(pageRow).join(""):"")+
+      (O.length?'<h2 class="sub">Orders</h2>'+O.slice(0,10).map(orderRow).join(""):"")+
+      (U.length?'<h2 class="sub">Payments that didn’t finish</h2>'+U.slice(0,10).map(pendRow).join(""):"")+
+      (L.length?'<h2 class="sub">Enquiries</h2>'+L.slice(0,10).map(leadRow).join(""):"")+
+      (!n&&!code?'<div class="card empty"><b>Nothing found</b>Try part of a name, an email, the last digits of a phone number, an order ID or a card code.</div>':"");
+    bindBar();bindChecks();
+    if(code){var box=$("#cardres");try{var c=(await api({action:"cards-find",q:q})).card;var k=c.status==="new"?c.stage:c.status;
+      box.innerHTML='<h2 class="sub">Printed card</h2><a class="li" href="#card/'+esc(c.code)+'"><span class="t"><b class="mono">'+esc(c.code)+'</b><span class="chip c-'+k+'">'+STG[k]+'</span></span><p>'+(c.run?esc(c.run.name)+" · card "+c.n+" of "+c.run.count:"Prepaid code")+(c.where?" · "+esc(c.where):"")+'</p></a>'}
+      catch(e){if(!n)box.innerHTML='<div class="card empty"><b>Nothing found</b>'+esc(e.message)+'</div>'}}
+  }
+
+  // ---------- orders ----------
+  function orders(){
+    var f=(location.hash.split("/")[1])||F.of||"all";F.of=f;
+    var q=(F.oq||"").toLowerCase(),os=(D.orders||[]).filter(function(o){return (f==="all"||(f==="ship"?frame(o)&&o.ship!=="shipped":f==="code"?!!o.ref:o.kind===f))&&(!q||[o.title,o.name,o.email,o.phone,o.id,o.ref].join(" ").toLowerCase().indexOf(q)>-1)});
+    var segs=[["all","All"],["site","Websites"],["card","Memory cards"],["code","With a code"],["ship","To ship ("+toShip().length+")"]];
+    V.innerHTML='<div class="hd"><h1>Orders</h1><p>Every paid gift order, newest first.</p></div>'+
+      '<form class="sf" id="of"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input class="in" name="q" type="search" placeholder="Filter by name, email, order ID, code…" value="'+esc(F.oq||"")+'" aria-label="Filter orders"></form>'+
+      '<div class="seg" role="group" aria-label="Show">'+segs.map(function(x){return '<button data-f="'+x[0]+'" class="'+(x[0]===f?"on":"")+'">'+x[1]+"</button>"}).join("")+'</div>'+
+      (unpaid().length?'<a class="card" href="#unfinished" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:14px 16px"><span class="chip y">'+unpaid().length+'</span><span style="flex:1"><b>Payments that didn’t finish</b><br><small style="color:var(--mu)">Last 7 days</small></span><span style="color:var(--ch);font-size:20px">›</span></a>':"")+
+      '<div class="cnt">'+os.length+" order"+(os.length===1?"":"s")+" · "+money(os.reduce(function(a,o){return a+(+o.amount||0)},0))+'</div>'+
+      list(os,orderRow,"o",'<div class="card empty"><b>No orders here</b>'+(q||f!=="all"?"Try another filter.":"Paid orders will show up here.")+'</div>');
+    $$(".seg button").forEach(function(b){b.onclick=function(){F.of=b.dataset.f;F.o=30;history.replaceState(null,"","#orders"+(b.dataset.f==="all"?"":"/"+b.dataset.f));orders()}});
+    var of=$("#of"),inp=of.elements.q;of.onsubmit=function(e){e.preventDefault()};inp.oninput=function(){F.oq=inp.value;var p=inp.selectionStart;orders();var i=$("#of").elements.q;i.focus();i.setSelectionRange(p,p)};
+    bindMore(orders);
+  }
+  function unfinished(){
+    var all=D.pending||[],u=unpaid(),live=all.filter(function(o){return o.nowLive});
+    V.innerHTML=back("orders","Orders")+'<div class="hd"><h1>Payments that didn’t finish</h1><p>Someone started paying in the last 7 days but the payment never came back to us. Check with Razorpay first: if the money was taken, the keepsake goes live straight away.</p></div>'+
+      (u.length?u.map(pendRow).join(""):'<div class="card empty"><b>None right now</b>Every payment in the last 7 days finished.</div>')+
+      (live.length?'<h2 class="sub">Started again and paid</h2><p style="margin:-4px 0 12px;color:var(--mu);font-size:14px">These keepsakes are live now, so nothing to do.</p>'+live.map(function(o){return '<a class="li" href="#k/'+esc(o.memory)+'"><span class="t"><b>'+esc(o.title||"Keepsake")+'</b><span class="chip ok">Live now</span></span><p>'+esc(o.name||"")+" · "+when(o.created)+"</p></a>"}).join(""):"");
+    bindChecks();
+  }
+  function orderView(id){
+    var o=order(id);if(!o){V.innerHTML=back("orders","Orders")+'<div class="card empty"><b>Order not found</b>It may be older than the latest 4,000 orders.</div>';return}
+    var p=page(o.memory),ship=frame(o);
+    V.innerHTML=back("orders","Orders")+'<div class="hd"><h1>'+money(o.amount)+'</h1><p>'+esc(what(o))+" · paid "+dt(o.paidAt)+" at "+new Date(o.paidAt).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+'</p></div>'+
+      '<div class="card"><dl class="kv"><dt>Keepsake</dt><dd><a href="#k/'+esc(o.memory)+'">'+esc(o.title||"Keepsake")+'</a></dd><dt>Customer</dt><dd>'+(o.owner?'<a href="#c/'+esc(o.owner)+'">'+esc(o.name||"Customer")+"</a>":esc(o.name||"—"))+'</dd>'+(o.email?'<dt>Email</dt><dd>'+esc(o.email)+'</dd>':"")+(o.phone?'<dt>Phone</dt><dd>'+esc(o.phone)+'</dd>':"")+
+        '<dt>Paid by</dt><dd>'+(o.method==="cash"?"Cash":"Razorpay")+'</dd>'+(o.paymentId?'<dt>Payment ID</dt><dd class="mono" style="font-size:12.5px">'+esc(o.paymentId)+'</dd>':"")+'<dt>Order ID</dt><dd class="mono" style="font-size:12.5px">'+esc(o.id)+'</dd>'+
+        (o.ref?'<dt>Code used</dt><dd>'+esc(o.ref)+(o.refDiscount?" · "+money(o.refDiscount)+" off":"")+'</dd>'+(o.commission?'<dt>Creator earns</dt><dd>'+money(o.commission)+'</dd>':""):"")+(p?'<dt>Keepsake now</dt><dd>'+(p.live?"Live":"Not live")+" · "+p.views+' views</dd>':"")+'</dl>'+
+        '<div class="acts">'+(p?'<a class="bt sm" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open keepsake</a>':"")+(o.phone?'<a class="bt gh sm" href="'+esc(wa(o.phone))+'" target="_blank" rel="noopener">WhatsApp</a>':"")+'</div></div>'+
+      (ship?'<form class="card" id="sh"><h2>Shipping</h2><p>'+(o.ship==="shipped"?"Sent "+dt(o.shippedAt)+".":"Not sent yet.")+'</p>'+(o.address?'<p style="color:var(--ink)">'+esc([o.address.name,o.address.line1,o.address.line2,o.address.city,o.address.state,o.address.pin,o.address.phone].filter(Boolean).join(", "))+"</p>":"")+
+        '<label class="f">Tracking number or link<input class="in" name="t" maxlength="120" value="'+esc(o.tracking||"")+'"></label><div class="acts"><button class="bt">'+(o.ship==="shipped"?"Save tracking":"Mark as shipped")+'</button>'+(o.ship==="shipped"?'<button type="button" class="bt gh" id="un">Not shipped yet</button>':"")+'</div><div class="err" role="alert"></div></form>':"");
+    var f=$("#sh");if(f){var send=async function(undo){try{await api({action:"ship",order:o.id,tracking:f.elements.t.value,undo:undo});toast(undo?"Marked as not shipped":"Marked as shipped");await load()}catch(x){f.querySelector(".err").textContent=x.message}};
+      f.onsubmit=function(e){e.preventDefault();send(false)};if($("#un"))$("#un").onclick=function(){send(true)}}
+  }
+
+  // ---------- customers ----------
+  function people(){
+    var srt=F.ps||"new",q=(F.pq||"").toLowerCase(),dq=digits(F.pq||"");
+    var ps=(D.people||[]).filter(function(p){return !q||[p.name,p.email].join(" ").toLowerCase().indexOf(q)>-1||(dq.length>=4&&digits(p.phone).indexOf(dq)>-1)}).slice();
+    if(srt==="spend")ps.sort(function(a,b){return b.spent-a.spent||b.created-a.created});else if(srt==="login")ps.sort(function(a,b){return (b.lastLogin||0)-(a.lastLogin||0)});else if(srt==="none")ps=ps.filter(function(p){return !p.pages});
+    var segs=[["new","Newest"],["spend","Top spenders"],["login","Last signed in"],["none","Nothing made yet"]];
+    V.innerHTML='<div class="hd"><h1>Customers</h1><p>'+(D.people||[]).length+" accounts on the gifts side. "+(D.people||[]).filter(function(p){return p.spent}).length+' have paid.</p></div>'+
+      '<form class="sf" id="pf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input class="in" name="q" type="search" placeholder="Filter by name, email or phone" value="'+esc(F.pq||"")+'" aria-label="Filter customers"></form>'+
+      '<div class="seg" role="group" aria-label="Sort">'+segs.map(function(x){return '<button data-s="'+x[0]+'" class="'+(x[0]===srt?"on":"")+'">'+x[1]+"</button>"}).join("")+'</div>'+
+      '<a class="card" href="#logins" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:14px 16px"><span style="flex:1"><b>Recent sign-ins</b><br><small style="color:var(--mu)">'+((D.logins||[]).length?"Latest: "+esc((person((D.logins[0]||{}).id)||{}).name||"a customer")+", "+when(D.logins[0].at):"Sign-ins are recorded from today")+'</small></span><span style="color:var(--ch);font-size:20px">›</span></a>'+
+      '<div class="cnt">'+ps.length+" shown</div>"+list(ps,personRow,"p",'<div class="card empty"><b>No customers here</b>Try another filter.</div>');
+    $$(".seg button").forEach(function(b){b.onclick=function(){F.ps=b.dataset.s;F.p=30;people()}});
+    var pf=$("#pf"),inp=pf.elements.q;pf.onsubmit=function(e){e.preventDefault()};inp.oninput=function(){F.pq=inp.value;var p=inp.selectionStart;people();var i=$("#pf").elements.q;i.focus();i.setSelectionRange(p,p)};
+    bindMore(people);
+  }
+  function logins(){
+    var ls=D.logins||[];
+    V.innerHTML=back("people","Customers")+'<div class="hd"><h1>Sign-ins</h1><p>Customers signing in or making an account, newest first. Recorded since Gifts HQ started keeping them.</p></div>'+
+      (ls.length?'<div class="card">'+ls.slice(0,F.l||60).map(function(l){var p=person(l.id)||{};return '<a class="todo" href="#c/'+esc(l.id)+'"><span style="min-width:0"><b>'+esc(p.name||"Customer")+'</b><small>'+esc(p.email||"")+'</small></span><span style="margin-left:auto;text-align:right;flex:none"><span class="chip'+(l.how==="signup"?" ok":"")+'">'+(l.how==="signup"?"New account":"Signed in")+'</span><small style="display:block;color:var(--mu);font-size:12.5px;margin-top:3px">'+when(l.at)+"</small></span></a>"}).join("")+"</div>":'<div class="card empty"><b>No sign-ins yet</b>The next time a customer signs in, it shows up here.</div>');
+  }
+  function customer(id){
+    var p=person(id);if(!p){V.innerHTML=back("people","Customers")+'<div class="card empty"><b>Customer not found</b>This account may only have business pages.</div>';return}
+    var ks=(D.pages||[]).filter(function(x){return x.owner_id===id}),os=(D.orders||[]).filter(function(o){return o.owner===id}),us=(D.pending||[]).filter(function(o){return o.owner===id&&!o.nowLive}),ls=(D.logins||[]).filter(function(l){return l.id===id});
+    V.innerHTML=back("people","Customers")+'<div class="hd"><h1>'+esc(p.name||"Customer")+'</h1><p>'+esc([p.email,p.phone].filter(Boolean).join(" · "))+'</p></div>'+
+      '<div class="acts" style="margin:-4px 0 14px">'+(p.phone?'<a class="bt sm" href="'+esc(wa(p.phone,"Hi "+(p.name||"")+", this is Keepsake."))+'" target="_blank" rel="noopener">WhatsApp</a><a class="bt gh sm" href="tel:'+esc(p.phone)+'">Call</a>':"")+(p.email?'<a class="bt gh sm" href="mailto:'+esc(p.email)+'">Email</a>':"")+'</div>'+
+      '<div class="g4"><div class="card"><span class="lab">Spent</span><b>'+money(p.spent)+'</b></div><div class="card"><span class="lab">Orders</span><b>'+p.orders+'</b></div><div class="card"><span class="lab">Keepsakes</span><b>'+p.pages+'</b><small>'+p.live+' live</small></div><div class="card"><span class="lab">Sign-ins</span><b>'+(p.logins||0)+'</b><small>'+(p.lastLogin?"last "+when(p.lastLogin):"none recorded")+'</small></div></div>'+
+      '<div class="card"><dl class="kv"><dt>Account made</dt><dd>'+dt(p.created)+'</dd><dt>Last sign-in</dt><dd>'+(p.lastLogin?when(p.lastLogin):"Not recorded yet")+'</dd>'+(ls.length?'<dt>Recent</dt><dd>'+ls.slice(0,3).map(function(l){return when(l.at)}).join(", ")+'</dd>':"")+'<dt>Account ID</dt><dd class="mono" style="font-size:11.5px">'+esc(p.id.slice(0,16))+'…</dd></dl></div>'+
+      (us.length?'<h2 class="sub">Payment didn’t finish</h2>'+us.map(pendRow).join(""):"")+
+      '<h2 class="sub">Keepsakes</h2>'+(ks.length?ks.map(pageRow).join(""):'<div class="card empty"><b>Nothing made yet</b>They have an account but haven’t saved a keepsake.</div>')+
+      '<h2 class="sub">Orders</h2>'+(os.length?os.map(orderRow).join(""):'<div class="card empty">No paid orders.</div>')+
+      '<h2 class="sub">Help with their account</h2>'+
+      '<div class="card"><div class="fix"><h3>Can’t sign in?</h3><p>Make a one-time link that lets them set a new password. It works for 30 minutes. Send it to them yourself.</p><button class="bt sm" id="ll">Make a sign-in link</button><div id="llo"></div><div class="err" role="alert"></div></div>'+
+      '<div class="fix"><h3>Name and mobile number</h3><p>They can also sign in with this mobile number.</p><form id="cf" style="display:block"><div class="row2"><label class="f">Name<input class="in" name="name" maxlength="80" value="'+esc(p.name)+'" required></label><label class="f">Mobile<input class="in" name="phone" type="tel" inputmode="tel" maxlength="20" value="'+esc(p.phone)+'"></label></div><button class="bt gh sm">Save</button><div class="err" role="alert"></div></form></div></div>';
+    bindChecks();
+    $("#ll").onclick=async function(){var b=this,er=b.parentNode.querySelector(".err");er.textContent="";b.disabled=true;
+      try{var r=await api({action:"gifts-login-link",id:id});$("#llo").innerHTML='<div class="linkbox">'+esc(r.link)+'</div><div class="acts"><button class="bt sm" id="cp">Copy link</button>'+(r.phone?'<a class="bt gh sm" href="'+esc(wa(r.phone,"Hi "+(r.name||"")+", here is a link to set a new password for your Keepsake account. It works for 30 minutes: "+r.link))+'" target="_blank" rel="noopener">Send on WhatsApp</a>':"")+'</div>';
+        $("#cp").onclick=function(){navigator.clipboard.writeText(r.link).then(function(){toast("Link copied")},function(){toast("Couldn’t copy. Select the link and copy it.")})};b.textContent="Make a new link"}
+      catch(x){er.textContent=x.message}b.disabled=false};
+    var cf=$("#cf");cf.onsubmit=async function(e){e.preventDefault();var er=cf.querySelector(".err");er.textContent="";try{await api({action:"gifts-customer-save",id:id,name:cf.elements.name.value,phone:cf.elements.phone.value});toast("Saved");await load()}catch(x){er.textContent=x.message}};
+  }
+
+  // ---------- keepsakes ----------
+  function gifts(){
+    var f=(location.hash.split("/")[1])||F.kf||"all";F.kf=f;var q=(F.kq||"").toLowerCase();
+    var ks=(D.pages||[]).filter(function(p){return (f==="all"||(f==="draft"?!p.live:f==="lock"?p.locked:f==="printed"?!!p.prepaid:p.kind===f))&&(!q||[p.title,p.id,p.owner.name,p.owner.email].join(" ").toLowerCase().indexOf(q)>-1)});
+    var segs=[["all","All"],["site","Websites"],["card","Memory cards"],["draft","Not paid yet"],["printed","From a printed card"],["lock","With a password"]];
+    V.innerHTML='<div class="hd"><h1>Keepsakes</h1><p>Every website and memory card customers have saved. Tap one to fix it.</p></div>'+
+      '<form class="sf" id="kf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input class="in" name="q" type="search" placeholder="Filter by title, owner or ID" value="'+esc(F.kq||"")+'" aria-label="Filter keepsakes"></form>'+
+      '<div class="seg" role="group" aria-label="Show">'+segs.map(function(x){return '<button data-f="'+x[0]+'" class="'+(x[0]===f?"on":"")+'">'+x[1]+"</button>"}).join("")+'</div>'+
+      '<div class="cnt">'+ks.length+" keepsake"+(ks.length===1?"":"s")+'</div>'+list(ks,pageRow,"k",'<div class="card empty"><b>None here</b>Try another filter.</div>');
+    $$(".seg button").forEach(function(b){b.onclick=function(){F.kf=b.dataset.f;F.k=30;history.replaceState(null,"","#gifts"+(b.dataset.f==="all"?"":"/"+b.dataset.f));gifts()}});
+    var kf=$("#kf"),inp=kf.elements.q;kf.onsubmit=function(e){e.preventDefault()};inp.oninput=function(){F.kq=inp.value;var p=inp.selectionStart;gifts();var i=$("#kf").elements.q;i.focus();i.setSelectionRange(p,p)};
+    bindMore(gifts);
+  }
+  async function keepsake(id){
+    V.innerHTML=back("gifts","Keepsakes")+'<div class="card empty">Opening…</div>';
+    var k;try{k=(await api({action:"gifts-keepsake",id:id})).keepsake}catch(e){V.innerHTML=back("gifts","Keepsakes")+'<div class="card empty"><b>Could not open it</b>'+esc(e.message)+"</div>";return}
+    var designs=CS?CS.designs.filter(function(d){return d.builtIn}):[];
+    V.innerHTML=back("gifts","Keepsakes")+'<div class="hd">'+(k.design?'<img class="runimg" src="/assets/t-'+esc(k.design)+'.webp" alt="">':"")+'<h1>'+esc(k.title)+'</h1><p>'+esc(KIND[k.kind])+" · "+(k.live?'<span class="chip ok">Live</span>':'<span class="chip gr">Not paid yet</span>')+(k.lock?' <span class="chip y">Password</span>':"")+'</p></div>'+
+      '<div class="acts" style="margin:-4px 0 14px"><a class="bt sm" href="'+esc(k.url)+'" target="_blank" rel="noopener">Open it</a><button class="bt gh sm" id="cl">Copy link</button>'+(k.owner_id?'<a class="bt gh sm" href="#c/'+esc(k.owner_id)+'">Owner</a>':"")+'</div>'+
+      '<div class="card"><dl class="kv"><dt>Owner</dt><dd>'+(k.owner?esc(k.owner.name||k.owner.email):"No account")+'</dd>'+(k.owner&&k.owner.email?'<dt>Email</dt><dd>'+esc(k.owner.email)+'</dd>':"")+(k.owner&&k.owner.phone?'<dt>Phone</dt><dd>'+esc(k.owner.phone)+'</dd>':"")+
+        '<dt>Views</dt><dd>'+k.views+'</dd><dt>Made</dt><dd>'+dt(k.created)+'</dd><dt>Last edited</dt><dd>'+when(k.updated)+'</dd>'+(k.activatedAt?'<dt>Went live</dt><dd>'+dt(k.activatedAt)+'</dd>':"")+
+        (k.designName?'<dt>Design</dt><dd>'+esc(k.designName)+(k.designLocked?" (set by printed card)":"")+'</dd>':"")+(k.tpl?'<dt>Template</dt><dd>'+esc(k.tpl[0].toUpperCase()+k.tpl.slice(1))+'</dd>':"")+
+        (k.prepaid?'<dt>Printed card</dt><dd><a class="mono" href="#card/'+esc(k.prepaid)+'">'+esc(k.prepaid)+'</a></dd>':"")+(k.lock?'<dt>Password hint</dt><dd>'+esc(k.lock.hint||"None")+'</dd>':"")+'<dt>ID</dt><dd class="mono">'+esc(k.id)+'</dd></dl></div>'+
+      (k.orders.length?'<h2 class="sub">Payments</h2>'+k.orders.map(function(o){return '<a class="li" href="#o/'+esc(o.id)+'"><span class="t"><b>'+(o.status==="paid"?"Paid":"Not paid")+" · "+dt(o.paidAt)+'</b><span class="amt">'+money(o.amount)+'</span></span>'+(o.ref?"<p>Code "+esc(o.ref)+"</p>":"")+"</a>"}).join(""):"")+
+      '<h2 class="sub">Fix something</h2><div class="card">'+
+        (k.live?'<div class="fix"><h3>Take it offline</h3><p>Nobody can open the link until it’s made live again. Use this only for a mistake or a refund.</p><button class="bt dz sm" data-op="offline">Take offline</button><div class="err" role="alert"></div></div>'
+          :'<div class="fix"><h3>Make it live without payment</h3><p>For a customer who paid in another way, or a gift from you. It won’t count as an order.</p><form data-op="live"><input class="in" name="v" maxlength="80" placeholder="Why (optional), e.g. paid on UPI"><button class="bt sm">Make live</button></form><div class="err" role="alert"></div></div>')+
+        (k.lock?'<div class="fix"><h3>Remove the password</h3><p>For when the person it’s for can’t remember it. The owner can set a new one in their account.</p><button class="bt gh sm" data-op="unlock">Remove password</button><div class="err" role="alert"></div></div>':"")+
+        '<div class="fix"><h3>Rename</h3><form data-op="title"><input class="in" name="v" maxlength="80" value="'+esc(k.title)+'" required><button class="bt gh sm">Save</button></form><div class="err" role="alert"></div></div>'+
+        (k.kind==="card"&&designs.length?'<div class="fix"><h3>Card design</h3><p>'+(k.designLocked?"Set by the printed card. Change it only if the wrong card was sent.":"Switch to another of the memory card designs. Their words and photos stay.")+'</p><form data-op="design"><select class="in" name="v">'+designs.map(function(d){return '<option value="'+esc(d.id)+'"'+(d.id===k.design?" selected":"")+">"+esc(d.name)+"</option>"}).join("")+'</select><button class="bt gh sm">Change</button></form><div class="err" role="alert"></div></div>':"")+
+        '<div class="fix"><h3>Move to another account</h3><p>When they made it while signed in with a different email. Type the email of the account it should go to.</p><form data-op="owner"><input class="in" name="v" type="email" inputmode="email" autocomplete="off" placeholder="name@gmail.com" required><button class="bt gh sm">Move</button></form><div class="err" role="alert"></div></div>'+
+      '</div>'+
+      (k.log.length?'<h2 class="sub">Changes made here</h2><div class="card"><ul class="log">'+k.log.map(function(l){return "<li>"+esc(l.note)+"<small>"+dt(l.at)+" · "+new Date(l.at).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+"</small></li>"}).join("")+"</ul></div>":"");
+    $("#cl").onclick=function(){navigator.clipboard.writeText(location.origin+k.url).then(function(){toast("Link copied")},function(){toast(location.origin+k.url)})};
+    var run=async function(el,op,v){var er=el.closest(".fix").querySelector(".err");er.textContent="";try{var r=await api({action:"gifts-fix",id:id,op:op,value:v,note:v});toast(r.note||"Done");await load()}catch(x){er.textContent=x.message}};
+    $$(".fix form[data-op]").forEach(function(f){f.onsubmit=function(e){e.preventDefault();run(f,f.dataset.op,f.elements.v.value)}});
+    $$(".fix button[data-op]").forEach(function(b){b.onclick=function(){if(b.dataset.op==="offline"&&!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to take it offline";return}run(b,b.dataset.op,"")}});
+  }
+
+  // ---------- printed cards (was Card HQ) ----------
+  function sbar(t){var n=t.made||1;return '<div class="sbar" role="img" aria-label="Where the cards are">'+ORD.map(function(k){return t[k]?'<i class="s-'+k+'" style="width:'+(t[k]/n*100)+'%"></i>':""}).join("")+"</div>"}
+  function legend(t){return '<div class="leg">'+ORD.filter(function(k){return t[k]}).map(function(k){return '<span><i class="s-'+k+'"></i>'+STG[k]+" "+t[k]+"</span>"}).join("")+"</div>"}
+  function cardsSeg(on){return '<div class="seg" role="group" aria-label="Printed cards">'+[["home","Overview"],["runs","Print runs"],["designs","Designs"],["find","Find a card"]].map(function(x){return '<button data-c="'+x[0]+'" class="'+(x[0]===on?"on":"")+'">'+x[1]+"</button>"}).join("")+"</div>"}
+  function bindSeg(){$$("[data-c]").forEach(function(b){b.onclick=function(){go("cards"+(b.dataset.c==="home"?"":"/"+b.dataset.c))}})}
+  function cards(part){
+    if(!CS){V.innerHTML='<div class="card empty"><b>Printed cards didn’t load</b>Tap refresh to try again.</div>';return}
+    var p=part.split("/");if(p[0]==="runs")return runs(p[1]||"");if(p[0]==="designs")return designs();if(p[0]==="find")return findCard("");
+    var S=CS,t=S.total,mx=Math.max.apply(null,S.days.map(function(d){return d.n}).concat(1)),m30=S.days.reduce(function(a,d){return a+d.n},0);
+    if(!S.runs.length){V.innerHTML='<div class="hd"><h1>Printed cards</h1><p>Print runs, stock and activations for the cards you sell in shops.</p></div>'+cardsSeg("home")+'<div class="card empty"><b>Print your first cards</b>Pick one of the 18 memory card designs and make a print run. Each card gets its own QR and PIN.<div class="acts" style="justify-content:center"><a class="bt" href="#cards/designs">See the designs</a></div></div>';bindSeg();return}
+    V.innerHTML='<div class="hd"><h1>Printed cards</h1><p>'+t.made+" card"+(t.made===1?"":"s")+" made across "+S.runs.length+" print run"+(S.runs.length===1?"":"s")+'.</p></div>'+cardsSeg("home")+
+      '<div class="card hero"><div class="lab">Activated in the last 30 days</div><div class="big">'+m30+'<small>'+t.active+' in total</small></div>'+
+      '<div class="chart" role="img" aria-label="Activations per day, last 30 days">'+S.days.map(function(d){return '<i class="'+(d.n?"on":"")+'" style="height:'+Math.max(3,d.n/mx*100)+'%" title="'+esc(d.d)+": "+d.n+'"></i>'}).join("")+'</div><div class="ax"><span>30 days ago</span><span>Today</span></div></div>'+
+      '<div class="g4"><div class="card"><span class="lab">At the printer</span><b>'+t.printing+'</b></div><div class="card"><span class="lab">In stock</span><b>'+t.stock+'</b></div><div class="card"><span class="lab">With shops</span><b>'+t.shop+'</b></div><div class="card"><span class="lab">Sold directly</span><b>'+t.sold+'</b></div></div>'+
+      '<div class="card"><h2>By design</h2><div class="tw"><table><thead><tr><th>Design</th><th>Made</th><th>Stock</th><th>Shops</th><th>Sold</th><th>Activated</th></tr></thead><tbody>'+
+        S.designs.filter(function(d){return d.made}).map(function(d){return "<tr><td>"+esc(d.name)+"</td><td>"+d.made+"</td><td>"+d.stock+"</td><td>"+d.shop+"</td><td>"+d.sold+"</td><td>"+d.active+"</td></tr>"}).join("")+'</tbody></table></div></div>'+
+      '<div class="card"><h2>By shop</h2>'+(S.shops.length?'<div class="tw"><table><thead><tr><th>Shop</th><th>Cards given</th><th>Activated</th><th>Still unused</th></tr></thead><tbody>'+
+        S.shops.map(function(s){return "<tr><td>"+esc(s.name)+"</td><td>"+s.given+"</td><td>"+s.active+"</td><td>"+(s.given-s.active)+"</td></tr>"}).join("")+'</tbody></table></div>':'<div class="empty">No cards are with a shop yet. Open a print run and choose “With a shop”.</div>')+'</div>';
+    bindSeg();
+  }
+  function designs(){
+    var S=CS,bi=S.designs.filter(function(d){return d.builtIn}),own=S.designs.filter(function(d){return !d.builtIn});
+    V.innerHTML='<div class="hd"><h1>Card designs</h1><p>The ₹99 memory cards. Every printed card gets a QR in its design’s colours, and it opens only that design.</p></div>'+cardsSeg("designs")+
+      '<div class="dg">'+bi.map(function(d){return '<a class="dt" href="#cards/runs/'+esc(d.id)+'"><img src="'+esc(d.img)+'" alt="" loading="lazy"><span><b>'+esc(d.name)+'</b><small>'+(d.made?d.made+" printed · "+d.active+" activated":"Not printed yet")+'</small></span></a>'}).join("")+'</div>'+
+      '<h2 class="sub">Other designs</h2><p style="margin:-4px 0 12px;color:var(--mu);font-size:14px">For other printed cards, like acrylic website cards. Their QR is plain black.</p>'+
+      own.map(function(d){return '<a class="li" href="#design/'+esc(d.id)+'"><span class="t"><b>'+esc(d.name)+'</b><small>'+(d.active===false?"Archived":KIND[d.tier])+'</small></span><p>'+d.made+" made · "+d.active+" activated · QR "+d.qrSize+' mm</p>'+(d.note?"<p>"+esc(d.note)+"</p>":"")+"</a>"}).join("")+
+      '<a class="bt gh w" href="#design/new">Add another design</a>';
+    bindSeg();
+  }
+  function designForm(id){
+    var d=id==="new"?{}:(CS&&CS.designs.filter(function(x){return x.id===id&&!x.builtIn})[0]);if(!d){go("cards/designs");return}
+    V.innerHTML=back("cards/designs","Designs")+'<form class="card" id="df"><h2>'+(d.id?"Edit design":"New design")+'</h2><p>The artwork can be added later; you only need a name to start making codes.</p>'+
+      '<label class="f">Design name<input class="in" name="name" maxlength="40" required value="'+esc(d.name||"")+'" placeholder="Wildflower"></label>'+
+      '<label class="f">What this card unlocks<select class="in" name="tier"><option value="site">Love-story website</option><option value="card"'+(d.tier==="card"?" selected":"")+'>Memory card</option></select></label>'+
+      '<label class="f">QR size on the card (mm)<input class="in" name="qrSize" type="number" inputmode="numeric" min="12" max="40" value="'+esc(d.qrSize||20)+'"><small>20 mm scans well on a credit-card-size card.</small></label>'+
+      '<label class="f">Front artwork link (optional)<input class="in" name="front" type="url" inputmode="url" placeholder="https://" value="'+esc(d.front||"")+'"></label>'+
+      '<label class="f">Back artwork link (optional)<input class="in" name="back" type="url" inputmode="url" placeholder="https://" value="'+esc(d.back||"")+'"></label>'+
+      '<label class="f">Notes for the printer (optional)<textarea class="in" name="note" maxlength="200" placeholder="Clear 1.5 mm acrylic, white ink under the flowers">'+esc(d.note||"")+'</textarea></label>'+
+      '<div class="acts"><button class="bt">Save design</button>'+(d.id?'<button type="button" class="bt gh" id="ar">'+(d.active===false?"Bring back":"Archive")+"</button>":"")+'</div><div class="err" role="alert"></div></form>';
+    var f=$("#df"),save=async function(active){var b={action:"cards-design-save",id:d.id,active:active};["name","tier","qrSize","front","back","note"].forEach(function(k){b[k]=f.elements[k].value});
+      try{await api(b);toast("Design saved");CS=await api({action:"cards-summary"});go("cards/designs")}catch(e){f.querySelector(".err").textContent=e.message}};
+    f.onsubmit=function(e){e.preventDefault();save(d.active!==false)};
+    if($("#ar"))$("#ar").onclick=function(){save(d.active===false)};
+  }
+  function runs(pick){
+    var S=CS,act=S.designs.filter(function(d){return d.active!==false});
+    V.innerHTML='<div class="hd"><h1>Print runs</h1><p>Each run makes the codes and PINs for one batch of cards.</p></div>'+cardsSeg("runs")+
+      '<form class="card" id="nr"><h2>New print run</h2><p>Up to 200 cards in one run. For a bigger order, make more runs.</p><div class="row2">'+
+        '<label class="f">Design<select class="in" name="design"><optgroup label="₹99 memory cards">'+act.filter(function(d){return d.builtIn}).map(function(d){return '<option value="'+esc(d.id)+'"'+(pick===d.id?" selected":"")+'>'+esc(d.name)+"</option>"}).join("")+'</optgroup>'+(act.some(function(d){return !d.builtIn})?'<optgroup label="Other designs">'+act.filter(function(d){return !d.builtIn}).map(function(d){return '<option value="'+esc(d.id)+'"'+(pick===d.id?" selected":"")+'>'+esc(d.name)+"</option>"}).join("")+'</optgroup>':"")+'</select></label>'+
+        '<label class="f">How many cards<input class="in" name="count" type="number" inputmode="numeric" min="1" max="200" value="50" required></label></div>'+
+        '<label class="f">Note (optional)<input class="in" name="note" maxlength="120" placeholder="First order, December"></label>'+
+        '<button class="bt w">Make the codes</button><div class="err" role="alert"></div></form>'+
+      S.runs.map(function(r){return '<a class="li" href="#run/'+esc(r.id)+'"><span class="t"><b>'+esc(r.name)+" · "+r.count+' cards</b><small>'+dt(r.created)+'</small></span>'+(r.note?"<p>"+esc(r.note)+"</p>":"")+sbar(r)+legend(r)+"</a>"}).join("");
+    bindSeg();
+    var f=$("#nr");f.onsubmit=async function(e){e.preventDefault();var bt=f.querySelector("button");bt.disabled=true;bt.textContent="Making codes…";
+      try{var j=await api({action:"cards-run-create",design:f.elements.design.value,count:f.elements.count.value,note:f.elements.note.value});toast(j.run.count+" codes made");CS=await api({action:"cards-summary"});go("run/"+j.run.id)}
+      catch(x){f.querySelector(".err").textContent=x.message;bt.disabled=false;bt.textContent="Make the codes"}};
+  }
+  async function openRun(id){
+    V.innerHTML=back("cards/runs","Print runs")+'<div class="card empty">Opening…</div>';
+    var j;try{j=await api({action:"cards-run",id:id})}catch(e){V.innerHTML=back("cards/runs","Print runs")+'<div class="card empty"><b>Could not open this run</b>'+esc(e.message)+"</div>";return}
+    var r=j.run,t=j.tally,shops=CS?CS.shops.map(function(s){return s.name}):[];
+    var opt=function(k){return t[k]?'<option value="'+k+'">'+STG[k]+" ("+t[k]+")</option>":""};
+    V.innerHTML=back("cards/runs","Print runs")+'<div class="hd">'+(r.builtIn?'<img class="runimg" src="/assets/t-'+esc(r.design)+'.webp" alt="">':"")+'<h1>'+esc(r.name)+'</h1><p>'+r.count+" cards · "+KIND[r.tier]+" · made "+dt(r.created)+(r.note?" · "+esc(r.note):"")+(r.builtIn?"<br>Each card’s QR opens only the "+esc(r.name)+" design.":"")+'</p></div>'+
+      '<div class="card">'+sbar(t)+legend(t)+'</div>'+
+      '<div class="card"><h2>Files for the printer</h2><p>'+(r.builtIn?"Print-ready card fronts with each card’s own QR in the design’s colours, a list of codes, and a sheet of PIN inserts for the packs.":"QR images and a list of codes for the cards, and a sheet of PIN inserts for the packs.")+'</p><div class="acts"><a class="bt" href="/print-cards?run='+encodeURIComponent(r.id)+'" target="_blank" rel="noopener">Open print files</a></div></div>'+
+      '<form class="card" id="mv"><h2>Move cards</h2><p>Cards move in print order, starting from the lowest number.</p>'+
+        '<div class="row2"><label class="f">From<select class="in" name="from">'+opt("printing")+opt("stock")+opt("shop")+opt("sold")+'</select></label>'+
+        '<label class="f">To<select class="in" name="to"><option value="stock">In stock</option><option value="shop">With a shop</option><option value="sold">Sold directly</option><option value="printing">At the printer</option></select></label></div>'+
+        '<div class="row2"><label class="f">How many<input class="in" name="count" type="number" inputmode="numeric" min="1" max="'+r.count+'" placeholder="All"></label>'+
+        '<label class="f" id="wl">Shop name<input class="in" name="where" maxlength="60" list="shl"><datalist id="shl">'+shops.map(function(s){return '<option value="'+esc(s)+'">'}).join("")+'</datalist></label></div>'+
+        '<button class="bt w">Move cards</button><div class="err" role="alert"></div></form>'+
+      '<div class="card"><h2>Cards</h2><div class="tw"><table><thead><tr><th>No.</th><th style="text-align:left">Code</th><th>Where</th><th>Status</th></tr></thead><tbody>'+
+        j.cards.map(function(c){var k=c.status==="new"?c.stage:c.status;return '<tr><td>'+c.n+'</td><td style="text-align:left"><a href="#card/'+c.code+'" class="mono">'+c.code+'</a></td><td>'+esc(c.where||"")+'</td><td><span class="chip c-'+k+'">'+STG[k]+(c.locked?" · locked":"")+"</span></td></tr>"}).join("")+'</tbody></table></div></div>';
+    var f=$("#mv"),wl=$("#wl"),sync=function(){var to=f.elements.to.value;wl.hidden=!(to==="shop"||to==="sold");wl.firstChild.textContent=to==="sold"?"Where it was sold (optional)":"Shop name"};
+    f.elements.to.onchange=sync;sync();
+    if(!f.elements.from.options.length){f.querySelector("button").disabled=true;f.querySelector(".err").textContent="Every card in this run is activated or cancelled."}
+    f.onsubmit=async function(e){e.preventDefault();var er=f.querySelector(".err");er.textContent="";
+      if(f.elements.from.value===f.elements.to.value&&f.elements.to.value!=="shop"){er.textContent="Choose a different place to move the cards to.";return}
+      try{var m=await api({action:"cards-move",run:r.id,from:f.elements.from.value,to:f.elements.to.value,count:f.elements.count.value||"all",where:f.elements.where.value});
+        toast(m.moved+" card"+(m.moved===1?"":"s")+" moved");CS=await api({action:"cards-summary"});openRun(r.id)}catch(x){er.textContent=x.message}};
+  }
+  function findCard(code){
+    V.innerHTML=(code?back("cards/find","Find a card"):'<div class="hd"><h1>Find a card</h1><p>Type the code, or paste the link the card’s QR opens.</p></div>'+cardsSeg("find"))+
+      '<form class="card" id="ff"><label class="f">Card code or link<input class="in mono" name="q" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KSAB12CD34" required value="'+esc(code||"")+'"></label><button class="bt w">Find</button><div class="err" role="alert"></div></form><div id="fr"></div>';
+    bindSeg();var f=$("#ff");f.onsubmit=function(e){e.preventDefault();var q=f.elements.q.value.trim();if(q)go("card/"+q.replace(/^.*\/k\//i,""))};
+    if(code)look(code);
+  }
+  async function look(q){
+    var er=$("#ff .err"),out=$("#fr");er.textContent="";out.innerHTML="";
+    var c;try{c=(await api({action:"cards-find",q:q})).card}catch(e){er.textContent=e.message;return}
+    var k=c.status==="new"?c.stage:c.status,mid=c.page?c.page.split("/").pop():"";
+    out.innerHTML='<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><b class="mono" style="font-size:20px">'+c.code+'</b><span class="chip c-'+k+'">'+STG[k]+'</span></div>'+
+      '<dl class="kv" style="margin-top:14px">'+(c.run?'<dt>Design</dt><dd>'+esc(c.run.name)+'</dd><dt>Print run</dt><dd><a href="#run/'+esc(c.run.id)+'">'+dt(c.run.created)+" · "+c.run.count+' cards</a></dd><dt>Number in the run</dt><dd>'+c.n+" of "+c.run.count+'</dd>':'<dt>Type</dt><dd>Prepaid code (not a printed gift card)</dd>')+
+      '<dt>Unlocks</dt><dd>'+esc(KIND[c.tier]||c.tier)+'</dd>'+(c.where?'<dt>'+(c.stage==="shop"?"Shop":"Sold through")+'</dt><dd>'+esc(c.where)+'</dd>':"")+
+      (c.status==="active"?'<dt>Activated</dt><dd>'+dt(c.claimedAt)+'</dd><dt>Their keepsake</dt><dd>'+(mid&&page(mid)?'<a href="#k/'+esc(mid)+'">'+esc(page(mid).title)+"</a>":'<a href="'+esc(c.page)+'" target="_blank" rel="noopener">Open</a>')+'</dd>':'<dt>Wrong PIN tries</dt><dd>'+c.fails+(c.locked?" · locked":"")+'</dd>')+
+      '<dt>PIN</dt><dd><button class="bt gh sm" id="sp">Show PIN</button></dd></dl>'+
+      '<div class="acts">'+(c.locked?'<button class="bt" id="ul">Unlock card</button>':"")+(c.status==="new"?'<button class="bt dz" id="vd">Cancel this card</button>':c.status==="void"?'<button class="bt" id="rs">Bring card back</button>':"")+'</div><div class="err" role="alert"></div></div>';
+    var e2=out.querySelector(".err"),act=function(b,msg){return async function(){try{await api(b);toast(msg);look(c.code)}catch(x){e2.textContent=x.message}}};
+    $("#sp").onclick=function(){this.outerHTML='<span class="pin">'+esc(c.pin)+"</span>"};
+    if($("#ul"))$("#ul").onclick=act({action:"cards-unlock",q:c.code},"Card unlocked");
+    if($("#rs"))$("#rs").onclick=act({action:"cards-void",q:c.code,on:false},"Card is usable again");
+    if($("#vd"))$("#vd").onclick=function(){var b=this;if(b.dataset.sure){act({action:"cards-void",q:c.code,on:true},"Card cancelled")()}else{b.dataset.sure="1";b.textContent="Tap again to cancel it";e2.textContent="A cancelled card can’t be activated. You can bring it back later."}};
+  }
+
+  // ---------- codes & coupons ----------
+  function codes(){
+    V.innerHTML=back("home","Today")+'<div class="hd"><h1>Codes &amp; coupons</h1><p>Creator codes give a buyer a discount and the creator a share. Coupons are discounts only.</p></div>'+
+      '<h2 class="sub">Creator codes</h2>'+(CODES.length?CODES.map(function(c){return '<div class="li" style="cursor:default"><span class="t"><b>'+esc(c.code)+" · "+esc(c.name||"Creator")+'</b><span class="chip'+(c.active===false?" gr":" ok")+'">'+(c.active===false?"Paused":"On")+'</span></span><p>'+(+c.discount||0)+"% off for buyers · "+(+c.commission||0)+'% to the creator</p><p>'+(+c.sales||0)+" orders · "+money(c.revenue)+" sales · "+money(c.earned)+" earned · <b style=\"color:var(--ink)\">"+money(c.owed)+' still to pay</b></p>'+
+        '<div class="acts"><button class="bt gh sm" data-tg="'+esc(c.code)+'">'+(c.active===false?"Turn on":"Pause")+'</button>'+(c.owed>0?'<button class="bt sm" data-po="'+esc(c.code)+'" data-amt="'+c.owed+'">Mark '+money(c.owed)+' as paid</button>':"")+(c.contact?'<a class="bt gh sm" href="'+(/@/.test(c.contact)?"mailto:"+esc(c.contact):esc(wa(c.contact)))+'" target="_blank" rel="noopener">Contact</a>':"")+'</div><div class="err" role="alert"></div></div>'}).join(""):'<div class="card empty">No creator codes yet.</div>')+
+      '<form class="card" id="nc"><h2>New creator code</h2><div class="row2"><label class="f">Code<input class="in mono" name="code" maxlength="20" required placeholder="PRIYA10" autocapitalize="characters"></label><label class="f">Creator’s name<input class="in" name="name" maxlength="60"></label></div>'+
+        '<div class="row2"><label class="f">Buyer discount (%)<input class="in" name="discount" type="number" min="0" max="50" value="10"></label><label class="f">Creator share (%)<input class="in" name="commission" type="number" min="0" max="60" value="25"></label></div>'+
+        '<label class="f">WhatsApp or email (optional)<input class="in" name="contact" maxlength="80"></label><button class="bt w">Make the code</button><div class="err" role="alert"></div></form>'+
+      '<h2 class="sub">Coupons</h2>'+(COUPONS.length?COUPONS.map(function(c){return '<div class="li" style="cursor:default"><span class="t"><b>'+esc(c.name||(c.codes.length===1?c.codes[0]:"Coupons"))+'</b><span class="chip'+(c.expired||!c.active?" gr":" ok")+'">'+(c.expired?"Ended":c.active?"On":"Paused")+'</span></span><p>'+(c.type==="flat"?money(c.value)+" off":c.value+"% off")+" · "+c.codes.length+" code"+(c.codes.length===1?"":"s")+" · used "+(c.used||0)+" time"+(c.used===1?"":"s")+(c.expires?" · ends "+esc(c.expires):"")+'</p><p class="mono" style="font-size:12.5px">'+esc(c.codes.slice(0,6).join(" "))+(c.codes.length>6?" …":"")+'</p>'+
+        '<div class="acts"><button class="bt gh sm" data-ct="'+esc(c.id)+'">'+(c.active?"Pause":"Turn on")+'</button><button class="bt gh sm" data-cc="'+esc(c.id)+'">Copy codes</button></div><div class="err" role="alert"></div></div>'}).join(""):'<div class="card empty">No coupons yet.</div>')+
+      '<form class="card" id="np"><h2>New coupon</h2><div class="row2"><label class="f">Discount<select class="in" name="type"><option value="percent">Percent off</option><option value="flat">Rupees off</option></select></label><label class="f">How much<input class="in" name="value" type="number" min="1" value="20" required></label></div>'+
+        '<div class="row2"><label class="f">Code (for one code)<input class="in mono" name="code" maxlength="20" placeholder="VALENTINE" autocapitalize="characters"></label><label class="f">Or how many random codes<input class="in" name="count" type="number" min="1" max="200" value="1"></label></div>'+
+        '<div class="row2"><label class="f">Last day (optional)<input class="in" name="expires" type="date"></label><label class="f">Uses per code (0 = no limit)<input class="in" name="maxUses" type="number" min="0" value="0"></label></div>'+
+        '<label class="f">Name (optional)<input class="in" name="name" maxlength="60" placeholder="Valentine’s week"></label><button class="bt w">Make the coupon</button><div class="err" role="alert"></div></form>';
+    var after=async function(msg){toast(msg);await load()};
+    var er=function(el){return el.closest(".li,.card").querySelector(".err")};
+    $$("[data-tg]").forEach(function(b){b.onclick=async function(){try{await api({action:"code-toggle",code:b.dataset.tg});after("Saved")}catch(x){er(b).textContent=x.message}}});
+    $$("[data-po]").forEach(function(b){b.onclick=async function(){if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again: you paid "+money(b.dataset.amt);return}try{await api({action:"code-payout",code:b.dataset.po,amount:b.dataset.amt});after("Payout recorded")}catch(x){er(b).textContent=x.message}}});
+    $$("[data-ct]").forEach(function(b){b.onclick=async function(){try{await api({action:"coupon-toggle",id:b.dataset.ct});after("Saved")}catch(x){er(b).textContent=x.message}}});
+    $$("[data-cc]").forEach(function(b){b.onclick=function(){var c=COUPONS.filter(function(x){return x.id===b.dataset.cc})[0];navigator.clipboard.writeText(c.codes.join("\n")).then(function(){toast(c.codes.length+" code"+(c.codes.length===1?"":"s")+" copied")})}});
+    var nc=$("#nc");nc.onsubmit=async function(e){e.preventDefault();var b={action:"code-create"};["code","name","discount","commission","contact"].forEach(function(k){b[k]=nc.elements[k].value});try{await api(b);after("Code made")}catch(x){nc.querySelector(".err").textContent=x.message}};
+    var np=$("#np");np.onsubmit=async function(e){e.preventDefault();var b={action:"coupon-create"};["type","value","code","count","expires","maxUses","name"].forEach(function(k){b[k]=np.elements[k].value});if(b.code)b.count=1;try{await api(b);after("Coupon made")}catch(x){np.querySelector(".err").textContent=x.message}};
+  }
+
+  // ---------- enquiries ----------
+  function leadRow(l){return '<div class="li" style="cursor:default"><span class="t"><b>'+esc(l.name||"Enquiry")+'</b><small>'+when(l.at)+'</small></span><p>'+esc([l.type,l.business].filter(Boolean).join(" · "))+'</p>'+(l.message?'<p style="color:var(--ink)">'+esc(l.message)+"</p>":"")+'<div class="acts">'+(l.phone?'<a class="bt sm" href="'+esc(wa(l.phone,"Hi "+(l.name||"")+", this is Keepsake. Thanks for your message!"))+'" target="_blank" rel="noopener">WhatsApp</a><a class="bt gh sm" href="tel:'+esc(l.phone)+'">Call '+esc(l.phone)+"</a>":"")+"</div></div>"}
+  function enquiries(){
+    V.innerHTML=back("home","Today")+'<div class="hd"><h1>Enquiries</h1><p>Messages from the contact form, newest first. The form is shared with the business side, so check the type.</p></div>'+
+      (LEADS.length?LEADS.map(leadRow).join(""):'<div class="card empty"><b>No enquiries yet</b>Messages from the website show up here.</div>');
+  }
+
+  if(KEY)load();else show(false);
+})();
+</script>
+</body></html>
