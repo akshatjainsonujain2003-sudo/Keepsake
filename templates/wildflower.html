@@ -112,7 +112,7 @@ section{position:relative;padding:clamp(80px,12vw,150px) 0}
 .song{text-align:center}
 .song blockquote{margin:0 auto;max-width:17ch;font:400 clamp(30px,5.4vw,50px)/1.18 var(--display)}
 .player{position:relative;margin:64px auto 0;width:min(460px,100%);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;text-align:left;background:var(--paper);padding:16px 22px 16px 16px;box-shadow:0 1px 0 var(--rule),0 24px 50px -30px #2a292266}
-.player .lilies{left:-58px;top:-78px;width:150px;rotate:-8deg;z-index:3}
+.player .lilies{left:-58px;top:-52px;width:150px;rotate:-8deg;z-index:3}
 .disc{position:relative;width:160px;height:116px}
 .disc .cover{position:relative;z-index:2;width:116px;height:116px;object-fit:cover;box-shadow:4px 0 10px #0003}
 .disc .rec{position:absolute;z-index:1;top:3px;left:14px;width:110px;height:110px;transition:left .7s cubic-bezier(.2,.7,.2,1)}
@@ -124,10 +124,11 @@ section{position:relative;padding:clamp(80px,12vw,150px) 0}
 .prog b{position:absolute;inset:0 auto 0 0;width:0;background:var(--olive);transition:width .3s linear}
 .ctrl{display:flex;align-items:center;gap:14px;margin-top:10px}
 .ctrl button{border:0;background:none;padding:0;cursor:pointer;color:var(--ink)}
-.ctrl .play{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center}
-.ctrl small{white-space:nowrap;font:500 12px var(--sans);color:var(--soft);margin-left:auto}
+.ctrl .play{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center}
+.ctrl small{font:500 12px/1.35 var(--sans);color:var(--soft);margin-left:auto;min-width:0}
+.player>div{min-width:0}
 .song .cap{margin-top:18px;font-style:italic;color:var(--soft)}
-@media(max-width:520px){.player .lilies{left:-24px;top:-86px;width:120px}.disc{width:140px}.disc .cover{width:104px;height:104px}.disc .rec{width:98px;height:98px}.player.on .disc .rec{left:40px}}
+@media(max-width:520px){.player .lilies{left:-22px;top:-40px;width:96px}.disc{width:140px}.disc .cover{width:104px;height:104px}.disc .rec{width:98px;height:98px}.player.on .disc .rec{left:40px}}
 
 /* ---------- countdown ---------- */
 .count{background:var(--deep);color:var(--paper);padding:clamp(80px,11vw,130px) 0;overflow:hidden}
@@ -161,6 +162,7 @@ section{position:relative;padding:clamp(80px,12vw,150px) 0}
 .moments .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px;gap:20px}
 .moments .head p{font-style:italic;color:var(--soft);max-width:28ch;margin:0}
 .moments .dried{right:-30px;top:-40px;width:min(170px,32vw);rotate:14deg;z-index:2}
+@media(max-width:620px){.moments .head{flex-direction:column;align-items:flex-start;gap:10px}.moments .head p{max-width:64%}.moments .dried{top:-70px;width:96px}}
 .strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1120px)/2));padding:20px max(20px,calc((100vw - 1120px)/2)) 30px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip figure{flex:0 0 auto;margin:0;scroll-snap-align:start;background:#fffdf8;padding:12px 12px 14px;box-shadow:0 14px 30px -16px #2a292266}
