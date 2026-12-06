@@ -251,7 +251,7 @@ html.ks-preview .dark{display:none}
   let S = 1, X = 0, Y = 0;
   function fit() {
     const w = col.clientWidth, h = col.clientHeight, ph = $("#panel").offsetHeight, avail = h - ph + 40;
-    S = Math.max(w / 1024, avail / 1536); X = (w - 1024 * S) / 2; Y = avail - 1536 * S;
+    S = Math.max(w / 1024, Math.min(avail / 1536, w / 860)); X = (w - 1024 * S) / 2; Y = Math.min(0, avail - 1536 * S);
     stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`;
   }
   addEventListener("resize", fit);

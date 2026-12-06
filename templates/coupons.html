@@ -53,7 +53,7 @@ img:not([src]){visibility:hidden}
 @media (prefers-reduced-motion:no-preference){.yay .duck2{animation:hop .8s .4s ease-in-out 2}}
 @keyframes hop{50%{transform:translateY(-34px)}}
 .duckbtn{left:80px;top:930px;width:280px;height:340px;border-radius:40%;z-index:5}
-.left{left:800px;top:300px;padding:8px 16px;border-radius:99px;background:#fff;color:var(--ink);font:700 30px/1 var(--round);text-align:center;box-shadow:0 8px 16px -8px #1f3b3388;rotate:8deg;z-index:4}
+.left{left:calc(var(--vr,1024px) - 140px);top:340px;padding:8px 16px;border-radius:99px;background:#fff;color:var(--ink);font:700 30px/1 var(--round);text-align:center;box-shadow:0 8px 16px -8px #1f3b3388;rotate:8deg;z-index:4}
 .left small{display:block;font:600 16px var(--round);color:var(--mu)}
 .star{position:absolute;z-index:8;color:var(--butter);pointer-events:none;animation:twk 2.2s ease-out forwards;text-shadow:0 0 14px #fff6}
 @keyframes twk{0%{transform:scale(0);opacity:0}25%{transform:scale(1.2) rotate(40deg);opacity:1}100%{transform:translate(var(--dx),-360px) scale(.6) rotate(160deg);opacity:0}}
@@ -143,8 +143,8 @@ img:not([src]){visibility:hidden}
   let S = 1;
   function fit() {
     const w = col.clientWidth, h = col.clientHeight, ph = $("#panel").offsetHeight, avail = h - ph + 40;
-    S = Math.max(w / 1024, avail / 1330); const X = (w - 1024 * S) / 2, Y = Math.min(0, avail - 1330 * S);
-    stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`;
+    S = Math.max(w / 1024, Math.min(avail / 1330, w / 840)); const X = (w - 1024 * S) / 2, Y = Math.min(0, avail - 1330 * S);
+    stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`; stage.style.setProperty("--vl", (-X / S) + "px"); stage.style.setProperty("--vr", ((w - X) / S) + "px");
     const n = $("[data-name]"); if (n.textContent) { n.style.setProperty("--fs", "420px"); const r = document.createRange(); r.selectNodeContents(n); const tw = r.getBoundingClientRect().width / S, vis = w / S * .92; if (tw > vis) n.style.setProperty("--fs", Math.floor(420 * vis / tw) + "px"); }
   }
   addEventListener("resize", fit);
