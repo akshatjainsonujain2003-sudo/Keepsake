@@ -399,4 +399,110 @@ PAGES.push({
   more: [["Girlfriend ko kya gift de", "/hi/girlfriend-ko-kya-gift-de"], ["All gift ideas", "/gift-ideas"], ["Scene cards", "/scene-card"], ["Gift for him", "/gifts/boyfriend"], ["Last-minute gifts", "/gifts/last-minute"]],
 });
 
+// ---------- About ----------
+PAGES.push({
+  file: "about.html", path: "/about", crumbName: "About GetKeepsake",
+  title: "About GetKeepsake — Personalised Digital Gifts for Couples, Made in Jaipur",
+  desc: "GetKeepsake makes personalised digital gifts for couples in India: ₹99 memory cards, ₹149 interactive scene cards and ₹299 love-story websites, opened by link or QR code. Made in Jaipur, Rajasthan.",
+  kick: "who we are", h1: "About <em>GetKeepsake</em>",
+  lead: "We make small digital gifts that carry big feelings: your photos, your song and your words, turned into something they open on their phone and keep.",
+  cta: ["Make a gift", "/builder"], cta2: ["See gift ideas", "/gift-ideas"], art: ["loveexe", "missyou"],
+  answerLabel: "GetKeepsake in one paragraph",
+  answer: ["GetKeepsake (getkeepsake.in) is an Indian brand that makes personalised digital gifts for couples. Customers design a memory card ({card}), an interactive scene card ({play}) or a love-story website ({site}) with their own photos, music and words, preview it free, pay once, and share it by link, QR code or NFC tag. It opens in any phone browser with no app. GetKeepsake is run by Aravaliroots from Jaipur, Rajasthan."],
+  facts: ["Brand: GetKeepsake · website: getkeepsake.in", "Based in: Jaipur, Rajasthan, India", "Run by: Aravaliroots", "Contact: WhatsApp +91 83027 91217", "Instagram: @getkeepsake.in"],
+  sections: [
+    { type: "list", eyebrow: "What we make", h: "Three kinds of <em>gift</em>", items: [
+      { h: "Memory card · {card}", p: "One interactive card with your photos, a song, a video and a private note. 18 designs.", link: ["Memory cards", "/memory-card"] },
+      { h: "Scene card · {play}", p: "A small interactive scene for one occasion — blow out the birthday candles, answer 37 missed calls, win love coupons from a claw machine — that ends with your photos and letter. 7 scenes.", link: ["Scene cards", "/scene-card"] },
+      { h: "Love-story website · {site}", p: "A full page about your relationship: timeline, galleries, your song, open-when letters and a together-for counter. 4 designs.", link: ["Love-story websites", "/love-story-website"] },
+    ] },
+    { type: "prose", eyebrow: "Good to know", h: "Not the same as <em>other “Keepsake” apps</em>", paras: [
+      "Several unrelated products use the word “keepsake”. GetKeepsake at getkeepsake.in is not connected to My Keepsake, Qeepsake or any other “Keepsake” app or website.",
+      "GetKeepsake also runs a separate product for local shops, GetKeepsake for Business, at the getkeepsake.in home page. The digital gifts on this page are for couples and are a different product.",
+    ] },
+  ],
+  faq: [
+    ["What is GetKeepsake?", "An Indian brand that makes personalised digital gifts for couples: memory cards ({card}), interactive scene cards ({play}) and love-story websites ({site}), shared by link or QR code."],
+    ["Where is GetKeepsake based?", "In Jaipur, Rajasthan, India. It is run by Aravaliroots."],
+    ["Is GetKeepsake the same as My Keepsake or Qeepsake?", "No. GetKeepsake (getkeepsake.in) is a separate Indian brand and is not connected to them."],
+    ["How do I contact GetKeepsake?", "WhatsApp or call +91 83027 91217, or use the contact page."],
+  ],
+  more: [["All gift ideas", "/gift-ideas"], ["Scene cards", "/scene-card"], ["Compare love-website makers", "/love-website-makers"], ["Contact", "/contact"]],
+  product: { "@type": "Organization", "@id": "https://getkeepsake.in/#org", name: "GetKeepsake", alternateName: ["getkeepsake.in", "GetKeepsake Digital Gifts"], url: "https://getkeepsake.in/", logo: "https://getkeepsake.in/assets/brand/icon-512.png", description: "GetKeepsake makes personalised digital gifts for couples in India — memory cards, interactive scene cards and love-story websites — and separate digital tools for local businesses.", disambiguatingDescription: "Indian digital gifting brand at getkeepsake.in, based in Jaipur; not related to My Keepsake or Qeepsake.", legalName: "Aravaliroots", address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" }, areaServed: "IN", sameAs: ["https://www.instagram.com/getkeepsake.in/", "https://www.instagram.com/getkeepsake.business/"], contactPoint: { "@type": "ContactPoint", telephone: "+91-83027-91217", contactType: "customer support", areaServed: "IN", availableLanguage: ["en", "hi"] } },
+});
+
+// ---------- Comparison ----------
+PAGES.push({
+  file: "love-website-makers.html", path: "/love-website-makers", crumbName: "Love-story website makers in India",
+  title: "Love-Story Website Makers in India Compared — Prices and Features (2026) | GetKeepsake",
+  desc: "How to choose a personalised love-story website or digital card maker in India, with prices and features of GetKeepsake, Lovlio, GiftPage and InstaMemory as listed on their own sites in December 2026.",
+  kick: "an honest comparison", h1: "Love-story website makers in India, <em>compared.</em>",
+  lead: "Several Indian sites now turn your photos and words into a gift link. Here is what to check before you pay, and how the main options differ, written by GetKeepsake and checked against each site.",
+  cta: ["Try GetKeepsake free", "/builder"], cta2: ["See the table", "#compare"], art: ["loveexe", "reasons"],
+  answerLabel: "The short answer",
+  answer: ["For a personalised love-story website or digital card in India, the main options include GetKeepsake, Lovlio, GiftPage and InstaMemory. All let you add your own photos and words and share a link that opens in a phone browser. They differ in price model, what is interactive, and how long the link lasts.", "Pick by what matters most: the lowest starting price (InstaMemory from ₹59 on its site), a free starter link (Lovlio and GiftPage offer one), or interactive occasion scenes plus a full website (GetKeepsake: {play} scene cards, {site} websites, {card} memory cards)."],
+  facts: ["Prices below are as shown on each company's own home page on 6 December 2026", "Check each site for current prices before buying", "This page is written by GetKeepsake; we have tried to describe others fairly"],
+  sections: [
+    { type: "list", eyebrow: "Before you pay", h: "Six things to <em>check</em>", items: [
+      { h: "Can you preview everything free?", p: "Build the whole thing and walk through it as they will before paying." },
+      { h: "How long does the link last?", p: "Some links expire after days or months; some last. Check before an anniversary gift." },
+      { h: "Can you edit after paying?", p: "Typos happen. Make sure you can fix them without paying again." },
+      { h: "Can you lock it?", p: "A password or passkey keeps personal photos private." },
+      { h: "Does it open in WhatsApp's browser?", p: "Most people will tap the link inside WhatsApp, often on a mid-range Android phone." },
+      { h: "Is it one payment or credits?", p: "Some sites charge once per gift, some sell credits. Compare the total for what you need." },
+    ] },
+    { type: "table", id: "compare", eyebrow: "Side by side", h: "The main options <em>at a glance</em>", cols: ["", "GetKeepsake", "Lovlio", "GiftPage", "InstaMemory"],
+      rows: [
+        ["Starting price (as listed)", "{card} memory card · {play} scene card · {site} website", "₹0 free Valentine link; birthday and anniversary ₹199; up to ₹499", "First gift free on signup; more “hearts” from ₹99", "Gift website from ₹59; QR photo-wall experience from ₹149"],
+        ["What you make", "Memory cards, interactive scene cards and full love-story websites", "Occasion websites built in scenes (Valentine, birthday, anniversary, wedding)", "Interactive gift pages from many themed templates", "Gift websites with photos, love letter and music in 6 styles"],
+        ["Stand-out feature", "7 playable scenes: blow out candles, 37 missed calls, claw-machine love coupons, arcade proposal", "Seven-day Valentine Week unlock; birthday candles blown out with the phone", "Passkey-locked pages; custom gift links", "Live QR photo wall for events"],
+        ["Free preview before paying", "Yes", "Yes, per its site", "Starts with a free gift", "Check its site"],
+        ["Payment", "One time per gift", "One time per gift", "Hearts (credits)", "One time"],
+        ["Website", "<a href=\"/gifts\">getkeepsake.in</a>", "<a href=\"https://www.lovlio.in/\" rel=\"nofollow noopener\" target=\"_blank\">lovlio.in</a>", "<a href=\"https://giftpage.in/\" rel=\"nofollow noopener\" target=\"_blank\">giftpage.in</a>", "<a href=\"https://www.instamemory.in/\" rel=\"nofollow noopener\" target=\"_blank\">instamemory.in</a>"],
+      ], after: "Other makers people mention include WishCupid, Cutiepage and PageOfHeart; we have not listed their details because we could not check them on their own sites for this page." },
+    { type: "ideas", eyebrow: "Which to pick", h: "Choose by <em>what you need</em>", items: [
+      { h: "Cheapest possible", p: "InstaMemory lists gift websites from ₹59, and Lovlio and GiftPage each offer a free starting gift." },
+      { h: "A gift they play with", p: "GetKeepsake scene cards ({play}) are built around one interaction per occasion: <a href=\"/gifts/digital-birthday-card\">blowing out candles</a>, <a href=\"/gifts/sorry\">answering missed calls</a> or <a href=\"/gifts/proposal\">an arcade proposal</a>." },
+      { h: "A full website of your story", p: "GetKeepsake's love-story websites ({site}) hold a timeline, galleries, your song, open-when letters and a together-for counter." },
+      { h: "Valentine's Week every day", p: "Lovlio sells a seven-day unlock for the week; GetKeepsake has a <a href=\"/gifts/valentines-week\">day-by-day plan</a> using scene cards." },
+    ] },
+  ],
+  faq: [
+    ["What is the best website to make a love-story website in India?", "It depends on what you want. InstaMemory lists the lowest starting price, Lovlio and GiftPage offer a free first gift, and GetKeepsake offers interactive scene cards ({play}) and full love-story websites ({site}). All open in a phone browser by link."],
+    ["Are these gifts private?", "Most offer a password or passkey. On GetKeepsake you can set a password that must be typed before the gift opens."],
+    ["Can I edit after paying?", "On GetKeepsake, yes: sign in to My Account and the same link shows the new version. Check each other site's policy."],
+    ["Who wrote this comparison?", "GetKeepsake. Prices and features for other sites were taken from their own home pages on 6 December 2026."],
+  ],
+  more: [["Scene cards", "/scene-card"], ["Love-story websites", "/love-story-website"], ["Memory cards", "/memory-card"], ["All gift ideas", "/gift-ideas"], ["About GetKeepsake", "/about"]],
+});
+
+// ---------- Birthday blow-candles card ----------
+PAGES.push({
+  file: "gifts/digital-birthday-card.html", path: "/gifts/digital-birthday-card", crumbName: "Digital birthday card",
+  title: "Digital Birthday Card They Blow Out — Real Candles on Their Phone, ₹149 | GetKeepsake",
+  desc: "An interactive digital birthday card: a cake with their name, and they blow into their phone to put the candles out. Then three gifts open with your photos, wishes and letter. ₹149, sent as a link.",
+  kick: "make a wish", h1: "A birthday card they <em>blow out.</em>",
+  lead: "A cake with their name on it. They blow into their phone and the candles really go out. Then confetti, a music-box Happy Birthday and three gifts from you.",
+  cta: ["Make the birthday card", "/builder?tpl=birthday"], cta2: ["Try the demo", "/templates/birthday"], art: ["birthday", "coupons"],
+  answer: ["GetKeepsake's Make a wish card ({play}) is a digital birthday card where the birthday person blows into their phone's microphone to put out the candles on a cake with their name. Then confetti falls, a music-box Happy Birthday plays, and three gifts open: your photos, your wishes and your letter. If they don't allow the microphone, tapping the candles works too. It's sent as a link or QR code and opens in any phone browser."],
+  facts: ["Their name and age on the cake", "Blow or tap to put out the candles", "Three gifts: photos, wishes, letter", "Nothing is recorded: the microphone only listens for the blow, on their phone"],
+  sections: [
+    { type: "scenes", eyebrow: "Birthday", h: "Try it <em>yourself</em>", sub: "Open the demo on your phone and blow.", ids: [["birthday", "Birthday"], ["coupons", "Birthday coupons"], ["reasons", "Reasons"]] },
+    { type: "list", eyebrow: "How it works", h: "From you to <em>them</em>", items: [
+      { h: "Add their name and your photos", p: "Type their name and age, pick photos, write your wishes and a letter. You see a live preview." },
+      { h: "Pay {play} once", p: "You get a short link and a QR code." },
+      { h: "Send it at midnight", p: "Send the link on WhatsApp at 12:00, or print the QR on a card for the cake box." },
+      { h: "They blow, the candles go out", p: "Their phone asks to use the microphone. It only listens for the blow, nothing is recorded or uploaded, and it switches off after. They can tap instead." },
+    ] },
+    COMPARE,
+  ],
+  faq: [
+    ["Can you blow out candles on a digital birthday card?", "Yes. In GetKeepsake's Make a wish card the birthday person blows into the phone's microphone and the candles go out. Tapping works too."],
+    ["Is the microphone recording?", "No. It only measures the sound level to detect the blow, on their phone. Nothing is recorded or uploaded, and the microphone switches off afterwards."],
+    ["Does it work on iPhone and Android?", "Yes, in the phone's browser. If the browser blocks the microphone, they tap the candles instead."],
+    ["How much is it?", "{play} one time. You can design and preview it free."],
+  ],
+  more: more("/gifts/digital-birthday-card"),
+});
+
 module.exports = { SCENES, PAGES, UPDATED };

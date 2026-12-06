@@ -37,7 +37,7 @@ const CSS = `.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.why
 @media(max-width:640px){.tbl-wrap{border:0;background:none;overflow:visible}.tbl{min-width:0}.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:auto}.tbl tr{background:#fff;border:1px solid #2a040918;border-radius:18px;padding:14px 16px;margin-bottom:12px}.tbl th,.tbl td{border:0;padding:3px 0}.tbl tbody th{font-size:17px;white-space:normal;margin-bottom:4px}.tbl td::before{content:attr(data-l) ': ';font-weight:600;color:#6e1a26}.tbl td[data-l='']::before{content:none}}
 @media(max-width:900px){.why{grid-template-columns:1fr 1fr}}@media(max-width:560px){.why,.ideas{grid-template-columns:1fr}.list>div{padding:18px 18px 18px 62px}.list>div::before{left:16px}.answer{padding:22px 20px}}`;
 
-const NAV = `<header class="nav"><div class="nav-in"><a class="brand" href="/gifts">Keepsake</a><a class="btn gold sm nav-cta" href="/builder">Make yours</a><button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button><nav id="menu" class="nav-links" aria-label="Main"><a href="/gift-ideas">Gift ideas</a><a href="/scene-card">Scene cards</a><a href="/designs#websites">Websites</a><a href="/designs#cards">Cards</a><a href="/gifts#pricing">Pricing</a><a href="https://wa.me/918302791217?text=Hi%20Keepsake" target="_blank" rel="noopener">Contact</a><a href="/account">My account</a><a class="btn gold sm" href="/builder">Make yours</a></nav></div></header>`;
+const NAV = `<header class="nav"><div class="nav-in"><a class="brand" href="/gifts" aria-label="GetKeepsake home">Keepsake</a><a class="btn gold sm nav-cta" href="/builder">Make yours</a><button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button><nav id="menu" class="nav-links" aria-label="Main"><a href="/gift-ideas">Gift ideas</a><a href="/scene-card">Scene cards</a><a href="/designs#websites">Websites</a><a href="/designs#cards">Cards</a><a href="/gifts#pricing">Pricing</a><a href="https://wa.me/918302791217?text=Hi%20Keepsake" target="_blank" rel="noopener">Contact</a><a href="/account">My account</a><a class="btn gold sm" href="/builder">Make yours</a></nav></div></header>`;
 
 const tick = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.200 4.200L19 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const FOOT = `<footer class="kfoot">
@@ -53,17 +53,17 @@ const FOOT = `<footer class="kfoot">
       </div>
       <nav class="kf-links" aria-label="Footer">
         <div><h3>Make</h3><a href="/builder">A love-story website</a><a href="/scene-card">A scene card</a><a href="/studio">A memory card</a><a href="/designs">All designs</a><a href="/gifts#pricing">Pricing</a></div>
-        <div><h3>For</h3><a href="/gift-ideas">All gift ideas</a><a href="/gifts/anniversary">Anniversary</a><a href="/gifts/birthday">Birthday</a><a href="/gifts/girlfriend">Her</a><a href="/gifts/boyfriend">Him</a><a href="/gifts/wife">Wife</a><a href="/gifts/husband">Husband</a><a href="/gifts/sorry">Saying sorry</a><a href="/gifts/proposal">A proposal</a><a href="/gifts/long-distance">Long-distance</a><a href="/gifts/last-minute">Last minute</a><a href="/gifts/under-200">Under ₹200</a><a href="/gifts/valentines-week">Valentine's Week</a></div>
-        <div><h3>Keepsake</h3><a href="/account">My account</a><a href="/digital-gifts">Digital gifts</a><a href="/shops">For businesses</a><a href="https://www.instagram.com/getkeepsake.in/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.400" cy="6.600" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a></div>
+        <div><h3>For</h3><a href="/gift-ideas">All gift ideas</a><a href="/gifts/anniversary">Anniversary</a><a href="/gifts/birthday">Birthday</a><a href="/gifts/digital-birthday-card">Birthday card</a><a href="/gifts/girlfriend">Her</a><a href="/gifts/boyfriend">Him</a><a href="/gifts/wife">Wife</a><a href="/gifts/husband">Husband</a><a href="/gifts/sorry">Saying sorry</a><a href="/gifts/proposal">A proposal</a><a href="/gifts/long-distance">Long-distance</a><a href="/gifts/last-minute">Last minute</a><a href="/gifts/under-200">Under ₹200</a><a href="/gifts/valentines-week">Valentine's Week</a></div>
+        <div><h3>GetKeepsake</h3><a href="/about">About us</a><a href="/love-website-makers">Compare makers</a><a href="/account">My account</a><a href="/digital-gifts">Digital gifts</a><a href="/shops">For businesses</a><a href="https://www.instagram.com/getkeepsake.in/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.400" cy="6.600" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a></div>
       </nav>
     </div>
     <ul class="kf-checks">
       <li>${tick} Ready in about 10 minutes</li><li>${tick} Pay once, from <span data-price="card">₹99</span></li><li>${tick} Edit it any time</li><li>${tick} Lock it with a password</li>
     </ul>
     <div class="kf-base">
-      <a class="kf-brand" href="/gifts">Keepsake</a>
+      <a class="kf-brand" href="/gifts" aria-label="GetKeepsake">Keepsake</a>
       <p>Call or WhatsApp <a href="tel:+918302791217">+91 83027 91217</a></p>
-      <p class="kf-legal">&copy; 2026 Keepsake <a href="/terms">Terms</a> <a href="/privacy">Privacy</a> <a href="/refunds">Refunds</a> <a href="/shipping">Delivery</a></p>
+      <p class="kf-legal">&copy; 2026 GetKeepsake <a href="/terms">Terms</a> <a href="/privacy">Privacy</a> <a href="/refunds">Refunds</a> <a href="/shipping">Delivery</a></p>
     </div>
   </div>
 </footer>`;
