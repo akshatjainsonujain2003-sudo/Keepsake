@@ -479,37 +479,49 @@
     </div>
   </section>
 
-  <!-- NEW: Love.exe, the ₹149 interactive card -->
+  <!-- NEW: the ₹149 scene cards, one little world per occasion -->
   <style>
-    .lxs{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
-    .lxs-in{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:clamp(22px,4vw,44px);border-radius:32px;background:radial-gradient(70% 60% at 85% 10%,#FFE08A55,#0000 70%),linear-gradient(160deg,#FFF6EE,#FBE1E4);border:1px solid var(--c-line,#F6CFD3)}
-    @media (min-width:820px){.lxs-in{grid-template-columns:1.1fr .9fr}}
-    .lxs-new{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--c-ink,#4A0D1F);color:#FFE9EE;font:600 13px/1 "DM Sans",sans-serif}
-    .lxs h2{margin:14px 0 12px;font-size:clamp(34px,5vw,60px)}
-    .lxs p{color:var(--c-ink-2,#7E4A57);max-width:46ch;margin:0}
-    .lxs ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
-    .lxs li{display:flex;gap:10px;align-items:center;color:var(--c-ink,#4A0D1F);font-weight:500}
-    .lxs li img{width:34px;height:34px;object-fit:contain;flex:none}
-    .lxs-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-    .lxs-go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--c-ink,#4A0D1F);color:#FFF1EF;font:600 16px "DM Sans",sans-serif;text-decoration:none}
-    .lxs-demo{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:99px;border:1.5px solid #4A0D1F33;color:var(--c-ink,#4A0D1F);font:600 16px "DM Sans",sans-serif;text-decoration:none}
-    .lxs-ph{justify-self:center;width:min(78vw,300px);aspect-ratio:600/1022;border-radius:36px;padding:9px;background:#2A0A12;box-shadow:0 40px 70px -30px #4A0D1F99;rotate:3deg}
-    .lxs-ph img{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block}
+    .occ{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+    .occ-head{text-align:center;max-width:640px;margin:0 auto}
+    .occ-new{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--c-ink,#4A0D1F);color:#FFE9EE;font:600 13px/1 "DM Sans",sans-serif}
+    .occ-head h2{margin:14px 0 10px;font-size:clamp(34px,5vw,60px)}
+    .occ-head p{margin:0 auto;max-width:46ch;color:var(--c-ink-2,#7E4A57)}
+    .occ-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(24px,4vw,40px) -20px 0;padding:6px 20px 18px;scrollbar-width:none}
+    .occ-row::-webkit-scrollbar{display:none}
+    @media (min-width:980px){.occ-row{justify-content:center;overflow:visible}}
+    .occ .occ-row .occ-card{display:block;flex:none;width:min(76vw,290px);scroll-snap-align:center;border-radius:28px;padding:10px 10px 18px;background:var(--bg,#FFF6EE);border:1px solid var(--c-line,#F6CFD3);text-align:center}
+    .occ-ph{position:relative;display:block;aspect-ratio:600/1022;border-radius:22px;overflow:hidden;background:#2A0A12}
+    .occ-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .occ-card:hover .occ-ph img{transform:scale(1.03)}
+    .occ-ph span{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:99px;background:#fffffff0;color:var(--c-ink,#4A0D1F);font:600 12.5px/1 "DM Sans",sans-serif}
+    .occ-card h3{margin:14px 6px 4px;font:700 21px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--c-ink,#4A0D1F)}
+    .occ-card p{margin:0 8px 14px;font-size:14.5px;line-height:1.4;color:var(--c-ink-2,#7E4A57)}
+    .occ-cta{display:flex;gap:8px;justify-content:center}
+    .occ-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--c-ink,#4A0D1F);color:#FFF1EF;font:600 14.5px "DM Sans",sans-serif;text-decoration:none}
+    .occ-try{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #4A0D1F33;color:var(--c-ink,#4A0D1F);font:600 14.5px "DM Sans",sans-serif;text-decoration:none}
   </style>
-  <section class="lxs wrap" id="loveexe">
-    <div class="lxs-in">
-      <div>
-        <span class="lxs-new">New · <span data-price="play">₹149</span></span>
-        <h2 class="d">A little computer that <em>boots up into your story.</em></h2>
-        <p>Love.exe is a tiny pink computer on a desk. They turn on the lamp, press the heart, and LoveOS starts up with everything you put in it.</p>
-        <ul>
-          <li><img src="/assets/loveexe/i-chat.webp" alt="" loading="lazy">Your first chats, typed out again</li>
-          <li><img src="/assets/loveexe/i-reasons.webp" alt="" loading="lazy">Reasons you love them, popping up as “errors”</li>
-          <li><img src="/assets/loveexe/i-letter.webp" alt="" loading="lazy">A letter that types itself, and a printer that prints the last line</li>
-        </ul>
-        <div class="lxs-cta"><a class="lxs-go" href="/builder?tpl=loveexe">Make your Love.exe</a><a class="lxs-demo" href="/templates/loveexe" target="_blank" rel="noopener">Try the demo</a></div>
-      </div>
-      <div class="lxs-ph"><img src="/assets/loveexe/showcase.webp" alt="Love.exe: a pink computer on a desk with photos on the wall and the name Riya" loading="lazy" width="600" height="1022"></div>
+  <section class="occ wrap" id="scenes">
+    <div class="occ-head">
+      <span class="occ-new">New · <span data-price="play">₹149</span> each</span>
+      <h2 class="d">A little world <em>for every occasion.</em></h2>
+      <p>Each card is a tiny scene they play with: one magic moment, then your photos, your words and a letter. Try any of them before you make yours.</p>
+    </div>
+    <div class="occ-row">
+      <article class="occ-card" id="loveexe" style="--bg:#FFF1EC">
+        <a class="occ-ph" href="/templates/loveexe" target="_blank" rel="noopener"><img src="/assets/loveexe/showcase.webp" alt="Love.exe: a pink computer on a desk" loading="lazy" width="600" height="1022"><span>Anniversary</span></a>
+        <h3>Love.exe</h3><p>They press the heart and a little computer boots up into your story.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/loveexe" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=loveexe">Make yours</a></div>
+      </article>
+      <article class="occ-card" style="--bg:#FFF5DF">
+        <a class="occ-ph" href="/templates/birthday" target="_blank" rel="noopener"><img src="/assets/birthday/showcase.webp" alt="Make a wish: a birthday cake with candles and gifts" loading="lazy" width="600" height="1022"><span>Birthday</span></a>
+        <h3>Make a wish</h3><p>They blow into their phone and the candles really go out. Then three gifts.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/birthday" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=birthday">Make yours</a></div>
+      </article>
+      <article class="occ-card" style="--bg:#FFE9EE">
+        <a class="occ-ph" href="/templates/reasons" target="_blank" rel="noopener"><img src="/assets/reasons/showcase.webp" alt="Reasons machine: a red gumball machine of heart capsules" loading="lazy" width="600" height="1022"><span>Valentine’s</span></a>
+        <h3>Reasons machine</h3><p>One coin, one capsule, one reason you love them. The last one is golden.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/reasons" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=reasons">Make yours</a></div>
+      </article>
     </div>
   </section>
 
@@ -681,10 +693,10 @@
         </div>
 
         <div class="price-card">
-          <div class="eyebrow">Love.exe card · New</div>
+          <div class="eyebrow">Scene cards · New</div>
           <div class="amt"><span data-price="play">₹149</span> <small>one-time</small></div>
-          <p>A little pink computer that boots up into your story: photos, first chats, your song, reasons and a letter that types itself.</p>
-          <a class="price-link" href="#loveexe">See Love.exe →</a>
+          <p>A little world they play with for birthdays, anniversaries and Valentine’s: one magic moment, then your photos and letter.</p>
+          <a class="price-link" href="#scenes">See the scenes →</a>
         </div>
 
         <div class="price-card hot">

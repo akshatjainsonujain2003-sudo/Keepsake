@@ -30,8 +30,8 @@ function catalog() {
     products: {
       card: { name: "Template", price: onSale(card, s), ...(s ? { was: card } : {}), desc: "One beautiful memory card from our designs." },
       site: { name: "Custom website", price: onSale(site, s), ...(s ? { was: site } : {}), desc: "A full page for your story: photos, videos, songs, timeline and letters." },
-      // Love.exe: the interactive ₹149 card (a website design, priced on its own). PRICE_PLAY changes it.
-      play: { name: "Love.exe card", price: onSale(rupees(env.PRICE_PLAY, 149), s), ...(s ? { was: rupees(env.PRICE_PLAY, 149) } : {}), desc: "A little pink computer that boots up into your story." },
+      // The ₹149 scene cards (Love.exe, Make a wish, Reasons machine…): website designs priced on their own. PRICE_PLAY changes it.
+      play: { name: "Scene card", price: onSale(rupees(env.PRICE_PLAY, 149), s), ...(s ? { was: rupees(env.PRICE_PLAY, 149) } : {}), desc: "A little world they play with: one magic moment, then your photos and letter." },
       // Business pages for shops and cafes (sold by QR card, paid online by the shop). Never on sale.
       biz: { name: "Business page", price: rupees(env.PRICE_BUSINESS, 1000), desc: "A premium page for your shop: menu, photos, offers, UPI and a loyalty stamp card." }
     },

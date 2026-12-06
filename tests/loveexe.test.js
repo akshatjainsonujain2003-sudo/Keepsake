@@ -14,7 +14,7 @@ test("Love.exe is priced at ₹149, other designs stay ₹299", () => {
   assert.equal(c.products.play.price, c.products.play.was || 149);
   assert.equal(pay.amountFor(lx, "digital").rupees, c.products.play.price);
   assert.equal(pay.amountFor(wf, "digital").rupees, c.products.site.price);
-  assert.match(pay.describe(lx, "digital", false), /Love\.exe/);
+  assert.match(pay.describe(lx, "digital", false), /Scene card/);
 });
 
 test("the design is allowed everywhere a website design is checked", () => {
