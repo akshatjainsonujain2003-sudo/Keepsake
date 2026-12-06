@@ -479,6 +479,40 @@
     </div>
   </section>
 
+  <!-- NEW: Love.exe, the ₹149 interactive card -->
+  <style>
+    .lxs{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+    .lxs-in{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:clamp(22px,4vw,44px);border-radius:32px;background:radial-gradient(70% 60% at 85% 10%,#FFE08A55,#0000 70%),linear-gradient(160deg,#FFF6EE,#FBE1E4);border:1px solid var(--c-line,#F6CFD3)}
+    @media (min-width:820px){.lxs-in{grid-template-columns:1.1fr .9fr}}
+    .lxs-new{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--c-ink,#4A0D1F);color:#FFE9EE;font:600 13px/1 "DM Sans",sans-serif}
+    .lxs h2{margin:14px 0 12px;font-size:clamp(34px,5vw,60px)}
+    .lxs p{color:var(--c-ink-2,#7E4A57);max-width:46ch;margin:0}
+    .lxs ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
+    .lxs li{display:flex;gap:10px;align-items:center;color:var(--c-ink,#4A0D1F);font-weight:500}
+    .lxs li img{width:34px;height:34px;object-fit:contain;flex:none}
+    .lxs-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .lxs-go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--c-ink,#4A0D1F);color:#FFF1EF;font:600 16px "DM Sans",sans-serif;text-decoration:none}
+    .lxs-demo{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:99px;border:1.5px solid #4A0D1F33;color:var(--c-ink,#4A0D1F);font:600 16px "DM Sans",sans-serif;text-decoration:none}
+    .lxs-ph{justify-self:center;width:min(78vw,300px);aspect-ratio:600/1022;border-radius:36px;padding:9px;background:#2A0A12;box-shadow:0 40px 70px -30px #4A0D1F99;rotate:3deg}
+    .lxs-ph img{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block}
+  </style>
+  <section class="lxs wrap" id="loveexe">
+    <div class="lxs-in">
+      <div>
+        <span class="lxs-new">New · <span data-price="play">₹149</span></span>
+        <h2 class="d">A little computer that <em>boots up into your story.</em></h2>
+        <p>Love.exe is a tiny pink computer on a desk. They turn on the lamp, press the heart, and LoveOS starts up with everything you put in it.</p>
+        <ul>
+          <li><img src="/assets/loveexe/i-chat.webp" alt="" loading="lazy">Your first chats, typed out again</li>
+          <li><img src="/assets/loveexe/i-reasons.webp" alt="" loading="lazy">Reasons you love them, popping up as “errors”</li>
+          <li><img src="/assets/loveexe/i-letter.webp" alt="" loading="lazy">A letter that types itself, and a printer that prints the last line</li>
+        </ul>
+        <div class="lxs-cta"><a class="lxs-go" href="/builder?tpl=loveexe">Make your Love.exe</a><a class="lxs-demo" href="/templates/loveexe" target="_blank" rel="noopener">Try the demo</a></div>
+      </div>
+      <div class="lxs-ph"><img src="/assets/loveexe/showcase.webp" alt="Love.exe: a pink computer on a desk with photos on the wall and the name Riya" loading="lazy" width="600" height="1022"></div>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section class="how wrap" id="how">
     <div class="how-grid">
@@ -646,6 +680,13 @@
           <a class="price-link" href="#designs">Browse memory card designs →</a>
         </div>
 
+        <div class="price-card">
+          <div class="eyebrow">Love.exe card · New</div>
+          <div class="amt"><span data-price="play">₹149</span> <small>one-time</small></div>
+          <p>A little pink computer that boots up into your story: photos, first chats, your song, reasons and a letter that types itself.</p>
+          <a class="price-link" href="#loveexe">See Love.exe →</a>
+        </div>
+
         <div class="price-card hot">
           <span class="price-badge">Most loved</span>
           <div class="eyebrow">Love-Story Website</div>
@@ -802,6 +843,6 @@
   go(0);
 })();</script>
 <script src="/assets/ks2.js" defer></script>
-<script src="/assets/ks-sale.v1.js" defer></script>
+<script src="/assets/ks-sale.v2.js" defer></script>
 </body>
 </html>

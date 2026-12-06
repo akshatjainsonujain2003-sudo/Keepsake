@@ -12,7 +12,7 @@ const urlFor = (kind, id) => (kind === "site" ? "/s/" : kind === "biz" ? "/b/" :
 const bigPage = memory => !!memory && (!!memory.store || !!memory.storeAt || (memory.proUntil || 0) > Date.now());
 const tooBig = (data, kind, memory) => JSON.stringify(data).length > (kind === "biz" && bigPage(memory) ? 450000 : MAX[kind]);
 // A website is either section-based (older themes) or one of the designed templates.
-const TEMPLATES = ["wildflower", "candlelit", "mixtape", "sunkissed"];
+const TEMPLATES = ["wildflower", "candlelit", "mixtape", "sunkissed", "loveexe"];
 // A business page (shops, cafes): data.biz === 1 with at least a name.
 const validData = (data, kind) => !!data && (kind === "biz" ? data.biz === 1 && typeof data.t === "string" && !!data.t.trim() : kind === "site" ? (Array.isArray(data.sections) || TEMPLATES.includes(data.tpl)) : Array.isArray(data.i));
 
@@ -120,6 +120,9 @@ module.exports = async (req, res) => {
       if (!memory || memory.owner !== user.id) return db.reply(res, 404, { error: "Memory not found in your account." });
       const kind = kindOf(memory.kind);
       if (!validData(data, kind) || tooBig(data, kind, memory)) return db.reply(res, 400, { error: kind === "biz" && !bigPage(memory) && JSON.stringify(data || {}).length > MAX.biz ? "Your page is too big. Add the Online store to list all your products." : "This memory is empty or too large." });
+      // A Love.exe card paid at ₹149 stays a Love.exe card: it can't be switched to a ₹299 website design.
+      if (kind === "site" && memory.paid !== false && memory.product === "play" && !(data && data.tpl === "loveexe"))
+        return db.reply(res, 400, { error: "This is a Love.exe card, so it keeps the Love.exe design. To make a full love-story website, start a new one." });
       const lockErr = setLock(memory, b); if (lockErr) return db.reply(res, 400, { error: lockErr });
       // A card made from a printed code keeps that card's design.
       memory.data = memory.design && kind === "card" ? require("./_cardtpl").fix(data, memory.design) : data; memory.title = clip(data.t || "Our Memories", 80) || "Our Memories"; memory.updated = Date.now();

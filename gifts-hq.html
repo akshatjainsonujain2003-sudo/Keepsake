@@ -192,9 +192,10 @@ td:last-child,th:last-child{padding-right:0}
   var digits=function(p){return String(p||"").replace(/\D/g,"")};
   var wa=function(p,text){var d=digits(p);if(d.length===10)d="91"+d;return "https://wa.me/"+d+(text?"?text="+encodeURIComponent(text):"")};
   var KIND={site:"Love-story website",card:"Memory card"};
+  var kname=function(x){return x&&(x.product==="play"||x.tpl==="loveexe")?"Love.exe card":KIND[x&&x.kind]||"Keepsake"};
   var STG={printing:"At the printer",stock:"In stock",shop:"With a shop",sold:"Sold directly",active:"Activated",void:"Cancelled"},ORD=["printing","stock","shop","sold","active","void"];
   var frame=function(o){return o.plan==="frameQr"||o.plan==="frameNfc"};
-  function what(o){var k=KIND[o.kind]||"Keepsake";if(frame(o))return o.upgrade?"Photo frame for a "+k.toLowerCase():k+" + photo frame";return k}
+  function what(o){var k=kname(o);if(frame(o))return o.upgrade?"Photo frame for a "+k.toLowerCase():k+" + photo frame";return k}
   function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},2600)}
   async function api(b){
     var r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":KEY},body:JSON.stringify(b),cache:"no-store"});
@@ -247,7 +248,7 @@ td:last-child,th:last-child{padding-right:0}
 
   // ---------- rows ----------
   function orderRow(o){return '<a class="li" href="#o/'+esc(o.id)+'"><span class="t"><b>'+esc(o.title||"Keepsake")+'</b><span class="amt">'+money(o.amount)+'</span></span><p>'+esc(what(o))+" · "+esc(o.name||"Customer")+" · "+when(o.paidAt)+'</p>'+(o.ref||frame(o)?'<span class="cs">'+(o.ref?'<span class="chip y">Code '+esc(o.ref)+'</span>':"")+(frame(o)?'<span class="chip'+(o.ship==="shipped"?" ok":"")+'">'+(o.ship==="shipped"?"Shipped":"To ship")+"</span>":"")+"</span>":"")+'</a>'}
-  function pendRow(o){return '<div class="li" style="cursor:default"><span class="t"><b>'+esc(o.title||"Keepsake")+'</b><span class="amt">'+money(o.amount)+'</span></span><p>'+esc(KIND[o.kind])+" · "+esc(o.name||"Customer")+" · started "+when(o.created)+'</p><p>'+esc([o.email,o.phone].filter(Boolean).join(" · "))+'</p>'+
+  function pendRow(o){return '<div class="li" style="cursor:default"><span class="t"><b>'+esc(o.title||"Keepsake")+'</b><span class="amt">'+money(o.amount)+'</span></span><p>'+esc(kname(o))+" · "+esc(o.name||"Customer")+" · started "+when(o.created)+'</p><p>'+esc([o.email,o.phone].filter(Boolean).join(" · "))+'</p>'+
     '<div class="acts"><button class="bt sm" data-chk="'+esc(o.id)+'">Check with Razorpay</button>'+(o.phone?'<a class="bt gh sm" href="'+esc(wa(o.phone,"Hi "+(o.name||"")+", this is Keepsake. Your payment for “"+(o.title||"your keepsake")+"” didn’t finish. Can I help you complete it?"))+'" target="_blank" rel="noopener">WhatsApp</a>':"")+(o.owner?'<a class="bt gh sm" href="#c/'+esc(o.owner)+'">Customer</a>':"")+'</div><div class="err" role="alert"></div></div>'}
   function bindChecks(){$$("[data-chk]").forEach(function(b){b.onclick=async function(){var er=b.closest(".li").querySelector(".err");er.textContent="";b.disabled=true;b.textContent="Checking…";
     try{var r=await api({action:"gifts-check-payment",order:b.dataset.chk});
@@ -255,7 +256,7 @@ td:last-child,th:last-child{padding-right:0}
       else{er.textContent=r.tries?"Razorpay has "+r.tries+" attempt"+(r.tries===1?"":"s")+" for this order, none paid"+(r.failed?" ("+r.failed+" failed)":"")+". No money was taken.":"No payment was made for this order. No money was taken.";er.style.color="var(--mu)";b.disabled=false;b.textContent="Check again"}}
     catch(x){er.textContent=x.message;b.disabled=false;b.textContent="Check with Razorpay"}}})}
   function personRow(p){return '<a class="li" href="#c/'+esc(p.id)+'"><span class="t"><b>'+esc(p.name||"Customer")+'</b>'+(p.spent?'<span class="amt">'+money(p.spent)+'</span>':'<small>No orders</small>')+'</span><p>'+esc([p.email,p.phone].filter(Boolean).join(" · "))+'</p><p>'+p.pages+" keepsake"+(p.pages===1?"":"s")+(p.live?" ("+p.live+" live)":"")+" · "+(p.lastLogin?"signed in "+when(p.lastLogin):"joined "+dt(p.created))+'</p></a>'}
-  function pageRow(p){return '<a class="li" href="#k/'+esc(p.id)+'">'+(p.design?'<img class="thumb" src="/assets/t-'+esc(p.design)+'.webp" alt="" loading="lazy">':"")+'<span class="t"><b>'+esc(p.title)+'</b><small>'+p.views+" view"+(p.views===1?"":"s")+'</small></span><p>'+esc(KIND[p.kind])+" · "+esc(p.owner.name||p.owner.email||"No account")+" · updated "+when(p.updated)+'</p><span class="cs"><span class="chip'+(p.live?" ok":" gr")+'">'+(p.live?"Live":"Not paid yet")+'</span>'+(p.locked?'<span class="chip y">Password</span>':"")+(p.prepaid?'<span class="chip">Printed card</span>':"")+'</span></a>'}
+  function pageRow(p){return '<a class="li" href="#k/'+esc(p.id)+'">'+(p.design?'<img class="thumb" src="/assets/t-'+esc(p.design)+'.webp" alt="" loading="lazy">':"")+'<span class="t"><b>'+esc(p.title)+'</b><small>'+p.views+" view"+(p.views===1?"":"s")+'</small></span><p>'+esc(kname(p))+" · "+esc(p.owner.name||p.owner.email||"No account")+" · updated "+when(p.updated)+'</p><span class="cs"><span class="chip'+(p.live?" ok":" gr")+'">'+(p.live?"Live":"Not paid yet")+'</span>'+(p.locked?'<span class="chip y">Password</span>':"")+(p.prepaid?'<span class="chip">Printed card</span>':"")+'</span></a>'}
   function list(rows,fn,key,emptyHtml){var n=F[key]||30;if(!rows.length)return emptyHtml;return rows.slice(0,n).map(fn).join("")+(rows.length>n?'<button class="bt gh more" data-more="'+key+'">Show more ('+(rows.length-n)+' left)</button>':"")}
   function bindMore(redraw){$$("[data-more]").forEach(function(b){b.onclick=function(){F[b.dataset.more]=(F[b.dataset.more]||30)+50;redraw()}})}
 
@@ -421,7 +422,7 @@ td:last-child,th:last-child{padding-right:0}
     V.innerHTML=back("gifts","Keepsakes")+'<div class="card empty">Opening…</div>';
     var k;try{k=(await api({action:"gifts-keepsake",id:id})).keepsake}catch(e){V.innerHTML=back("gifts","Keepsakes")+'<div class="card empty"><b>Could not open it</b>'+esc(e.message)+"</div>";return}
     var designs=CS?CS.designs.filter(function(d){return d.builtIn}):[];
-    V.innerHTML=back("gifts","Keepsakes")+'<div class="hd">'+(k.design?'<img class="runimg" src="/assets/t-'+esc(k.design)+'.webp" alt="">':"")+'<h1>'+esc(k.title)+'</h1><p>'+esc(KIND[k.kind])+" · "+(k.live?'<span class="chip ok">Live</span>':'<span class="chip gr">Not paid yet</span>')+(k.lock?' <span class="chip y">Password</span>':"")+'</p></div>'+
+    V.innerHTML=back("gifts","Keepsakes")+'<div class="hd">'+(k.design?'<img class="runimg" src="/assets/t-'+esc(k.design)+'.webp" alt="">':"")+'<h1>'+esc(k.title)+'</h1><p>'+esc(kname(k))+" · "+(k.live?'<span class="chip ok">Live</span>':'<span class="chip gr">Not paid yet</span>')+(k.lock?' <span class="chip y">Password</span>':"")+'</p></div>'+
       '<div class="acts" style="margin:-4px 0 14px"><a class="bt sm" href="'+esc(k.url)+'" target="_blank" rel="noopener">Open it</a><button class="bt gh sm" id="cl">Copy link</button>'+(k.owner_id?'<a class="bt gh sm" href="#c/'+esc(k.owner_id)+'">Owner</a>':"")+'</div>'+
       '<div class="card"><dl class="kv"><dt>Owner</dt><dd>'+(k.owner?esc(k.owner.name||k.owner.email):"No account")+'</dd>'+(k.owner&&k.owner.email?'<dt>Email</dt><dd>'+esc(k.owner.email)+'</dd>':"")+(k.owner&&k.owner.phone?'<dt>Phone</dt><dd>'+esc(k.owner.phone)+'</dd>':"")+
         '<dt>Views</dt><dd>'+k.views+'</dd><dt>Made</dt><dd>'+dt(k.created)+'</dd><dt>Last edited</dt><dd>'+when(k.updated)+'</dd>'+(k.activatedAt?'<dt>Went live</dt><dd>'+dt(k.activatedAt)+'</dd>':"")+

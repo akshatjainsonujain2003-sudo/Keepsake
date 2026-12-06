@@ -24,7 +24,7 @@ async function scanMemories(){
 async function pagesFrom(gift){
  const ids=gift.map(x=>x[0]),rows=gift.map(x=>x[1]),views=await db.cmd("MGET",...(ids.length?ids.map(id=>"customer-memory-views:"+id):["-"]));
  const owners=[...new Set(rows.map(m=>m.owner).filter(Boolean))],us=await mget(owners.map(id=>"customer:"+id)),U=Object.fromEntries(owners.map((id,i)=>[id,us[i]||{}]));
- return ids.map((id,i)=>{const m=rows[i],u=U[m.owner]||{};return{id,kind:m.kind,title:m.title||"Untitled keepsake",owner_id:m.owner||"",owner:{name:u.name||m.ownerName||"",email:u.email||"",phone:u.phone||""},created:+m.created||0,updated:+m.updated||+m.created||0,views:+views[i]||0,live:m.paid!==false,plan:m.plan||"",design:m.design||"",locked:!!m.lock,prepaid:m.prepaid||"",url:(m.kind==="site"?"/s/":"/m/")+id};}).sort((a,b)=>b.updated-a.updated);
+ return ids.map((id,i)=>{const m=rows[i],u=U[m.owner]||{};return{id,kind:m.kind,title:m.title||"Untitled keepsake",owner_id:m.owner||"",owner:{name:u.name||m.ownerName||"",email:u.email||"",phone:u.phone||""},created:+m.created||0,updated:+m.updated||+m.created||0,views:+views[i]||0,live:m.paid!==false,plan:m.plan||"",design:m.design||"",tpl:(m.data&&m.data.tpl)||"",locked:!!m.lock,prepaid:m.prepaid||"",url:(m.kind==="site"?"/s/":"/m/")+id};}).sort((a,b)=>b.updated-a.updated);
 }
 async function pages(){return pagesFrom((await scanMemories()).gift);}
 // Gift customers: everyone with a keepsake or a gift order, plus new sign-ups who haven't made anything yet. Shop owners (business pages only) are left out.
@@ -39,7 +39,7 @@ async function logins(ids){const rows=(await db.cmd("LRANGE","gift-logins",0,299
 // Payments that were started for a gift but never finished (the last 7 days). The order record expires after 30 days.
 async function pending(ps){
  const keys=(await scan("order:*",8000)).filter(k=>/^order:order_\w+$/.test(k)),os=await mget(keys),live=new Set(ps.filter(p=>p.live).map(p=>p.id)),since=Date.now()-7*DAY;
- return keys.map((k,i)=>os[i]&&{id:k.slice(6),...os[i]}).filter(o=>o&&isGift(o)&&o.status!=="paid"&&(+o.created||0)>=since).map(o=>({id:o.id,memory:o.memory,title:o.title||"",kind:o.kind,plan:o.plan,owner:o.owner||"",name:o.name||"",email:o.email||"",phone:o.phone||"",amount:+o.amount||0,ref:o.ref||"",created:+o.created||0,nowLive:live.has(o.memory)})).sort((a,b)=>b.created-a.created);
+ return keys.map((k,i)=>os[i]&&{id:k.slice(6),...os[i]}).filter(o=>o&&isGift(o)&&o.status!=="paid"&&(+o.created||0)>=since).map(o=>({id:o.id,memory:o.memory,title:o.title||"",kind:o.kind,plan:o.plan,owner:o.owner||"",name:o.name||"",email:o.email||"",phone:o.phone||"",amount:+o.amount||0,ref:o.ref||"",product:o.product||"",created:+o.created||0,nowLive:live.has(o.memory)})).sort((a,b)=>b.created-a.created);
 }
 async function data(){
  const [os,mem]=await Promise.all([orders(),scanMemories()]),ps=await pagesFrom(mem.gift),us=await people(os,ps,mem.biz);
