@@ -479,6 +479,72 @@
     </div>
   </section>
 
+  <!-- NEW: the ₹149 scene cards, one little world per occasion -->
+  <style>
+    .occ{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+    .occ-head{text-align:center;max-width:640px;margin:0 auto}
+    .occ-new{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:var(--c-ink,#4A0D1F);color:#FFE9EE;font:600 13px/1 "DM Sans",sans-serif}
+    .occ-head h2{margin:14px 0 10px;font-size:clamp(34px,5vw,60px)}
+    .occ-head p{margin:0 auto;max-width:46ch;color:var(--c-ink-2,#7E4A57)}
+    .occ-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(24px,4vw,40px) -20px 0;padding:6px 20px 18px;scrollbar-width:none}
+    .occ-row::-webkit-scrollbar{display:none}
+    @media (min-width:980px){.occ-row{justify-content:flex-start}}
+    .occ .occ-row .occ-card{display:block;flex:none;width:min(76vw,290px);scroll-snap-align:center;border-radius:28px;padding:10px 10px 18px;background:var(--bg,#FFF6EE);border:1px solid var(--c-line,#F6CFD3);text-align:center}
+    .occ-ph{position:relative;display:block;aspect-ratio:600/1022;border-radius:22px;overflow:hidden;background:#2A0A12}
+    .occ-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .occ-card:hover .occ-ph img{transform:scale(1.03)}
+    .occ-ph span{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:99px;background:#fffffff0;color:var(--c-ink,#4A0D1F);font:600 12.5px/1 "DM Sans",sans-serif}
+    .occ-card h3{margin:14px 6px 4px;font:700 21px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--c-ink,#4A0D1F)}
+    .occ-card p{margin:0 8px 14px;font-size:14.5px;line-height:1.4;color:var(--c-ink-2,#7E4A57)}
+    .occ-cta{display:flex;gap:8px;justify-content:center}
+    .occ-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--c-ink,#4A0D1F);color:#FFF1EF;font:600 14.5px "DM Sans",sans-serif;text-decoration:none}
+    .occ-try{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #4A0D1F33;color:var(--c-ink,#4A0D1F);font:600 14.5px "DM Sans",sans-serif;text-decoration:none}
+  </style>
+  <section class="occ wrap" id="scenes">
+    <div class="occ-head">
+      <span class="occ-new">New · <span data-price="play">₹149</span> each</span>
+      <h2 class="d">A little world <em>for every occasion.</em></h2>
+      <p>Each card is a tiny scene they play with: one magic moment, then your photos, your words and a letter. Try any of them before you make yours.</p>
+    </div>
+    <div class="occ-row">
+      <article class="occ-card" id="loveexe" style="--bg:#FFF1EC">
+        <a class="occ-ph" href="/templates/loveexe" target="_blank" rel="noopener"><img src="/assets/loveexe/showcase.webp" alt="Love.exe: a pink computer on a desk" loading="lazy" width="600" height="1022"><span>Anniversary</span></a>
+        <h3>Love.exe</h3><p>They press the heart and a little computer boots up into your story.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/loveexe" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=loveexe">Make yours</a></div>
+      </article>
+      <article class="occ-card" style="--bg:#FFF5DF">
+        <a class="occ-ph" href="/templates/birthday" target="_blank" rel="noopener"><img src="/assets/birthday/showcase.webp" alt="Make a wish: a birthday cake with candles and gifts" loading="lazy" width="600" height="1022"><span>Birthday</span></a>
+        <h3>Make a wish</h3><p>They blow into their phone and the candles really go out. Then three gifts.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/birthday" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=birthday">Make yours</a></div>
+      </article>
+      <article class="occ-card" style="--bg:#FFE9EE">
+        <a class="occ-ph" href="/templates/reasons" target="_blank" rel="noopener"><img src="/assets/reasons/showcase.webp" alt="Reasons machine: a red gumball machine of heart capsules" loading="lazy" width="600" height="1022"><span>Valentine’s</span></a>
+        <h3>Reasons machine</h3><p>One coin, one capsule, one reason you love them. The last one is golden.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/reasons" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=reasons">Make yours</a></div>
+      </article>
+      <article class="occ-card" style="--bg:#EEEAFF">
+        <a class="occ-ph" href="/templates/sorry" target="_blank" rel="noopener"><img src="/assets/sorry/showcase.webp" alt="37 missed calls: a lilac flip phone buzzing on a bed" loading="lazy" width="600" height="1022"><span>Sorry</span></a>
+        <h3>37 missed calls</h3><p>They answer the phone, hear you out, and the No button keeps shrinking.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/sorry" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=sorry">Make yours</a></div>
+      </article>
+      <article class="occ-card" style="--bg:#FFF1E4">
+        <a class="occ-ph" href="/templates/missyou" target="_blank" rel="noopener"><img src="/assets/missyou/showcase.webp" alt="Window seat: a plane window at sunset" loading="lazy" width="600" height="1022"><span>Miss you</span></a>
+        <h3>Window seat</h3><p>They slide the window shade up. Your photos fly past, then a countdown to when you meet.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/missyou" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=missyou">Make yours</a></div>
+      </article>
+      <article class="occ-card" style="--bg:#FFF1DE">
+        <a class="occ-ph" href="/templates/bemine" target="_blank" rel="noopener"><img src="/assets/bemine/showcase.webp" alt="Be mine?: a red arcade machine" loading="lazy" width="600" height="1022"><span>Ask out · Propose</span></a>
+        <h3>Be mine?</h3><p>Your story as game levels, then the big question. The No button runs away.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/bemine" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=bemine">Make yours</a></div>
+      </article>
+      <article class="occ-card" style="--bg:#E6F6EF">
+        <a class="occ-ph" href="/templates/coupons" target="_blank" rel="noopener"><img src="/assets/coupons/showcase.webp" alt="Love coupons: a mint claw machine of capsules" loading="lazy" width="600" height="1022"><span>Just because</span></a>
+        <h3>Love coupons</h3><p>A claw machine full of love coupons they win, keep and redeem.</p>
+        <div class="occ-cta"><a class="occ-try" href="/templates/coupons" target="_blank" rel="noopener">Try it</a><a class="occ-go" href="/builder?tpl=coupons">Make yours</a></div>
+      </article>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section class="how wrap" id="how">
     <div class="how-grid">
@@ -646,6 +712,13 @@
           <a class="price-link" href="#designs">Browse memory card designs →</a>
         </div>
 
+        <div class="price-card">
+          <div class="eyebrow">Scene cards · New</div>
+          <div class="amt"><span data-price="play">₹149</span> <small>one-time</small></div>
+          <p>A little world they play with for birthdays, anniversaries, Valentine’s, sorry, miss you and more: one magic moment, then your photos and letter.</p>
+          <a class="price-link" href="#scenes">See the scenes →</a>
+        </div>
+
         <div class="price-card hot">
           <span class="price-badge">Most loved</span>
           <div class="eyebrow">Love-Story Website</div>
@@ -802,6 +875,6 @@
   go(0);
 })();</script>
 <script src="/assets/ks2.js" defer></script>
-<script src="/assets/ks-sale.v1.js" defer></script>
+<script src="/assets/ks-sale.v2.js" defer></script>
 </body>
 </html>

@@ -113,7 +113,7 @@ module.exports = async (req, res) => {
       const order = await pay.createOrder({ rupees: amt.rupees, receipt: "ks_" + id, notes: { memory: id, plan, customer: user.id } });
       await db.setj("order:" + order.id, {
         memory: id, title: memory.title || "", owner: user.id, name: user.name, email: user.email, phone: user.phone || "",
-        kind: pay.kindOf(memory), plan, frame, ...(withQr ? { withQr: true } : {}), ...(qrTone ? { qrTone } : {}), upgrade: amt.upgrade, amount: amt.rupees, ...(code ? { ref: code.code, refDiscount: off, commission } : {}), address, ...(claim ? { claim } : {}), ...(sp ? { sp } : {}), ...(cid ? { cid } : {}), status: "created", created: Date.now()
+        kind: pay.kindOf(memory), product: pay.productOf(memory), plan, frame, ...(withQr ? { withQr: true } : {}), ...(qrTone ? { qrTone } : {}), upgrade: amt.upgrade, amount: amt.rupees, ...(code ? { ref: code.code, refDiscount: off, commission } : {}), address, ...(claim ? { claim } : {}), ...(sp ? { sp } : {}), ...(cid ? { cid } : {}), status: "created", created: Date.now()
       }, "EX", 60 * 60 * 24 * 30);
       return db.reply(res, 200, {
         keyId: pay.keyId(), orderId: order.id, amount: order.amount, currency: order.currency,

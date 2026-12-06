@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F8CFA6">
+<title>Be mine? · GetKeepsake</title><meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&family=Press+Start+2P&family=VT323&display=swap">
+<link rel="preload" as="image" href="/assets/bemine/bg.webp"><link rel="preload" as="image" href="/assets/bemine/arcade.webp">
+<style>
+/* Be mine?: the ₹149 ask-out / proposal scene card. A cherry-red arcade cabinet: insert a coin, PLAYER 2 joins,
+   your story plays as levels on the screen, then the big question. The NO button runs away from their finger;
+   YES sets off fireworks (and opens a ring box when it's a proposal). Drawn on 1024 x 1536 and scaled. */
+:root{--ink:#2A1A1A;--cherry:#E2373F;--gold:#F6C344;--teal:#1E5E63;--cream:#FFF4E2;--scr:#0E2426;--mu:#7A5B4E;
+  --round:"Fredoka",system-ui,sans-serif;--pix:"Press Start 2P",ui-monospace,monospace;--vt:"VT323",ui-monospace,monospace;--tall:"Anton","Impact",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#EFC39C;color:var(--ink);font:500 16px/1.45 var(--round);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+img{display:block;user-select:none;-webkit-user-drag:none}
+img:not([src]){visibility:hidden}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.col{position:relative;margin:0 auto;width:min(100vw,480px);height:100vh;height:100svh;overflow:hidden;background:#F8CFA6;box-shadow:0 0 80px #2a1a1a33}
+
+/* ---------- the arcade corner (1024 x 1536 canvas) ---------- */
+#stage{position:absolute;left:0;top:0;width:1024px;height:1536px;transform-origin:0 0;background:url(/assets/bemine/bg.webp) 0 0/1024px 1536px}
+#stage>*{position:absolute}
+.name{left:-40px;right:-40px;top:120px;text-align:center;font:400 var(--fs,400px)/.8 var(--tall);color:#FBE2B0;white-space:nowrap;pointer-events:none;text-transform:uppercase}
+.arcade{left:175px;top:250px;width:674px}
+/* marquee sign on the cabinet: 15.1–85% x, 7.1–16.6% y of 674 x 1100 */
+.marq{left:277px;top:328px;width:470px;height:104px;display:grid;place-items:center;font:400 40px/1 var(--pix);color:var(--cherry);letter-spacing:.02em;text-shadow:0 2px 0 #fff;white-space:nowrap}
+/* screen: 19.4–80.3% x, 25.7–51.8% y */
+.scr{left:306px;top:533px;width:410px;height:287px;border-radius:14px;overflow:hidden;padding:26px 22px 44px;color:#FFE6A8;font:400 30px/1.05 var(--vt);text-shadow:0 0 8px #ffcf5a99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#00000030 3px 5px);pointer-events:none}
+.scr .t{font:400 28px/1.35 var(--pix);color:var(--gold)}
+.scr .big{font:400 38px/1.25 var(--pix);color:#FF6B73;margin:8px 0}
+.scr .px{font-size:72px;line-height:1;color:#FF5A64;animation:beat 1s steps(2) infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.scr .blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scr .lt{font:400 20px/1.3 var(--pix);color:var(--gold)}
+.scr.lvl p{font-size:27px}
+.scr img{width:140px;height:78px;object-fit:cover;border:3px solid var(--gold);image-rendering:pixelated;margin:6px 0 10px}
+.scr p{margin:0;font:400 36px/1.02 var(--vt);color:#FFF0CF}
+.scr .hp{display:flex;gap:4px;margin-top:10px;font-size:20px;color:#FF5A64}
+.coin{left:470px;top:1460px;width:80px;height:80px;border-radius:50%;z-index:6;background:radial-gradient(circle at 35% 30%,#fff1b8,#F6C344 55%,#c38d1c);box-shadow:inset 0 -6px 0 #b37b14;opacity:0;pointer-events:none;display:grid;place-items:center;color:#a8640f;font:700 40px var(--round)}
+.coin.go{animation:coin 1s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes coin{0%{opacity:1;transform:none}60%{opacity:1;transform:translateY(-450px) rotate(360deg)}100%{opacity:0;transform:translateY(-430px) rotateY(90deg) scale(.6)}}
+.bot{left:60px;top:1010px;width:250px;transform-origin:50% 100%;transition:opacity .3s}
+@media (prefers-reduced-motion:no-preference){.bot{animation:hope 3s ease-in-out infinite}}
+@keyframes hope{50%{transform:translateY(-6px) rotate(-1deg)}}
+.bot2{left:40px;top:960px;width:310px;opacity:0;transform:translateY(20px) scale(.9);transform-origin:50% 100%;transition:.45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.yay .bot{opacity:0;animation:none}.yay .bot2{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){.yay .bot2{animation:jump .8s .4s ease-in-out 3}}
+@keyframes jump{50%{transform:translateY(-40px)}}
+.botbtn{left:60px;top:960px;width:290px;height:380px;border-radius:40%}
+.fw{position:absolute;z-index:9;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:fw 1.2s ease-out forwards}
+@keyframes fw{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+
+/* ---------- panel ---------- */
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:30px 22px calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;background:linear-gradient(#FFF4E200,#FFF4E2f2 24%,#FFF4E2)}
+.panel h1{margin:0 0 4px;font:600 22px/1.2 var(--round);text-wrap:balance}
+.panel p{margin:0 0 14px;font:500 15px/1.35 var(--round);color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:99px;background:var(--cherry);color:var(--cream);font:600 18px var(--round);text-decoration:none;box-shadow:0 10px 22px -10px #9e1d24;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #2a1a1a33}
+.btn.teal{background:var(--teal);box-shadow:0 10px 22px -10px #0c3134}
+.btns{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:52px}
+.credit{margin-top:10px;font:500 12.5px var(--round);color:var(--mu)}
+.snd{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:60;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffffb8;color:var(--ink);box-shadow:0 4px 12px -6px #2a1a1a66}
+.snd svg{width:19px;height:19px}
+/* the runaway No */
+.no{position:absolute;z-index:30;min-height:46px;padding:0 20px;border-radius:99px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #2a1a1a33,0 8px 16px -10px #2a1a1a88;font:600 16px var(--round);white-space:nowrap;transition:left .22s cubic-bezier(.3,1.4,.5,1),top .22s cubic-bezier(.3,1.4,.5,1)}
+.yes{font-size:20px;min-height:58px;padding:0 38px}
+.ring{position:absolute;inset:0;z-index:45;display:grid;place-items:center;padding:22px;background:#2a1a1a66;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.ring .bx{width:min(100%,350px);padding:22px 22px 24px;border-radius:28px;background:radial-gradient(90% 60% at 50% 0,#FFE6A8,#FFF4E2 70%);text-align:center;box-shadow:0 30px 60px -20px #2a1a1a;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.ring img{width:190px;margin:0 auto 6px;cursor:pointer}
+.ring .q{font:400 clamp(30px,9vw,42px)/1.04 var(--tall);color:var(--cherry);text-transform:uppercase;margin:4px 0 14px;text-wrap:balance}
+.ring p{margin:0 0 16px;color:var(--mu)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/ks-templates.v6.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div class="col" id="col">
+ <div id="stage">
+  <div class="name" data-name></div>
+  <img class="arcade" src="/assets/bemine/arcade.webp" alt="">
+  <div class="marq" id="marq">♥ BE MINE? ♥</div>
+  <div class="scr" id="scr" aria-live="polite"></div>
+  <i class="coin" id="coin">♥</i>
+  <img class="bot" src="/assets/bemine/bot.webp" alt=""><img class="bot2" src="/assets/bemine/bot-yay.webp" alt="">
+  <button class="botbtn" id="botbtn" aria-label="Boop the robot"></button>
+ </div>
+
+ <div class="panel" id="panel" aria-live="polite">
+  <h1 id="ph"></h1><p id="pp"></p>
+  <div class="btns" id="btns"></div>
+  <div class="credit" id="credit" hidden>Made with <a href="/gifts">GetKeepsake</a> · <a href="/builder?tpl=bemine">Make one for someone</a></div>
+ </div>
+ <button class="snd" id="snd" aria-label="Sound off"></button>
+</div>
+
+<script>
+(function () {
+  const K = window.KSKit, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const col = $("#col"), stage = $("#stage"), scr = $("#scr");
+  const PREVIEW = document.documentElement.classList.contains("ks-preview") || /[?&]preview=1/.test(location.search);
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let D = null, phase = "attract", lv = -1, timers = [];
+  const later = (f, ms) => { const t = setTimeout(f, ms); timers.push(t); return t; };
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const buzz = n => { if (!PREVIEW && navigator.vibrate) try { navigator.vibrate(n); } catch (e) {} };
+  const nm = () => K.str(D.a, 14).trim() || "You", from = () => K.str(D.b, 30).trim();
+  const levels = () => (D.levels || []).filter(l => K.str(l.title, 50).trim() || K.str(l.text, 140).trim());
+  const question = () => K.str(D.question, 60).trim() || "Will you be mine?";
+  const proposal = () => /marry/i.test(question());
+
+  // ---------- fit ----------
+  let S = 1;
+  function fit() {
+    const w = col.clientWidth, h = col.clientHeight, ph = $("#panel").offsetHeight, avail = h - ph + 40;
+    S = Math.max(w / 1024, avail / 1330); const X = (w - 1024 * S) / 2, Y = Math.min(0, avail - 1330 * S);
+    stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`;
+    const n = $("[data-name]"); if (n.textContent) { n.style.setProperty("--fs", "400px"); const r = document.createRange(); r.selectNodeContents(n); const tw = r.getBoundingClientRect().width / S, vis = w / S * .92; if (tw > vis) n.style.setProperty("--fs", Math.floor(400 * vis / tw) + "px"); }
+  }
+  addEventListener("resize", fit);
+
+  // ---------- 8-bit sound ----------
+  let AC = null, SOUND = true;
+  try { SOUND = localStorage.getItem("ks-bm-snd") !== "0"; } catch (e) {}
+  const ac = () => { if (!SOUND) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; } return AC; };
+  function tone(f, d, type, vol, when) { const c = ac(); if (!c) return; const t = c.currentTime + (when || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type || "square"; o.frequency.value = f; g.gain.setValueAtTime(vol || .04, t); g.gain.setValueAtTime(vol || .04, t + d * .8); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .05); }
+  const seq = (notes, step, vol) => notes.forEach((f, k) => f && tone(f, step * .9, "square", vol || .035, k * step));
+  const SFX = { coin: () => seq([988, 1319], .08), start: () => seq([523, 659, 784, 1046, 784, 1046], .09), level: () => seq([659, 784, 988], .07), dodge: () => tone(300 + Math.random() * 300, .06, "square", .03),
+    win: () => seq([523, 523, 784, 784, 880, 880, 784, 0, 698, 698, 659, 659, 587, 587, 523], .11, .04), boom: () => tone(80, .25, "sawtooth", .05) };
+  const sfx = k => { try { SFX[k](); } catch (e) {} };
+  function sndIcon() { $("#snd").innerHTML = SOUND ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>'; $("#snd").setAttribute("aria-label", SOUND ? "Turn sound off" : "Turn sound on"); }
+  $("#snd").onclick = () => { SOUND = !SOUND; try { localStorage.setItem("ks-bm-snd", SOUND ? "1" : "0"); } catch (e) {} sndIcon(); if (SOUND) sfx("coin"); };
+
+  // ---------- render ----------
+  function render(d, first) {
+    D = d; $("[data-name]").textContent = nm(); $("#marq").textContent = proposal() ? "♥ MARRY ME? ♥" : "♥ BE MINE? ♥";
+    document.title = (proposal() ? "A question for " : "Player 2: ") + nm();
+    if (first) { sndIcon(); reset(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); }
+    else if (phase === "attract") attract();
+    fit();
+  }
+  function screen(nodes, lvl) { scr.classList.toggle("lvl", !!lvl); scr.textContent = ""; nodes.forEach(n => scr.append(n)); }
+  function attract() {
+    screen([el("div", "px", "♥"), el("div", "t", "PLAYER 2?"), el("div", "t blink", "INSERT COIN")]);
+    $("#ph").textContent = K.str(D.headline, 60) || "Player 2, ready?"; $("#pp").textContent = nm() + ", this game needs two players.";
+    const b = $("#btns"); b.textContent = ""; const go = el("button", "btn", "Insert coin"); go.onclick = insert; b.append(go);
+  }
+  function reset() { timers.forEach(clearTimeout); timers = []; phase = "attract"; lv = -1; col.classList.remove("yay"); $$(".ring,.no").forEach(x => x.remove()); $("#credit").hidden = true; attract(); }
+
+  // ---------- 1. coin in, player 2 joins ----------
+  function insert() {
+    if (phase !== "attract") return; phase = "start"; ac(); $("#btns").textContent = "";
+    const c = $("#coin"); c.classList.remove("go"); void c.offsetWidth; c.classList.add("go"); buzz(15);
+    later(() => { sfx("coin"); screen([el("div", "t", "CREDIT 1")]); }, RM ? 0 : 650);
+    later(() => { sfx("start"); buzz([20, 40, 20]); screen([el("div", "big", "PLAYER 2"), el("div", "t", nm().toUpperCase()), el("div", "t blink", "HAS JOINED!")]); col.classList.add("yay"); later(() => col.classList.remove("yay"), 1600); }, RM ? 50 : 1300);
+    later(() => { phase = "levels"; nextLevel(); }, RM ? 100 : 3000);
+  }
+
+  // ---------- 2. your story as levels ----------
+  function nextLevel() {
+    const ls = levels();
+    if (lv + 1 >= ls.length) return finalLevel();
+    lv++; sfx("level"); buzz(10);
+    const L = ls[lv], nodes = [el("div", "lt", K.str(L.title, 50) || "LEVEL " + (lv + 1))];
+    if (K.img(L.photo)) { const im = el("img"); im.src = K.img(L.photo); im.alt = ""; nodes.push(im); }
+    nodes.push(el("p", "", K.str(L.text, 140)));
+    const hp = el("div", "hp"); hp.textContent = "♥".repeat(lv + 1) + "♡".repeat(Math.max(0, ls.length - lv - 1)); nodes.push(hp);
+    screen(nodes, true);
+    $("#ph").textContent = "Level " + (lv + 1) + " of " + ls.length + " cleared"; $("#pp").textContent = "";
+    const b = $("#btns"); b.textContent = ""; const go = el("button", "btn teal", lv + 1 < ls.length ? "Next level ▸" : "Final level ▸"); go.onclick = nextLevel; b.append(go); go.focus();
+  }
+
+  // ---------- 3. the big question: No runs away ----------
+  function finalLevel() {
+    phase = "ask"; sfx("start");
+    screen([el("div", "t", "FINAL LEVEL"), el("div", "px", "♥"), el("div", "big", question().toUpperCase())]);
+    $("#ph").textContent = question(); $("#pp").textContent = nm() + ", choose wisely.";
+    const b = $("#btns"); b.textContent = "";
+    const yes = el("button", "btn yes", "YES ♥"); yes.onclick = said; b.append(yes);
+    const no = el("button", "no", "No"); col.append(no);
+    const lines = (D.noLines || []).map(x => K.str(x, 40).trim()).filter(Boolean); let k = 0;
+    const place = (first) => {
+      const cr = col.getBoundingClientRect(), yr = yes.getBoundingClientRect(), nw = no.offsetWidth || 80, nh = no.offsetHeight || 46;
+      if (first) { no.style.left = (yr.right - cr.left + 12) + "px"; no.style.top = (yr.top - cr.top + 6) + "px"; return; }
+      let x, y, tries = 0;
+      do { x = 14 + Math.random() * (cr.width - nw - 28); y = 70 + Math.random() * (cr.height * .72 - nh); tries++; }
+      while (tries < 20 && x + nw > yr.left - cr.left - 20 && x < yr.right - cr.left + 20 && y + nh > yr.top - cr.top - 20 && y < yr.bottom - cr.top + 20);
+      no.style.left = x + "px"; no.style.top = y + "px";
+    };
+    const run = e => { if (e) e.preventDefault(); sfx("dodge"); buzz(8); no.textContent = lines.length ? lines[k++ % lines.length] : "Nope!"; place(false); yes.style.transform = "scale(" + Math.min(1.35, 1 + k * .05) + ")"; };
+    no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") run(); });
+    no.addEventListener("pointerdown", run); no.addEventListener("click", e => { e.preventDefault(); run(); });
+    no.addEventListener("focus", () => later(() => yes.focus(), 0));
+    requestAnimationFrame(() => place(true)); yes.focus();
+  }
+
+  // ---------- 4. YES: fireworks, and the ring for a proposal ----------
+  function fireworks(n) { const cs = ["#E2373F", "#F6C344", "#1E5E63", "#FF8A8F", "#FFFFFF"];
+    for (let b = 0; b < n; b++) later(() => { const cx = 200 + Math.random() * 620, cy = 150 + Math.random() * 500; sfx("boom");
+      for (let i = 0; i < 26; i++) { const p = el("i", "fw"), a = i / 26 * Math.PI * 2, r = 120 + Math.random() * 80; p.style.left = cx + "px"; p.style.top = cy + "px"; p.style.background = cs[(b + i) % cs.length]; p.style.setProperty("--dx", Math.cos(a) * r + "px"); p.style.setProperty("--dy", Math.sin(a) * r + "px"); stage.append(p); later(() => p.remove(), 1300); } }, b * 380); }
+  function said() {
+    if (phase !== "ask") return; phase = "end"; $$(".no").forEach(x => x.remove()); sfx("win"); buzz([40, 60, 40, 60, 120]); col.classList.add("yay"); fireworks(RM ? 0 : 6);
+    screen([el("div", "big", "YOU WIN!"), el("div", "px", "♥"), el("div", "t", "HIGH SCORE: FOREVER")]);
+    $("#ph").textContent = K.str(D.yesLine, 60) || "Best. Answer. Ever."; $("#pp").textContent = from() ? from() + " is the happiest player alive." : "";
+    const b = $("#btns"); b.textContent = "";
+    const again = el("button", "btn ghost", "Play again"); again.onclick = reset;
+    const tell = el("a", "btn", "Tell " + (from() || "them") + " ♥"); tell.href = "https://wa.me/?text=" + encodeURIComponent(proposal() ? "YES. A thousand times yes 💍♥" : "Player 2 says YES ♥"); tell.target = "_blank"; tell.rel = "noopener";
+    b.append(again, tell); $("#credit").hidden = false; fit();
+    if (proposal()) later(ringBox, RM ? 0 : 1400);
+  }
+  function ringBox() {
+    const o = el("div", "ring"), bx = el("div", "bx"), im = el("img"); im.src = "/assets/bemine/box.webp"; im.alt = "A ring box"; o.setAttribute("role", "dialog");
+    const p = el("p", "", "Tap to open"); bx.append(im, p); o.append(bx); col.append(o);
+    const open = () => { im.src = "/assets/bemine/box-open.webp"; im.onclick = null; sfx("win"); buzz([30, 40, 30]); p.remove(); fireworks(RM ? 0 : 3);
+      bx.append(el("div", "q", "Forever starts now ♥")); const ok = el("button", "btn", "Yes, forever"); ok.onclick = () => o.remove(); bx.append(ok); ok.focus(); };
+    im.onclick = open; im.tabIndex = 0; im.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }; im.focus();
+  }
+  $("#botbtn").onclick = () => { col.classList.add("yay"); sfx("coin"); buzz(15); later(() => phase !== "end" && col.classList.remove("yay"), 1500); };
+
+  K.boot("bemine", render);
+})();
+</script>
+</body>
+</html>

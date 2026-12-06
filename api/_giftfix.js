@@ -32,7 +32,7 @@ async function keepsake(id) {
     id, kind: m.kind, title: m.title || "Untitled keepsake", url: urlFor(m.kind, id), live: m.paid !== false, plan: m.plan || "",
     created: +m.created || 0, updated: +m.updated || +m.created || 0, activatedAt: +m.activatedAt || 0, views: +views || 0,
     design, designName: design && T.get(design) ? T.get(design).name : "", designLocked: !!m.design, prepaid: m.prepaid || "",
-    lock: m.lock ? { style: m.lock.style || "word", hint: m.lock.hint || "" } : null, tpl: m.kind === "site" && m.data ? m.data.tpl || "" : "",
+    lock: m.lock ? { style: m.lock.style || "word", hint: m.lock.hint || "" } : null, tpl: m.kind === "site" && m.data ? m.data.tpl || "" : "", product: m.product || "",
     owner_id: m.owner || "", owner: who(u), orders, log: (m.hqLog || []).slice().reverse()
   } };
 }

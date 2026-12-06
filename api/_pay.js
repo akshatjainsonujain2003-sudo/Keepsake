@@ -30,6 +30,8 @@ function catalog() {
     products: {
       card: { name: "Template", price: onSale(card, s), ...(s ? { was: card } : {}), desc: "One beautiful memory card from our designs." },
       site: { name: "Custom website", price: onSale(site, s), ...(s ? { was: site } : {}), desc: "A full page for your story: photos, videos, songs, timeline and letters." },
+      // The ₹149 scene cards (Love.exe, Make a wish, Reasons machine, 37 missed calls, Window seat, Be mine?, Love coupons): website designs priced on their own. PRICE_PLAY changes it.
+      play: { name: "Scene card", price: onSale(rupees(env.PRICE_PLAY, 149), s), ...(s ? { was: rupees(env.PRICE_PLAY, 149) } : {}), desc: "A little world they play with: one magic moment, then your photos and letter." },
       // Business pages for shops and cafes (sold by QR card, paid online by the shop). Never on sale.
       biz: { name: "Business page", price: rupees(env.PRICE_BUSINESS, 1000), desc: "A premium page for your shop: menu, photos, offers, UPI and a loyalty stamp card." }
     },
@@ -90,6 +92,10 @@ async function addPro(memory, days, at) {
   return memory;
 }
 const kindOf = memory => (memory.kind === "site" || memory.kind === "biz" ? memory.kind : "card");
+// Which product a keepsake is priced as: a Love.exe website is the ₹149 "play" card.
+// The ₹149 interactive scene cards. They are website designs priced as the "play" product; add each new scene here.
+const PLAY = ["loveexe", "birthday", "reasons", "sorry", "missyou", "bemine", "coupons"];
+const productOf = memory => kindOf(memory) === "site" && memory.data && PLAY.includes(memory.data.tpl) ? "play" : kindOf(memory);
 
 // What this customer pays for a delivery option on this memory.
 // An already-active memory only pays for the frame.
@@ -126,7 +132,7 @@ function amountFor(memory, plan, extra) {
   if (!c.delivery[plan]) return { error: "Choose how you'd like it delivered." };
   if (kindOf(memory) === "biz" && isFrame(plan)) return { error: "Business pages are digital only." };
   if (plan === "bizQr" && kindOf(memory) !== "biz") return { error: "Printed QRs are for business pages." };
-  const active = memory.paid !== false, base = c.products[kindOf(memory)].price;
+  const active = memory.paid !== false, base = c.products[productOf(memory)].price;
   if (plan === "loyalty") {
     if (kindOf(memory) !== "biz") return { error: "The loyalty card is for business pages." };
     if (memory.loyalty) return { error: "The loyalty card is already unlocked on this page." };
@@ -143,7 +149,7 @@ function amountFor(memory, plan, extra) {
   return { rupees: total, upgrade: active };
 }
 function describe(memory, plan, upgrade, withQr) {
-  const c = catalog(), product = c.products[kindOf(memory)].name;
+  const c = catalog(), product = c.products[productOf(memory)].name;
   if (plan === "sms" || plan === "sms1k") return c.sms.packs[plan].size + " SMS credits";
   if (plan === "pro") return upgrade ? "Keepsake Pro · 30 days" : `${product} + Keepsake Pro · 30 days`;
   if (plan === "proYear") return upgrade ? "Keepsake Pro · 1 year" : `${product} + Keepsake Pro · 1 year`;
@@ -213,6 +219,7 @@ async function markPaid(orderId, paymentId) {
     if (memory) {
       const wasLive = memory.paid !== false;
       memory.paid = true; memory.activatedAt = memory.activatedAt || order.paidAt;
+      if (!wasLive) memory.product = order.product || productOf(memory);
       memory.plan = isFrame(order.plan) ? order.plan : (memory.plan || "digital");
       if (order.plan === "loyalty") { memory.loyalty = true; memory.loyaltyAt = order.paidAt; }
       // Every business page that goes live now comes with the loyalty card.
@@ -249,4 +256,4 @@ async function markPaid(orderId, paymentId) {
   }
 }
 
-module.exports = { catalog, amountFor, addPro, isPro, storeOn, proPlan, describe, isFrame, isShip, hasQr, kindOf, keyId, configured, createOrder, verifyPayment, verifyWebhook, markPaid };
+module.exports = { catalog, PLAY, productOf, amountFor, addPro, isPro, storeOn, proPlan, describe, isFrame, isShip, hasQr, kindOf, keyId, configured, createOrder, verifyPayment, verifyWebhook, markPaid };

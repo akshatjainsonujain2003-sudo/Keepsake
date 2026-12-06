@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#93D4BE">
+<title>Love coupons · GetKeepsake</title><meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="preload" as="image" href="/assets/coupons/bg.webp"><link rel="preload" as="image" href="/assets/coupons/machine.webp">
+<style>
+/* Love coupons: the ₹149 "just because" scene card. A mint claw machine full of capsules. The claw swings
+   left and right; they press GRAB, it drops, catches a capsule (always), carries it to the chute, and the
+   capsule rolls out. Tap it: a love coupon. Every coupon goes into a wallet they can screenshot and redeem.
+   Drawn on a 1024 x 1536 canvas and scaled to the phone. */
+:root{--ink:#1F3B33;--mint:#9FDCC4;--butter:#FFE08A;--cream:#FFF8EC;--coral:#FF8F7A;--mu:#4F6F66;
+  --round:"Fredoka",system-ui,sans-serif;--hand:"Caveat",cursive;--tall:"Anton","Impact",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#7FC4AC;color:var(--ink);font:500 16px/1.45 var(--round);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+img{display:block;user-select:none;-webkit-user-drag:none}
+img:not([src]){visibility:hidden}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.col{position:relative;margin:0 auto;width:min(100vw,480px);height:100vh;height:100svh;overflow:hidden;background:#93D4BE;box-shadow:0 0 80px #1f3b3333}
+
+/* ---------- the room (1024 x 1536 canvas) ---------- */
+#stage{position:absolute;left:0;top:0;width:1024px;height:1536px;transform-origin:0 0;background:url(/assets/coupons/bg.webp) 0 0/1024px 1536px}
+#stage>*{position:absolute}
+.name{left:-40px;right:-40px;top:90px;text-align:center;font:400 var(--fs,420px)/.8 var(--tall);color:#CDEFE2;white-space:nowrap;pointer-events:none;text-transform:uppercase}
+/* machine box: left 300, top 360, 560 x 907. Glass x 383–757, y 574–745. Chute x 475–686, y 1142–1232 */
+.glass{left:383px;top:560px;width:374px;height:190px;background:#BFE8D8;border-radius:6px}
+.machine{left:300px;top:360px;width:560px;z-index:2}
+.rail{left:383px;top:566px;width:374px;height:14px;z-index:3;border-radius:7px;background:linear-gradient(#ffe9a8,#e0b84a);box-shadow:0 3px 4px #1f3b3333}
+.crane{left:0;top:572px;width:120px;z-index:3;transform:translateX(var(--x,510px));pointer-events:none}
+.crane .cable{position:absolute;left:58px;top:0;width:4px;height:var(--drop,10px);background:linear-gradient(90deg,#c99a2e,#ffe28a,#c99a2e);transition:height var(--t,.6s) ease-in-out}
+.crane .claw{position:absolute;left:0;top:var(--drop,10px);width:120px;transition:top var(--t,.6s) ease-in-out}
+.crane .claw img{width:100%}
+.crane .claw .c2{position:absolute;left:26px;top:0;width:68px;opacity:0}
+.crane.shut .claw .c1{opacity:0}.crane.shut .claw .c2{opacity:1}
+.crane .held{position:absolute;left:28px;top:calc(var(--drop,10px) + 78px);width:64px;opacity:0;transition:top var(--t,.6s) ease-in-out}
+.crane.got .held{opacity:1}
+.pill{left:510px;top:1080px;width:150px;z-index:5;opacity:0;cursor:pointer;transform-origin:50% 100%}
+.pill.out{animation:roll .7s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes roll{0%{opacity:0;transform:translate(-30px,-60px) rotate(-200deg) scale(.6)}60%{opacity:1}100%{opacity:1;transform:translate(0,40px) rotate(0)}}
+.pill.wait{opacity:1;transform:translate(0,40px);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:translate(0,40px)}80%{transform:translate(0,30px) rotate(-8deg)}90%{transform:translate(0,40px) rotate(6deg)}}
+.pill .tap{position:absolute;left:50%;top:-50px;font-size:24px!important;translate:-50% 0;padding:6px 12px;border-radius:99px;background:var(--ink);color:#fff;font:600 20px/1 var(--round);white-space:nowrap}
+.pill img{width:100%}
+.duck2{left:60px;top:900px;width:310px;z-index:4;opacity:0;transform:translateY(20px) scale(.9);transform-origin:50% 100%;transition:.4s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.yay .duck2{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){.yay .duck2{animation:hop .8s .4s ease-in-out 2}}
+@keyframes hop{50%{transform:translateY(-34px)}}
+.duckbtn{left:80px;top:930px;width:280px;height:340px;border-radius:40%;z-index:5}
+.left{left:800px;top:300px;padding:8px 16px;border-radius:99px;background:#fff;color:var(--ink);font:700 30px/1 var(--round);text-align:center;box-shadow:0 8px 16px -8px #1f3b3388;rotate:8deg;z-index:4}
+.left small{display:block;font:600 16px var(--round);color:var(--mu)}
+.star{position:absolute;z-index:8;color:var(--butter);pointer-events:none;animation:twk 2.2s ease-out forwards;text-shadow:0 0 14px #fff6}
+@keyframes twk{0%{transform:scale(0);opacity:0}25%{transform:scale(1.2) rotate(40deg);opacity:1}100%{transform:translate(var(--dx),-360px) scale(.6) rotate(160deg);opacity:0}}
+
+/* ---------- panel ---------- */
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:30px 22px calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;background:linear-gradient(#FFF8EC00,#FFF8ECf2 24%,#FFF8EC)}
+.panel h1{margin:0 0 4px;font:600 22px/1.2 var(--round);text-wrap:balance}
+.panel p{margin:0 0 14px;font:500 15px/1.35 var(--round);color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--cream);font:600 18px var(--round);text-decoration:none;box-shadow:0 10px 22px -10px #0f2620;transition:transform .12s}
+.btn:active{transform:scale(.97)}.btn[disabled]{opacity:.55}
+.btn.grab{background:var(--butter);color:var(--ink);font-size:20px;box-shadow:0 8px 0 #d8b240,0 14px 24px -10px #0f2620}
+.btn.grab:active{transform:translateY(6px);box-shadow:0 2px 0 #d8b240}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #1f3b3333}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.wal{display:flex;gap:6px;justify-content:center;margin:-4px 0 12px;min-height:22px}
+.wal i{width:22px;height:22px;border-radius:50%;background:#e4efe9;box-shadow:inset 0 0 0 2px #1f3b3322}
+.wal i.on{background:radial-gradient(circle at 35% 30%,#fff,var(--coral));box-shadow:none}
+.credit{margin-top:10px;font:500 12.5px var(--round);color:var(--mu)}
+.snd{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:60;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffffb8;color:var(--ink);box-shadow:0 4px 12px -6px #1f3b3366}
+.snd svg{width:19px;height:19px}
+
+/* ---------- a coupon, and the wallet ---------- */
+.open{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:22px;background:#1f3b3366;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.cp{position:relative;width:min(100%,340px);padding:26px 24px 22px;background:var(--cream);text-align:center;box-shadow:0 30px 60px -20px #0f2620;animation:pop .5s cubic-bezier(.3,1.5,.5,1);
+  -webkit-mask:radial-gradient(14px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(14px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(14px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(14px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;border-radius:18px}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.cp .burst{width:110px;margin:-8px auto 0}
+.cp small{display:block;font:600 13px/1 var(--round);letter-spacing:.06em;color:var(--coral)}
+.cp h2{margin:8px 0 4px;font:400 clamp(30px,9vw,40px)/1.02 var(--tall);text-transform:uppercase;color:var(--ink);text-wrap:balance}
+.cp p{margin:0 0 14px;font:700 24px/1.15 var(--hand);color:var(--mu)}
+.cp .tear{border-top:2px dashed #1f3b3333;margin:12px -24px 14px}
+.cp .ft{display:flex;justify-content:space-between;align-items:center;font:600 13px var(--round);color:var(--mu)}
+.wallet{position:absolute;inset:0;z-index:45;display:flex;align-items:flex-end;background:#1f3b3355;animation:fade .3s}
+.wallet .card{width:100%;max-height:88%;display:flex;flex-direction:column;background:var(--cream);border-radius:30px 30px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 18px);animation:up .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.wallet h2{margin:0 0 2px;font:600 22px/1.15 var(--round)}
+.wallet .sub{margin:0 0 12px;color:var(--mu);font-size:14.5px}
+.wallet ul{list-style:none;margin:0;padding:0;overflow:auto;display:grid;gap:10px}
+.wallet li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px #1f3b331a}
+.wallet li b{display:block;font:600 17px/1.2 var(--round)}.wallet li span{font-size:14px;color:var(--mu)}
+.wallet li .rd{margin-left:auto;flex:none;min-height:40px;padding:0 14px;border-radius:99px;background:var(--mint);color:var(--ink);font:600 14px var(--round);text-decoration:none;display:inline-flex;align-items:center}
+.wallet .end{margin:14px 0 0;text-align:center;font:700 26px/1.15 var(--hand);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/ks-templates.v6.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div class="col" id="col">
+ <div id="stage">
+  <div class="name" data-name></div>
+  <div class="glass"></div>
+  <img class="machine" src="/assets/coupons/machine.webp" alt="">
+  <i class="rail"></i>
+  <div class="crane" id="crane"><i class="cable"></i><div class="claw"><img class="c1" src="/assets/coupons/claw-open.webp" alt=""><img class="c2" src="/assets/coupons/claw-closed.webp" alt=""></div><img class="held" id="held" alt=""></div>
+  <div class="left" id="left"><span data-left></span><small>prizes</small></div>
+  <button class="pill" id="pill" hidden aria-label="Open the capsule"><img alt=""><span class="tap">Tap to open</span></button>
+  <img class="duck2" src="/assets/coupons/duck-yay.webp" alt="">
+  <button class="duckbtn" id="duckbtn" aria-label="Squeeze the duckling"></button>
+ </div>
+
+ <div class="panel" id="panel" aria-live="polite">
+  <h1 id="ph"></h1><p id="pp"></p>
+  <div class="wal" id="wal" aria-hidden="true"></div>
+  <div class="btns" id="btns"></div>
+  <div class="credit" id="credit" hidden>Made with <a href="/gifts">GetKeepsake</a> · <a href="/builder?tpl=coupons">Make one for someone</a></div>
+ </div>
+ <button class="snd" id="snd" aria-label="Sound off"></button>
+</div>
+
+<script>
+(function () {
+  const K = window.KSKit, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const col = $("#col"), stage = $("#stage"), crane = $("#crane");
+  const PREVIEW = document.documentElement.classList.contains("ks-preview") || /[?&]preview=1/.test(location.search);
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CAPS = ["cap-mint", "cap-coral", "cap-open"];
+  let D = null, phase = "idle", won = [], timers = [], swing = null, x = 510;
+  const later = (f, ms) => new Promise(r => { const t = setTimeout(() => { f && f(); r(); }, ms); timers.push(t); });
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const buzz = n => { if (!PREVIEW && navigator.vibrate) try { navigator.vibrate(n); } catch (e) {} };
+  const nm = () => K.str(D.a, 14).trim() || "You", from = () => K.str(D.b, 30).trim();
+  const list = () => (D.coupons || []).filter(c => K.str(c.title, 40).trim());
+
+  // ---------- fit ----------
+  let S = 1;
+  function fit() {
+    const w = col.clientWidth, h = col.clientHeight, ph = $("#panel").offsetHeight, avail = h - ph + 40;
+    S = Math.max(w / 1024, avail / 1330); const X = (w - 1024 * S) / 2, Y = Math.min(0, avail - 1330 * S);
+    stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`;
+    const n = $("[data-name]"); if (n.textContent) { n.style.setProperty("--fs", "420px"); const r = document.createRange(); r.selectNodeContents(n); const tw = r.getBoundingClientRect().width / S, vis = w / S * .92; if (tw > vis) n.style.setProperty("--fs", Math.floor(420 * vis / tw) + "px"); }
+  }
+  addEventListener("resize", fit);
+
+  // ---------- sound ----------
+  let AC = null, SOUND = true;
+  try { SOUND = localStorage.getItem("ks-cp-snd") !== "0"; } catch (e) {}
+  const ac = () => { if (!SOUND) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; } return AC; };
+  function tone(f, d, type, vol, when) { const c = ac(); if (!c) return; const t = c.currentTime + (when || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type || "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .06, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .05); }
+  function slide(a, b, d) { const c = ac(); if (!c) return; const t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(a, t); o.frequency.linearRampToValueAtTime(b, t + d); g.gain.setValueAtTime(.02, t); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .05); }
+  const SFX = { tick: () => tone(1500, .03, "square", .02), down: () => slide(500, 200, .55), up: () => slide(200, 520, .6), clamp: () => { tone(300, .08, "square", .05); tone(180, .1, "square", .05, .06); },
+    clunk: () => { tone(140, .2, "sine", .14); tone(320, .12, "triangle", .05, .08); }, pop: () => { tone(660, .08, "square", .04); tone(1320, .3, "triangle", .06, .05); }, win: () => [523, 659, 784, 1046, 1318].forEach((f, k) => tone(f, .45, "triangle", .06, k * .1)) };
+  const sfx = k => { try { SFX[k](); } catch (e) {} };
+  function sndIcon() { $("#snd").innerHTML = SOUND ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>'; $("#snd").setAttribute("aria-label", SOUND ? "Turn sound off" : "Turn sound on"); }
+  $("#snd").onclick = () => { SOUND = !SOUND; try { localStorage.setItem("ks-cp-snd", SOUND ? "1" : "0"); } catch (e) {} sndIcon(); if (SOUND) sfx("pop"); };
+
+  // ---------- the claw ----------
+  const setX = v => { x = v; crane.style.setProperty("--x", v + "px"); };
+  const setDrop = (v, t) => { crane.style.setProperty("--t", (t || .6) + "s"); crane.style.setProperty("--drop", v + "px"); };
+  function startSwing() {
+    stopSwing(); if (RM) { setX(510); return; }
+    const t0 = performance.now(); let last = 0;
+    const f = now => { const p = Math.sin((now - t0) / 700); setX(510 + p * 140); if (Math.abs(p) > .98 && now - last > 400) { sfx("tick"); last = now; } swing = requestAnimationFrame(f); };
+    swing = requestAnimationFrame(f);
+  }
+  function stopSwing() { if (swing) cancelAnimationFrame(swing); swing = null; }
+
+  // ---------- render ----------
+  function render(d, first) {
+    D = d; $("[data-name]").textContent = nm();
+    document.title = "Love coupons for " + nm() + (from() ? " · from " + from() : "");
+    if (first) { sndIcon(); reset(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); }
+    else { won = won.filter(i => i < list().length); dots(); if (phase === "idle") ready(); }
+    fit();
+  }
+  function dots() { const w = $("#wal"); w.textContent = ""; list().forEach((c, i) => w.append(el("i", won.includes(i) ? "on" : ""))); $("[data-left]").textContent = list().length - won.length; }
+  function ready() {
+    phase = "idle"; const left = list().length - won.length;
+    if (left <= 0) return wallet(true);
+    $("#ph").textContent = won.length ? (left === 1 ? "One prize left!" : left + " prizes left") : (K.str(D.headline, 60) || "Pick a prize, any prize");
+    $("#pp").textContent = won.length ? "Go again." : nm() + ", every capsule is a love coupon. Press GRAB when the claw is over one.";
+    const b = $("#btns"); b.textContent = ""; const g = el("button", "btn grab", "GRAB!"); g.onclick = grab; b.append(g);
+    if (won.length) { const w = el("button", "btn ghost", "My coupons (" + won.length + ")"); w.onclick = () => wallet(false); b.append(w); }
+    startSwing(); dots();
+  }
+  function reset() { timers.forEach(clearTimeout); timers = []; won = []; setDrop(10, .01); crane.classList.remove("shut", "got"); $("#pill").hidden = true; col.classList.remove("yay"); $$(".open,.wallet").forEach(x => x.remove()); $("#credit").hidden = true; ready(); }
+
+  // ---------- 1. grab: drop, clamp, lift, carry to the chute ----------
+  async function grab() {
+    if (phase !== "idle") return; phase = "grab"; ac(); stopSwing(); buzz(15); $("#btns").textContent = ""; $("#pp").textContent = ""; $("#ph").textContent = "Come on…";
+    const next = list().map((c, i) => i).filter(i => !won.includes(i))[0], cap = CAPS[next % 2];
+    $("#held").src = "/assets/coupons/" + cap + ".webp";
+    const f = RM ? .05 : 1;
+    sfx("down"); setDrop(120, .6 * f); await later(null, 650 * f);
+    crane.classList.add("shut"); crane.classList.add("got"); sfx("clamp"); buzz(25); await later(null, 350 * f);
+    sfx("up"); setDrop(10, .6 * f); await later(null, 650 * f);
+    crane.style.transition = "transform .7s ease-in-out"; setX(520); await later(null, 750 * f); crane.style.transition = "";
+    crane.classList.remove("shut"); crane.classList.remove("got"); sfx("clunk"); buzz([20, 40, 30]);
+    const p = $("#pill"); p.querySelector("img").src = "/assets/coupons/" + cap + ".webp"; p.hidden = false; p.classList.remove("wait", "out"); void p.offsetWidth; p.classList.add("out");
+    await later(null, 750 * f); p.classList.remove("out"); p.classList.add("wait"); p.dataset.i = next;
+    $("#ph").textContent = "You got one!"; $("#pp").textContent = "Tap the capsule to see your prize."; phase = "prize";
+  }
+
+  // ---------- 2. open it: a love coupon ----------
+  function stars(n) { for (let k = 0; k < n; k++) setTimeout(() => { const s = el("span", "star", "★"); s.style.left = (480 + Math.random() * 180) + "px"; s.style.top = (1080 + Math.random() * 60) + "px"; s.style.fontSize = (36 + Math.random() * 40) + "px"; s.style.setProperty("--dx", (Math.random() * 240 - 120) + "px"); stage.append(s); setTimeout(() => s.remove(), 2300); }, k * 100); }
+  $("#pill").onclick = () => {
+    if (phase !== "prize") return; const i = +$("#pill").dataset.i, c = list()[i]; $("#pill").hidden = true; sfx("pop"); buzz(25); stars(10); col.classList.add("yay"); setTimeout(() => col.classList.remove("yay"), 1800);
+    won.push(i); dots();
+    const o = el("div", "open"), cp = el("div", "cp"); o.setAttribute("role", "dialog");
+    const burst = el("img", "burst"); burst.src = "/assets/coupons/cap-open.webp"; burst.alt = "";
+    const ft = el("div", "ft"); ft.append(el("span", "", "No. " + String(i + 1).padStart(3, "0")), el("span", "", "Valid forever"));
+    cp.append(burst, el("small", "", "LOVE COUPON"), el("h2", "", K.str(c.title, 40)), el("p", "", K.str(c.note, 80)), el("div", "tear"), ft);
+    const ok = el("button", "btn", list().length - won.length ? "Add to my coupons" : "See all my coupons"); ok.style.marginTop = "16px"; cp.append(ok); o.append(cp); col.append(o); ok.focus();
+    ok.onclick = () => { o.remove(); ready(); };
+  };
+
+  // ---------- 3. the wallet: every coupon, ready to redeem ----------
+  function wallet(done) {
+    stopSwing(); if (done) { phase = "end"; sfx("win"); buzz([30, 60, 30]); stars(14); col.classList.add("yay"); }
+    const w = el("div", "wallet"), c = el("div", "card"); w.setAttribute("role", "dialog");
+    c.append(el("h2", "", done ? "You won every prize ♥" : "My coupons"), el("p", "sub", "Screenshot this, then send one to " + (from() || "them") + " when you want it."));
+    const ul = el("ul");
+    won.forEach(i => { const cpn = list()[i], li = el("li"), t = el("div"); t.append(el("b", "", K.str(cpn.title, 40)), el("span", "", K.str(cpn.note, 80)));
+      const r = el("a", "rd", "Redeem"); r.href = "https://wa.me/?text=" + encodeURIComponent("I'm redeeming my love coupon: " + K.str(cpn.title, 40) + " ♥"); r.target = "_blank"; r.rel = "noopener"; li.append(t, r); ul.append(li); });
+    c.append(ul);
+    if (done) c.append(el("p", "end", (K.str(D.endLine, 80) || "Valid forever. Redeem with a hug.") + (K.str(D.sign, 40) ? " — " + K.str(D.sign, 40) : "")));
+    const b = el("div", "btns"); b.style.marginTop = "14px"; const x = el("button", "btn ghost", done || phase === "end" ? "Close" : "Back to the machine"); x.onclick = () => { w.remove(); if (!done && phase !== "end") ready(); }; b.append(x); c.append(b);
+    w.append(c); col.append(w); x.focus();
+    if (done) { $("#ph").textContent = "All prizes won ♥"; $("#pp").textContent = "From " + (from() || "someone who loves you") + "."; const bb = $("#btns"); bb.textContent = "";
+      const again = el("button", "btn ghost", "Play again"); again.onclick = reset; const see = el("button", "btn", "My coupons"); see.onclick = () => wallet(false); bb.append(again, see); $("#credit").hidden = false; fit(); }
+  }
+  $("#duckbtn").onclick = () => { col.classList.add("yay"); sfx("pop"); buzz(15); setTimeout(() => phase !== "end" && col.classList.remove("yay"), 1500); };
+
+  K.boot("coupons", render);
+})();
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@
 <script src="/assets/ks-checkout.v15.js"></script>
 <script src="/assets/ks-claim.v3.js"></script>
 <script src="/assets/site-render.v1.js"></script>
-<script src="/assets/ks-templates.v5.js"></script>
+<script src="/assets/ks-templates.v6.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <style>
 :root{--bg:#FFF1EF;--panel:#FFFAF8;--panel2:#FFDDE1;--line:#F6CFD3;--ink:#4A0D1F;--muted:#7E4A57;--gold:#C8143F;--field:#ffffff;--bad:#b3261e;--ok:#2e7d4f}
@@ -120,6 +120,27 @@ textarea.in{min-height:110px;resize:vertical;line-height:1.5}
 .art.wf .pol img.ph{position:absolute;left:16.4%;top:14.6%;width:67.9%;height:60.8%;object-fit:cover}
 .art.wf .pol img.edge{position:relative;width:100%}
 .art.wf .fl{position:absolute;right:-6px;top:-8px;width:44%;rotate:18deg}
+.art.cp{background:url(/assets/coupons/bg.webp) center 30%/cover}
+.art.cp .cp{width:44%;filter:drop-shadow(0 8px 10px #1f3b3344)}
+.art.cp .nw{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;background:#1F3B33;color:#FFF8EC;font:700 11px/1.3 system-ui,sans-serif}
+.art.bm{background:url(/assets/bemine/bg.webp) center 40%/cover}
+.art.bm .cp{width:44%;filter:drop-shadow(0 8px 10px #2a1a1a44)}
+.art.bm .nw{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;background:#E2373F;color:#FFF4E2;font:700 11px/1.3 system-ui,sans-serif}
+.art.mu{background:url(/assets/missyou/sky.webp) center/cover}
+.art.mu .cp{width:38%;filter:drop-shadow(0 8px 10px #1f2f5544)}
+.art.mu .nw{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;background:#1F2F55;color:#FFF6EA;font:700 11px/1.3 system-ui,sans-serif}
+.art.so{background:url(/assets/sorry/bg.webp) center 60%/cover}
+.art.so .cp{width:34%;filter:drop-shadow(0 8px 10px #1b165066)}
+.art.so .nw{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;background:#2E2A5C;color:#FFF8EE;font:700 11px/1.3 system-ui,sans-serif}
+.art.rs{background:url(/assets/reasons/bg.webp) center 40%/cover}
+.art.rs .cp{width:40%;filter:drop-shadow(0 8px 10px #a0102a44)}
+.art.rs .nw{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;background:#4A0D1F;color:#FFE9EE;font:700 11px/1.3 system-ui,sans-serif}
+.art.bd{background:url(/assets/birthday/bg.webp) center 30%/cover}
+.art.bd .cp{width:46%;filter:drop-shadow(0 8px 10px #a0602a55)}
+.art.bd .nw{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;background:#4A0D1F;color:#FFE9EE;font:700 11px/1.3 system-ui,sans-serif}
+.art.lx{background:url(/assets/loveexe/bg.webp) center 78%/cover}
+.art.lx .cp{width:52%;filter:drop-shadow(0 8px 10px #4a0d1f44)}
+.art.lx .nw{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;background:#4A0D1F;color:#FFE9EE;font:700 11px/1.3 system-ui,sans-serif}
 .art.cl{background:linear-gradient(#1f010466,#1f0104aa),url(/assets/candlelit/silk.webp) center/cover}
 .art.cl .seal{width:44%;filter:drop-shadow(0 8px 10px #000a)}
 .art.cl .nm{position:absolute;bottom:10px;font:italic 26px/1 "Cormorant Garamond",Georgia,serif;color:#e8c978}
@@ -147,8 +168,8 @@ textarea.in{min-height:110px;resize:vertical;line-height:1.5}
 </header>
 <div class="layout">
  <main class="editor">
-  <div class="free-pill"><span>✨ Free to design &amp; preview · One-time <span data-price="site">₹299</span> to publish</span></div>
-  <h1 class="page">Your love-story website</h1>
+  <div class="free-pill"><span>✨ Free to design &amp; preview · One-time <span data-price="site" id="pubPrice">₹299</span> to publish</span></div>
+  <h1 class="page" id="pageH">Your love-story website</h1>
   <p class="lede">Pick a design below, then make it yours with your photos, Spotify song and words. Everything updates live in the preview.</p>
 
   <section class="block">
@@ -260,7 +281,14 @@ function openBig() {
 }
 function designs() {
   const box = $("#designs"); box.textContent = "";
-  [["wildflower", '<div class="art wf"><div class="pol"><img class="ph" src="/assets/wildflower/lakedance.webp" alt=""><img class="edge" src="/assets/wildflower/polaroid.webp" alt=""></div><img class="fl" src="/assets/wildflower/pressed.webp" alt=""></div>'],
+  [["coupons", '<div class="art cp"><span class="nw">New · ₹149</span><img class="cp" src="/assets/coupons/machine.webp" alt=""></div>'],
+   ["bemine", '<div class="art bm"><span class="nw">New · ₹149</span><img class="cp" src="/assets/bemine/arcade.webp" alt=""></div>'],
+   ["missyou", '<div class="art mu"><span class="nw">New · ₹149</span><img class="cp" src="/assets/missyou/bear-wave.webp" alt=""></div>'],
+   ["sorry", '<div class="art so"><span class="nw">New · ₹149</span><img class="cp" src="/assets/sorry/phone-closed.webp" alt=""></div>'],
+   ["reasons", '<div class="art rs"><span class="nw">New · ₹149</span><img class="cp" src="/assets/reasons/machine.webp" alt=""></div>'],
+   ["birthday", '<div class="art bd"><span class="nw">New · ₹149</span><img class="cp" src="/assets/birthday/cake.webp" alt=""></div>'],
+   ["loveexe", '<div class="art lx"><span class="nw">New · ₹149</span><img class="cp" src="/assets/loveexe/computer.webp" alt=""></div>'],
+   ["wildflower", '<div class="art wf"><div class="pol"><img class="ph" src="/assets/wildflower/lakedance.webp" alt=""><img class="edge" src="/assets/wildflower/polaroid.webp" alt=""></div><img class="fl" src="/assets/wildflower/pressed.webp" alt=""></div>'],
    ["candlelit", '<div class="art cl"><img class="seal" src="/assets/candlelit/seal.webp" alt=""><span class="nm">for you</span></div>'],
    ["mixtape", '<div class="art mx"><img class="tp" src="/assets/mixtape/cassette.webp" alt=""><img class="pn" src="/assets/mixtape/heartpin.webp" alt=""></div>'],
    ["sunkissed", '<div class="art sk"><img class="ev" src="/assets/sunkissed/env-open.webp" alt=""><img class="sl" src="/assets/sunkissed/slice0.webp" alt=""></div>']].forEach(([k, art]) => {
@@ -430,7 +458,16 @@ function cover() {
   $$("[data-k]").forEach(i => { i.value = D[i.dataset.k] || ""; i.oninput = () => { D[i.dataset.k] = i.value; changed(); }; });
   photoField($("#coverPhoto"), () => D.cover, v => D.cover = v);
 }
+// The scene cards (Love.exe and the ones after it) are ₹149; every other design is the ₹299 website.
+const PLAY = ["loveexe", "birthday", "reasons", "sorry", "missyou", "bemine", "coupons"], isPlay = () => !!(D && PLAY.includes(D.tpl));
+function priceFor() {
+  const lx = isPlay(), p = $("#pubPrice"); if (!p) return;
+  p.dataset.price = lx ? "play" : "site"; $("#pageH").textContent = lx ? "Your ₹149 card" : "Your love-story website";
+  p.textContent = lx ? "₹149" : "₹299";
+  KSCheckout.catalog().then(c => { const pr = c.products[lx ? "play" : "site"]; if (pr) p.textContent = "₹" + pr.price; });
+}
 function all() {
+  priceFor();
   const t = isTpl();
   designs(); $("#tplEditor").hidden = !t; $$(".legacy").forEach(e => e.hidden = t); $("#themes").hidden = t; $("#legacyNote").hidden = t;
   if (t) { if (FRAME_TPL !== D.tpl) { FRAME = null; } tplEditor(); } else { FRAME = null; FRAME_TPL = ""; $("#preview").style.height = ""; themes(); cover(); sections(); }
@@ -458,7 +495,7 @@ function setEdit(id) { EDIT_ID = id; const u = new URL(location.href); u.searchP
 let CLAIM = null;
 function claimPanel() { $("#livePanel").hidden = true; KSClaim.panel($("#payPanel"), { code: CLAIM.code, getId: () => EDIT_ID, onDone: url => { CLAIM = null; ACTIVE = true; const bn = $("#ksClaimBanner"); if (bn) bn.remove(); live(url); status("Activated with your prepaid code. Your website is live ♡", "ok"); } }); }
 function checkout(mode) {
-  if (!CHECKOUT) CHECKOUT = KSCheckout.mount($("#payPanel"), { kind: "site", getId: () => EDIT_ID, customer: () => USER, onPaid: v => { ACTIVE = true; live(v.url); const fr = v.plan === "frameQr" || v.plan === "frameNfc"; status(fr ? "Paid. Your website is live and we'll ship your photo frame soon." : "Paid. Your website is live ♡", "ok"); } });
+  if (!CHECKOUT) CHECKOUT = KSCheckout.mount($("#payPanel"), { get kind() { return isPlay() ? "play" : "site"; }, getId: () => EDIT_ID, customer: () => USER, onPaid: v => { ACTIVE = true; live(v.url); const fr = v.plan === "frameQr" || v.plan === "frameNfc"; status(fr ? "Paid. Your website is live and we'll ship your photo frame soon." : "Paid. Your website is live ♡", "ok"); } });
   $("#payPanel").hidden = false; if (mode !== "upgrade") $("#livePanel").hidden = true;
   CHECKOUT.open(mode).then(() => $("#payPanel").scrollIntoView({ behavior: "smooth", block: "start" }));
 }
@@ -520,6 +557,6 @@ window.addEventListener("beforeunload", e => { if (dirty && EDIT_ID) { e.prevent
 })();
 })();
 </script>
-<script src="/assets/ks-sale.v1.js" defer></script>
+<script src="/assets/ks-sale.v2.js" defer></script>
 </body>
 </html>
