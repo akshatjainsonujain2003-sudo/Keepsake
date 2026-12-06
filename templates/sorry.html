@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4B3F8F">
+<title>37 missed calls · GetKeepsake</title><meta name="robots" content="noindex,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="preload" as="image" href="/assets/sorry/bg.webp"><link rel="preload" as="image" href="/assets/sorry/phone-closed.webp">
+<style>
+/* 37 missed calls: the ₹149 "sorry" scene card. A lilac flip phone buzzing on the bed at night with a pile of missed calls.
+   They answer, the phone opens and "connects", the apology and promises come through, and it ends on Forgive me?
+   where the No button shrinks every time they try it. Drawn on a 1024 x 1536 canvas and scaled to the phone. */
+:root{--ink:#2E2A5C;--lilac:#C9B8F0;--blue:#BFD7F2;--cream:#FFF8EE;--butter:#FFE08A;--mu:#6B6699;
+  --round:"Fredoka",system-ui,sans-serif;--hand:"Caveat",cursive;--tall:"Anton","Impact",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#3a3170;color:var(--ink);font:500 16px/1.45 var(--round);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+img{display:block;user-select:none;-webkit-user-drag:none}
+img:not([src]){visibility:hidden}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.col{position:relative;margin:0 auto;width:min(100vw,480px);height:100vh;height:100svh;overflow:hidden;background:#C6B6EE;box-shadow:0 0 80px #0006}
+
+/* ---------- the bedroom (1024 x 1536 canvas) ---------- */
+#stage{position:absolute;left:0;top:0;width:1024px;height:1536px;transform-origin:0 0;background:url(/assets/sorry/bg.webp) 0 0/1024px 1536px}
+#stage>*{position:absolute}
+.name{left:-40px;right:-40px;top:210px;text-align:center;font:400 var(--fs,420px)/.8 var(--tall);color:#8F80D6;white-space:nowrap;pointer-events:none;text-transform:uppercase;opacity:.55;mix-blend-mode:screen}
+.pup{left:600px;top:752px;width:340px;transform-origin:50% 100%;transition:opacity .3s}
+@media (prefers-reduced-motion:no-preference){.pup.zz{animation:sigh 4s ease-in-out infinite}}
+@keyframes sigh{50%{transform:scaleY(1.025)}}
+.pup2{left:620px;top:640px;width:320px;opacity:0;transform:translateY(20px) scale(.9);transform-origin:50% 100%;transition:.45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.happy .pup{opacity:0}.happy .pup2{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){.happy .pup2{animation:wag 1s .5s ease-in-out 3}}
+@keyframes wag{25%{transform:rotate(-3deg) translateY(-14px)}75%{transform:rotate(3deg) translateY(-14px)}}
+.pupbtn{left:600px;top:700px;width:340px;height:420px;border-radius:40%}
+.phone{left:360px;top:880px;width:250px;transform-origin:50% 60%;z-index:3}
+.buzz .phone{animation:buzz .5s linear infinite}
+@keyframes buzz{0%,100%{transform:rotate(0)}10%{transform:translate(-5px,0) rotate(-3deg)}20%{transform:translate(5px,0) rotate(3deg)}30%{transform:translate(-4px,0) rotate(-2deg)}40%{transform:translate(4px,0) rotate(2deg)}50%,90%{transform:none}}
+.waves{left:330px;top:950px;width:310px;height:220px;z-index:2;pointer-events:none}
+.waves i{position:absolute;top:50%;width:40px;height:90px;margin-top:-45px;border:6px solid var(--butter);border-color:transparent var(--butter) transparent transparent;border-radius:50%;opacity:0}
+.waves i:nth-child(1){right:-20px}.waves i:nth-child(2){right:-50px;height:130px;margin-top:-65px}
+.waves i:nth-child(3){left:-20px;transform:scaleX(-1)}.waves i:nth-child(4){left:-50px;height:130px;margin-top:-65px;transform:scaleX(-1)}
+.buzz .waves i{animation:wave 1s ease-out infinite}.buzz .waves i:nth-child(2n){animation-delay:.2s}
+@keyframes wave{0%{opacity:0}30%{opacity:1}100%{opacity:0;transform:translateX(14px) scaleX(var(--s,1))}}
+.waves i:nth-child(3),.waves i:nth-child(4){--s:-1}
+.note{left:150px;top:700px;z-index:4;min-width:400px;padding:22px 30px 22px 28px;border-radius:34px;background:#FFF8EEf5;box-shadow:0 20px 40px -18px #1b1650;display:flex;align-items:center;gap:20px;transform-origin:50% 100%}
+.note.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.note .ic{width:76px;height:76px;flex:none;border-radius:24px;display:grid;place-items:center;background:#E6DEFB;font-size:42px}
+.note b{display:block;font:700 54px/1 var(--round);color:#D2373F}
+.note span{font:600 30px/1.1 var(--round);color:var(--ink)}
+.opened .note,.opened .waves{display:none}
+/* the open phone, big in the middle */
+.open{left:322px;top:420px;width:380px;z-index:6;opacity:0;transform:scale(.6) translateY(380px);transition:transform .7s cubic-bezier(.2,1.2,.4,1),opacity .3s;pointer-events:none}
+.opened .open{opacity:1;transform:none}
+.opened .phone{opacity:0;transition:opacity .2s}
+.scr{left:381px;top:539px;width:264px;height:285px;z-index:7;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;color:#1e3a5f;opacity:0;transition:opacity .3s .4s;font:600 30px/1.1 var(--round)}
+.opened .scr{opacity:1}
+.scr .av{width:104px;height:104px;border-radius:50%;object-fit:cover;border:5px solid #fff;margin-bottom:12px;background:#dfe9f7}
+.scr .who{font:700 36px/1 var(--round)}
+.scr .tm{margin-top:8px;font:600 28px/1 var(--round);color:#4d6b93;font-variant-numeric:tabular-nums}
+.scr .dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#33b26b;margin-right:8px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.star{position:absolute;z-index:8;color:var(--butter);pointer-events:none;animation:twk 2.6s ease-out forwards;text-shadow:0 0 18px #ffe08a}
+@keyframes twk{0%{transform:scale(0) rotate(0);opacity:0}25%{transform:scale(1.2) rotate(40deg);opacity:1}100%{transform:translate(var(--dx),-380px) scale(.6) rotate(160deg);opacity:0}}
+
+/* ---------- panel ---------- */
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:30px 22px calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;background:linear-gradient(#ECE6FF00,#ECE6FFf2 24%,#ECE6FF)}
+.panel h1{margin:0 0 4px;font:600 22px/1.2 var(--round);text-wrap:balance}
+.panel p{margin:0 0 14px;font:500 15px/1.35 var(--round);color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--cream);font:600 18px var(--round);text-decoration:none;box-shadow:0 10px 22px -10px #1b1650;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #2e2a5c33}
+.btn.ans{background:#2FA864;color:#fff;box-shadow:0 10px 22px -10px #1d7a46}
+@media (prefers-reduced-motion:no-preference){.btn.ans{animation:ring 1.4s ease-in-out infinite}}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 #2fa86466}50%{box-shadow:0 0 0 14px #2fa86400}}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.credit{margin-top:10px;font:500 12.5px var(--round);color:var(--mu)}
+.snd{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:60;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffffb8;color:var(--ink);box-shadow:0 4px 12px -6px #0006}
+.snd svg{width:19px;height:19px}
+
+/* ---------- the message, the promises, forgive me ---------- */
+.sheet{position:absolute;inset:0;z-index:40;display:flex;align-items:flex-end;background:#1b16504d;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.card{position:relative;width:100%;max-height:86%;display:flex;flex-direction:column;background:var(--cream);border-radius:30px 30px 0 0;padding:20px 20px calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:0 -20px 50px -20px #1b1650aa;animation:up .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.card .hd{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.card .hd small{display:block;font:600 13px var(--round);color:var(--mu)}
+.card h2{flex:1;margin:0;font:600 21px/1.15 var(--round)}
+.card .body{overflow:auto}
+.msg{white-space:pre-wrap;font:600 25px/1.3 var(--hand);color:var(--ink);padding:16px 18px;border-radius:20px;background:#EEE8FF}
+.msg .sg{display:block;text-align:right;margin-top:8px}
+.us{margin:16px auto 4px;width:72%;padding:10px 10px 30px;background:#fff;box-shadow:0 14px 24px -14px #1b165088;rotate:-2deg}
+.us img{width:100%;aspect-ratio:1;object-fit:cover}
+.prom{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.prom li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #2e2a5c1a;font:600 17px/1.35 var(--round);opacity:.35;transition:opacity .3s}
+.prom li.on{opacity:1}
+.prom li i{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--ink);font-style:normal;font-weight:700;color:transparent;transition:.25s}
+.prom li.on i{background:var(--ink);color:var(--butter)}
+.foot{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.ask{position:absolute;inset:0;z-index:45;display:grid;place-items:center;padding:22px;background:#1b165066;animation:fade .3s}
+.ask .bx{width:min(100%,350px);padding:28px 22px 24px;border-radius:28px;background:radial-gradient(90% 60% at 50% 0,#E6DEFB,#FFF8EE 70%);text-align:center;box-shadow:0 30px 60px -20px #1b1650;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.ask .q{font:400 clamp(38px,12vw,54px)/1 var(--tall);color:var(--ink);text-transform:uppercase;margin:0 0 20px}
+.ask .row{position:relative;display:flex;gap:12px;justify-content:center;align-items:center;min-height:70px}
+.ask .yes{transition:transform .25s cubic-bezier(.3,1.6,.5,1);transform:scale(var(--g,1))}
+.ask .no{transition:transform .25s,opacity .25s;transform:scale(var(--k,1));min-width:0;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #2e2a5c33}
+.ask .hint{min-height:22px;margin-top:12px;font:600 15px var(--round);color:var(--mu)}
+.ask .done{font:700 34px/1.15 var(--hand);color:var(--ink);margin:6px 0 18px;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/ks-templates.v6.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div class="col" id="col">
+ <div id="stage">
+  <div class="name" data-name></div>
+  <img class="pup zz" src="/assets/sorry/pup-sad.webp" alt=""><img class="pup2" src="/assets/sorry/pup-happy.webp" alt="">
+  <button class="pupbtn" id="pupbtn" aria-label="Pet the puppy"></button>
+  <div class="waves"><i></i><i></i><i></i><i></i></div>
+  <img class="phone" id="phone" src="/assets/sorry/phone-closed.webp" alt="">
+  <div class="note" id="note"><span class="ic">📞</span><div><b data-missed>0</b><span data-from></span></div></div>
+  <img class="open" src="/assets/sorry/phone-open.webp" alt="">
+  <div class="scr" id="scr" aria-live="polite"></div>
+ </div>
+
+ <div class="panel" id="panel" aria-live="polite">
+  <h1 id="ph"></h1><p id="pp"></p>
+  <div class="btns" id="btns"></div>
+  <div class="credit" id="credit" hidden>Made with <a href="/gifts">GetKeepsake</a> · <a href="/builder?tpl=sorry">Make one for someone</a></div>
+ </div>
+ <button class="snd" id="snd" aria-label="Sound off"></button>
+</div>
+
+<script>
+(function () {
+  const K = window.KSKit, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const col = $("#col"), stage = $("#stage");
+  const PREVIEW = document.documentElement.classList.contains("ks-preview") || /[?&]preview=1/.test(location.search);
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let D = null, phase = "ring", timers = [], ivs = [];
+  const later = (f, ms) => { const t = setTimeout(f, ms); timers.push(t); return t; };
+  const every = (f, ms) => { const t = setInterval(f, ms); ivs.push(t); return t; };
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const buzz = n => { if (!PREVIEW && navigator.vibrate) try { navigator.vibrate(n); } catch (e) {} };
+  const nm = () => K.str(D.a, 14).trim() || "You", from = () => K.str(D.b, 30).trim() || "Me";
+  const missed = () => Math.max(1, Math.min(999, parseInt(K.str(D.missed, 4), 10) || 37));
+
+  // ---------- fit ----------
+  let S = 1;
+  function fit() {
+    const w = col.clientWidth, h = col.clientHeight, ph = $("#panel").offsetHeight, avail = h - ph + 50;
+    S = Math.max(w / 940, avail / 1330); const X = (w - 1024 * S) / 2, Y = Math.min(0, avail - 1330 * S);
+    stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`;
+    const n = $("[data-name]"); if (n.textContent) { n.style.setProperty("--fs", "420px"); const r = document.createRange(); r.selectNodeContents(n); const tw = r.getBoundingClientRect().width / S, vis = w / S * .9; if (tw > vis) n.style.setProperty("--fs", Math.floor(420 * vis / tw) + "px"); }
+  }
+  addEventListener("resize", fit);
+
+  // ---------- sound ----------
+  let AC = null, SOUND = true;
+  try { SOUND = localStorage.getItem("ks-so-snd") !== "0"; } catch (e) {}
+  const ac = () => { if (!SOUND) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) { AC = null; } return AC; };
+  function tone(f, d, type, vol, when) { const c = ac(); if (!c) return; const t = c.currentTime + (when || 0), o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .08, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .05); }
+  const ringOnce = () => { [0, .18, .5, .68].forEach((t, k) => { tone(k % 2 ? 784 : 988, .16, "square", .025, t); }); };
+  const SFX = { ring: ringOnce, click: () => tone(1400, .05, "square", .03), up: () => [523, 659, 784].forEach((f, k) => tone(f, .25, "triangle", .06, k * .09)),
+    tick: () => tone(1046, .12, "triangle", .05), boop: () => tone(220, .15, "triangle", .07), yay: () => [523, 659, 784, 1046, 1318].forEach((f, k) => tone(f, .45, "triangle", .06, k * .1)) };
+  const sfx = k => { try { SFX[k](); } catch (e) {} };
+  function sndIcon() { $("#snd").innerHTML = SOUND ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>'; $("#snd").setAttribute("aria-label", SOUND ? "Turn sound off" : "Turn sound on"); }
+  $("#snd").onclick = () => { SOUND = !SOUND; try { localStorage.setItem("ks-so-snd", SOUND ? "1" : "0"); } catch (e) {} sndIcon(); if (SOUND) sfx("click"); };
+
+  // ---------- render ----------
+  function render(d, first) {
+    D = d; $("[data-name]").textContent = nm(); $("[data-from]").textContent = "missed calls from " + from();
+    document.title = from() + " is sorry, " + nm();
+    if (first) { sndIcon(); reset(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); }
+    else if (phase === "ring") { $("[data-missed]").textContent = missed(); panelRing(); }
+    fit();
+  }
+  function panelRing() {
+    $("#ph").textContent = K.str(D.headline, 60) || "Pick up? I have something to say";
+    $("#pp").textContent = nm() + ", someone has been trying to reach you.";
+    const b = $("#btns"); b.textContent = ""; const go = el("button", "btn ans", "📞 Answer"); go.onclick = answer; b.append(go);
+  }
+
+  // ---------- 1. the phone that won't stop ringing ----------
+  function reset() {
+    timers.forEach(clearTimeout); ivs.forEach(clearInterval); timers = []; ivs = []; phase = "ring";
+    col.classList.remove("opened", "happy"); $$(".sheet,.ask").forEach(x => x.remove()); $("#credit").hidden = true; $("#scr").textContent = "";
+    const n = $("[data-missed]"), max = missed(); let k = 0; n.textContent = "0";
+    $("#note").classList.remove("pop"); void $("#note").offsetWidth; $("#note").classList.add("pop");
+    if (RM || PREVIEW) n.textContent = max; else every(() => { if (k < max) { k = Math.min(max, k + Math.max(1, Math.round(max / 24))); n.textContent = k; } }, 50);
+    col.classList.add("buzz"); every(() => { if (phase === "ring") { buzz([200, 100, 200]); col.classList.add("buzz"); later(() => col.classList.remove("buzz"), 1400); } }, 2600);
+    panelRing();
+  }
+  $("#phone").onclick = () => phase === "ring" && answer();
+
+  // ---------- 2. answering: the phone flips open and connects ----------
+  function answer() {
+    if (phase !== "ring") return; phase = "call"; ac(); ivs.forEach(clearInterval); ivs = []; col.classList.remove("buzz"); sfx("click"); buzz(30);
+    col.classList.add("opened");
+    const s = $("#scr"); s.textContent = "";
+    const ph = K.img((D.photos || {}).us); if (ph) { const av = el("img", "av"); av.src = ph; av.alt = ""; s.append(av); }
+    const who = el("div", "who", from()), tm = el("div", "tm"); s.append(who, tm);
+    tm.textContent = "connecting…";
+    later(() => { sfx("up"); let t = 0; tm.innerHTML = ""; const dot = el("span", "dot"), txt = el("span"); tm.append(dot, txt); const f = () => { txt.textContent = String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); t++; }; f(); every(f, 1000); }, RM ? 0 : 1400);
+    $("#ph").textContent = from() + " is on the line"; $("#pp").textContent = "Listen. Just this once.";
+    const b = $("#btns"); b.textContent = ""; later(() => { const go = el("button", "btn", "Listen ♡"); go.onclick = apology; b.append(go); go.focus(); }, RM ? 0 : 1600);
+  }
+
+  // ---------- 3. the apology, then the promises ----------
+  function sheet(title, small) {
+    const sh = el("div", "sheet"), c = el("div", "card"), hd = el("div", "hd"), t = el("div"); sh.setAttribute("role", "dialog");
+    t.append(el("small", "", small), el("h2", "", title)); hd.append(t); const body = el("div", "body"); c.append(hd, body); sh.append(c); col.append(sh); return { sh, body, c };
+  }
+  function apology() {
+    if (phase !== "call") return; phase = "msg"; sfx("click");
+    const { sh, body, c } = sheet("What I want to say", "A message from " + from());
+    const m = el("div", "msg"); m.textContent = K.paras(D.apology).join("\n\n") || "I'm sorry."; m.append(el("span", "sg", K.str(D.sign, 40) || from())); body.append(m);
+    const ph = K.img((D.photos || {}).us); if (ph) { const f = el("figure", "us"), im = el("img"); im.src = ph; im.alt = ""; f.append(im); body.append(f); }
+    const ps = (D.promises || []).map(x => K.str(x, 80).trim()).filter(Boolean);
+    const ft = el("div", "foot"), nx = el("button", "btn", ps.length ? "And I promise…" : "One more thing"); ft.append(nx); c.append(ft); nx.focus();
+    nx.onclick = () => { sh.remove(); ps.length ? promises(ps) : ask(); };
+  }
+  function promises(ps) {
+    phase = "promise";
+    const { sh, body, c } = sheet("I promise", "Tap each one to accept it");
+    const ul = el("ul", "prom"); let n = 0;
+    const ft = el("div", "foot"), nx = el("button", "btn", "Okay…"); nx.hidden = true; ft.append(nx); c.append(ft);
+    ps.forEach((p, k) => { const li = el("li"), box = el("i", "", "✓"); li.append(box, el("span", "", p)); li.tabIndex = 0; li.setAttribute("role", "checkbox"); li.setAttribute("aria-checked", "false");
+      const tog = () => { if (li.classList.contains("on")) return; li.classList.add("on"); li.setAttribute("aria-checked", "true"); n++; sfx("tick"); buzz(15); if (n === ps.length) { nx.hidden = false; nx.focus(); } };
+      li.onclick = tog; li.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } }; ul.append(li); });
+    body.append(ul); nx.onclick = () => { sh.remove(); ask(); };
+  }
+
+  // ---------- 4. forgive me? (No keeps shrinking) ----------
+  function ask() {
+    phase = "ask"; ivs.forEach(clearInterval); ivs = [];
+    const o = el("div", "ask"), bx = el("div", "bx"); o.setAttribute("role", "dialog");
+    const q = el("div", "q", K.str(D.ask, 40) || "Forgive me?"), row = el("div", "row"), hint = el("div", "hint");
+    const yes = el("button", "btn yes", "Yes"), no = el("button", "btn no", "No");
+    const lines = ["Are you sure?", "Really sure?", "Pretty please?", "I'll get momos…", "Look at the puppy 🥺", "Okay, I'll wait"];
+    let k = 0;
+    no.onclick = () => { k++; sfx("boop"); buzz(20); no.style.setProperty("--k", Math.max(0, 1 - k * .2)); yes.style.setProperty("--g", Math.min(1.9, 1 + k * .17)); hint.textContent = lines[Math.min(k - 1, lines.length - 1)];
+      if (k >= 5) { no.style.opacity = "0"; no.disabled = true; later(() => no.remove(), 300); } };
+    yes.onclick = () => forgiven(bx);
+    row.append(yes, no); bx.append(q, row, hint); o.append(bx); col.append(o); yes.focus();
+    $("#ph").textContent = "So… " + (K.str(D.ask, 40) || "Forgive me?"); $("#pp").textContent = "";
+    $("#btns").textContent = "";
+  }
+  function stars(n) { for (let k = 0; k < n; k++) later(() => { const s = el("span", "star", "✦"); s.style.left = (300 + Math.random() * 520) + "px"; s.style.top = (700 + Math.random() * 300) + "px"; s.style.fontSize = (40 + Math.random() * 50) + "px"; s.style.setProperty("--dx", (Math.random() * 200 - 100) + "px"); stage.append(s); later(() => s.remove(), 2700); }, k * 110); }
+  function forgiven(bx) {
+    phase = "end"; sfx("yay"); buzz([30, 60, 30, 60, 90]); col.classList.add("happy"); stars(18);
+    bx.textContent = ""; bx.append(el("div", "q", "Yay ♡"), el("div", "done", K.str(D.yesLine, 60) || "Thank you. I love you."));
+    const send = el("a", "btn", "Tell " + from() + " ♡"); send.href = "https://wa.me/?text=" + encodeURIComponent("Okay. I forgive you ♡ (now where are my momos?)"); send.target = "_blank"; send.rel = "noopener";
+    const close = el("button", "btn ghost", "Close"); close.onclick = () => bx.parentNode.remove(); const r = el("div", "row"); r.append(close, send); bx.append(r);
+    $("#ph").textContent = "Forgiven ♡"; $("#pp").textContent = "The puppy is very relieved.";
+    const b = $("#btns"); b.textContent = ""; const again = el("button", "btn ghost", "Hear it again"); again.onclick = reset; b.append(again); $("#credit").hidden = false; fit();
+  }
+  $("#pupbtn").onclick = () => { col.classList.add("happy"); sfx("tick"); buzz(15); later(() => phase !== "end" && col.classList.remove("happy"), 1500); };
+
+  K.boot("sorry", render);
+})();
+</script>
+</body>
+</html>
