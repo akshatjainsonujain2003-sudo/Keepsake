@@ -76,7 +76,7 @@ function sceneCard(id, tag) {
 function section(x, p) {
   const head = x.h ? `<div class="sec-head"><div>${x.eyebrow ? `<div class="eyebrow">${x.eyebrow}</div>` : ""}<h2 class="d">${x.h}</h2></div>${x.sub ? `<p>${fill(x.sub)}</p>` : ""}</div>` : "";
   let body = "";
-  if (x.type === "list") body = `<div class="list">${x.items.map(i => `<div><h3>${i.h}</h3><p>${fill(i.p)}</p>${i.link ? `<a class="tag" href="${i.link[1]}">${i.link[0]}</a>` : ""}</div>`).join("")}</div>`;
+  if (x.type === "list") body = `<div class="list">${x.items.map(i => `<div><h3>${fill(i.h)}</h3><p>${fill(i.p)}</p>${i.link ? `<a class="tag" href="${i.link[1]}">${i.link[0]}</a>` : ""}</div>`).join("")}</div>`;
   if (x.type === "ideas") body = `<div class="ideas">${x.items.map(i => `<div><h3>${i.h}</h3><p>${fill(i.p)}</p></div>`).join("")}</div>`;
   if (x.type === "why") body = `<div class="why">${x.items.map(i => `<div><h3>${i.h}</h3><p>${fill(i.p)}</p></div>`).join("")}</div>`;
   if (x.type === "scenes") body = `<div class="scn">${x.ids.map(i => Array.isArray(i) ? sceneCard(i[0], i[1]) : sceneCard(i)).join("")}</div>`;
@@ -95,7 +95,7 @@ function build(p) {
     { "@type": "FAQPage", mainEntity: p.faq.map(q => ({ "@type": "Question", name: plain(q[0]), acceptedAnswer: { "@type": "Answer", text: plain(q[1]) } })) },
   ];
   const listSec = p.sections.find(s => s.type === "list" && s.itemList);
-  if (listSec) graph.push({ "@type": "ItemList", name: strip(listSec.h), itemListOrder: "https://schema.org/ItemListUnordered", numberOfItems: listSec.items.length, itemListElement: listSec.items.map((i, k) => ({ "@type": "ListItem", position: k + 1, name: strip(i.h) })) });
+  if (listSec) graph.push({ "@type": "ItemList", name: strip(listSec.h), itemListOrder: "https://schema.org/ItemListUnordered", numberOfItems: listSec.items.length, itemListElement: listSec.items.map((i, k) => ({ "@type": "ListItem", position: k + 1, name: plain(i.h) })) });
   if (p.product) graph.push(p.product);
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
   const lang = p.lang || "en-IN";
