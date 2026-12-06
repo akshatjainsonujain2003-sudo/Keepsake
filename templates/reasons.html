@@ -33,7 +33,7 @@ img:not([src]){visibility:hidden}
 @keyframes shake{20%{transform:rotate(-1.6deg)}40%{transform:rotate(1.4deg)}60%{transform:rotate(-1deg)}80%{transform:rotate(.6deg)}}
 .knob{left:463px;top:795px;width:117px;transition:transform .9s cubic-bezier(.5,0,.3,1);transform-origin:50% 52%;pointer-events:none}
 .knob.turn{transform:rotate(360deg)}
-.left{left:668px;top:330px;min-width:84px;padding:6px 12px;border-radius:99px;background:#fff;color:var(--cherry);font:700 26px/1 var(--round);text-align:center;box-shadow:0 8px 16px -8px #4a0d1f88;rotate:8deg}
+.left{left:calc(var(--vr,1024px) - 130px);top:210px;min-width:84px;padding:6px 12px;border-radius:99px;background:#fff;color:var(--cherry);font:700 26px/1 var(--round);text-align:center;box-shadow:0 8px 16px -8px #4a0d1f88;rotate:8deg}
 .left small{display:block;font:600 15px var(--round);color:var(--mu)}
 .coin{left:470px;top:1340px;width:96px;z-index:6;pointer-events:none;opacity:0}
 .coin.fly{animation:coin 1s cubic-bezier(.3,.1,.3,1) forwards}
@@ -49,12 +49,12 @@ img:not([src]){visibility:hidden}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:rotate(-8deg) translateY(-6px)}90%{transform:rotate(6deg)}}
 .cap .tap{position:absolute;left:50%;top:-46px;translate:-50% 0;padding:6px 12px;border-radius:99px;background:var(--wine);color:#fff;font:600 20px/1 var(--round);white-space:nowrap;pointer-events:none}
 .cap.gold img{filter:sepia(.7) saturate(2.2) hue-rotate(-12deg) brightness(1.08) drop-shadow(0 0 18px #ffcf5a)}
-.bunny{left:96px;top:770px;width:250px;transform-origin:50% 100%;transition:opacity .25s}
-.bunny2{left:86px;top:740px;width:290px;opacity:0;transform:translateY(20px);transition:.4s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%;pointer-events:none}
+.bunny{left:calc(var(--vl,0px) + 6px);top:770px;width:250px;transform-origin:50% 100%;transition:opacity .25s}
+.bunny2{left:calc(var(--vl,0px) - 4px);top:740px;width:290px;opacity:0;transform:translateY(20px);transition:.4s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%;pointer-events:none}
 .yay .bunny{opacity:0}.yay .bunny2{opacity:1;transform:none}
 @media (prefers-reduced-motion:no-preference){.yay .bunny2{animation:hop .9s .4s ease-in-out 2}}
 @keyframes hop{50%{transform:translateY(-36px)}}
-.bunbtn{left:96px;top:770px;width:250px;height:300px;border-radius:40%}
+.bunbtn{left:calc(var(--vl,0px) + 6px);top:770px;width:250px;height:300px;border-radius:40%}
 .pile{z-index:4;width:92px;rotate:var(--r);transition:transform .3s}
 .heart{position:absolute;z-index:7;font-size:46px;color:var(--cherry);pointer-events:none;animation:float 2.4s ease-out forwards}
 @keyframes float{to{transform:translate(var(--dx),-440px) rotate(var(--rt));opacity:0}}
@@ -88,6 +88,14 @@ img:not([src]){visibility:hidden}
 .big{font:400 clamp(34px,10vw,48px)/1.02 var(--tall);color:var(--cherry);text-transform:uppercase;margin:4px 0 14px;text-wrap:balance}
 .yes{display:flex;gap:10px;justify-content:center;margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* desktop: the scene sits in a phone-shaped card over a soft, blurred copy of its own room */
+@media (min-width:720px) and (min-height:560px){
+  html{background:#2a1d22}body{background:transparent}
+  body{display:grid;place-items:center;min-height:100vh}
+  body::before{content:"";position:fixed;inset:-60px;z-index:-1;background:url(/assets/reasons/bg.webp) center/cover;filter:blur(30px) saturate(1.15) brightness(.9);transform:scale(1.1)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,#0000,#0003)}
+  .col{width:min(470px,calc((100vh - 64px) * .52));height:min(calc(100vh - 64px),940px);border-radius:38px;box-shadow:0 50px 100px -30px #000a,0 0 0 9px #ffffff30,0 0 0 10px #ffffff55}
+}
 </style>
 <script src="/assets/ks-templates.v6.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -100,8 +108,8 @@ img:not([src]){visibility:hidden}
   <img class="knob" id="knob" src="/assets/reasons/knob.webp" alt="">
   <i class="slotglow" id="slotglow"></i>
   <div class="left" id="left"><span data-left></span><small>left</small></div>
-  <img class="pile" src="/assets/reasons/cap-red.webp" alt="" style="left:752px;top:996px;--r:-12deg">
-  <img class="pile" src="/assets/reasons/cap-pink.webp" alt="" style="left:836px;top:1010px;--r:10deg">
+  <img class="pile" src="/assets/reasons/cap-red.webp" alt="" style="left:calc(var(--vr,1024px) - 200px);top:996px;--r:-12deg">
+  <img class="pile" src="/assets/reasons/cap-pink.webp" alt="" style="left:calc(var(--vr,1024px) - 112px);top:1010px;--r:10deg">
   <img class="bunny" src="/assets/reasons/bunny.webp" alt=""><img class="bunny2" src="/assets/reasons/bunny-yay.webp" alt="">
   <button class="bunbtn" id="bunbtn" aria-label="Pet the bunny"></button>
   <img class="coin" id="coin" src="/assets/reasons/coin.webp" alt="">
@@ -135,8 +143,8 @@ img:not([src]){visibility:hidden}
   let S = 1;
   function fit() {
     const w = col.clientWidth, h = col.clientHeight, ph = $("#panel").offsetHeight, avail = h - ph + 50;
-    S = Math.max(w / 900, avail / 1300); const X = (w - 1024 * S) / 2, Y = Math.min(0, avail - 1250 * S);
-    stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`;
+    S = Math.max(w / 1024, Math.min(avail / 1300, w / 840)); const X = (w - 1024 * S) / 2, Y = Math.min(0, avail - 1250 * S);
+    stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`; stage.style.setProperty("--vl", (-X / S) + "px"); stage.style.setProperty("--vr", ((w - X) / S) + "px");
     const n = $("[data-name]"); if (n.textContent) { n.style.setProperty("--fs", "560px"); const r = document.createRange(); r.selectNodeContents(n); const tw = r.getBoundingClientRect().width / S, vis = w / S * .94; if (tw > vis) n.style.setProperty("--fs", Math.floor(560 * vis / tw) + "px"); }
   }
   addEventListener("resize", fit);

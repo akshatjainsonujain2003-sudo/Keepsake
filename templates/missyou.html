@@ -47,25 +47,25 @@ img:not([src]){visibility:hidden}
 .name{left:-40px;right:-40px;top:40px;text-align:center;font:400 var(--fs,330px)/.8 var(--tall);color:#BFDDF7;white-space:nowrap;pointer-events:none;text-transform:uppercase;opacity:.92}
 .cap{left:150px;top:956px;width:465px;text-align:center;font:700 40px/1.05 var(--hand);color:var(--navy);opacity:0;transition:opacity .6s;pointer-events:none;text-shadow:0 1px 0 #fff8}
 .cap.on{opacity:1}
-.bear{left:712px;top:870px;width:270px;transform-origin:50% 100%;transition:opacity .3s}
+.bear{left:calc(var(--vr,1024px) - 270px);top:870px;width:270px;transform-origin:50% 100%;transition:opacity .3s}
 @media (prefers-reduced-motion:no-preference){.bear{animation:doze 4s ease-in-out infinite}}
 @keyframes doze{50%{transform:rotate(-1.5deg) scaleY(1.02)}}
-.bear2{left:700px;top:840px;width:260px;opacity:0;transform:translateY(16px) scale(.9);transform-origin:50% 100%;transition:.45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.bear2{left:calc(var(--vr,1024px) - 270px);top:840px;width:260px;opacity:0;transform:translateY(16px) scale(.9);transform-origin:50% 100%;transition:.45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 .awake .bear{opacity:0;animation:none}.awake .bear2{opacity:1;transform:none}
 @media (prefers-reduced-motion:no-preference){.awake .bear2{animation:wave 1.4s .5s ease-in-out 2}}
 @keyframes wave{50%{transform:rotate(3deg) translateY(-8px)}}
-.bearbtn{left:700px;top:840px;width:290px;height:340px;border-radius:40%}
+.bearbtn{left:calc(var(--vr,1024px) - 290px);top:840px;width:290px;height:340px;border-radius:40%}
 .paper{left:-200px;top:300px;width:220px;z-index:8;opacity:0;pointer-events:none}
 .paper.fly{animation:paper 2.4s cubic-bezier(.4,0,.3,1) forwards}
 @keyframes paper{0%{opacity:1;transform:translate(0,0) rotate(-8deg)}50%{transform:translate(620px,180px) rotate(10deg)}100%{opacity:1;transform:translate(460px,640px) rotate(-6deg) scale(.6)}}
 /* the route across the top: from your city to theirs */
-.route{left:70px;right:70px;top:300px;height:70px;display:flex;align-items:center;gap:16px;font:600 30px/1 var(--round);color:var(--navy)}
+.route{left:calc(var(--vl,0px) + 24px);right:calc(1024px - var(--vr,1024px) + 24px);top:300px;height:70px;display:flex;align-items:center;gap:16px;font:600 30px/1 var(--round);color:var(--navy)}
 .route span{flex:none;padding:8px 16px;border-radius:99px;background:#FFF6EAe6;box-shadow:0 8px 16px -10px #1f2f5566}
 .route .ln{position:relative;flex:1;height:4px;background:repeating-linear-gradient(90deg,#1F2F5577 0 14px,#0000 14px 26px)}
 .route .ln i{position:absolute;top:50%;left:var(--p,0%);width:56px;height:56px;margin:-28px 0 0 -28px;display:grid;place-items:center;font-size:44px;font-style:normal;transition:left 1.2s cubic-bezier(.4,0,.3,1);filter:drop-shadow(0 4px 4px #1f2f5544)}
-.count{left:640px;top:520px;width:330px;padding:20px 22px;border-radius:30px;background:#FFF6EAf0;box-shadow:0 18px 30px -18px #1f2f5588;text-align:center}
+.count{left:calc(var(--vr,1024px) - 300px);top:430px;width:282px;padding:20px 22px;border-radius:30px;background:#FFF6EAf0;box-shadow:0 18px 30px -18px #1f2f5588;text-align:center}
 .count small{display:block;font:600 24px/1.1 var(--round);color:var(--mu)}
-.count b{display:block;font:400 76px/1 var(--tall);color:var(--apricot);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.count b{display:block;font:400 64px/1 var(--tall);color:var(--apricot);margin:6px 0 2px;font-variant-numeric:tabular-nums}
 .count span{font:600 26px/1 var(--round);color:var(--navy);font-variant-numeric:tabular-nums}
 
 /* ---------- panel ---------- */
@@ -100,6 +100,14 @@ img:not([src]){visibility:hidden}
 .land .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}
 .land .cd b{display:block;font:400 34px/1 var(--tall);color:var(--apricot);font-variant-numeric:tabular-nums}.land .cd span{font:600 12px var(--round);color:var(--mu)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* desktop: the scene sits in a phone-shaped card over a soft, blurred copy of its own room */
+@media (min-width:720px) and (min-height:560px){
+  html{background:#2a1d22}body{background:transparent}
+  body{display:grid;place-items:center;min-height:100vh}
+  body::before{content:"";position:fixed;inset:-60px;z-index:-1;background:url(/assets/missyou/sky.webp) center/cover;filter:blur(30px) saturate(1.15) brightness(.9);transform:scale(1.1)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,#0000,#0003)}
+  .col{width:min(470px,calc((100vh - 64px) * .52));height:min(calc(100vh - 64px),940px);border-radius:38px;box-shadow:0 50px 100px -30px #000a,0 0 0 9px #ffffff30,0 0 0 10px #ffffff55}
+}
 </style>
 <script src="/assets/ks-templates.v6.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -145,8 +153,8 @@ img:not([src]){visibility:hidden}
   let S = 1;
   function fit() {
     const w = col.clientWidth, h = col.clientHeight, ph = $("#panel").offsetHeight, avail = h - ph + 40;
-    S = Math.max(w / 1024, avail / 1290); const X = (w - 1024 * S) / 2, Y = Math.min(0, avail - 1290 * S);
-    stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`;
+    S = Math.max(w / 1024, Math.min(avail / 1290, w / 840)); const X = (w - 1024 * S) / 2, Y = Math.min(0, avail - 1290 * S);
+    stage.style.transform = `translate(${X}px,${Y}px) scale(${S})`; stage.style.setProperty("--vl", (-X / S) + "px"); stage.style.setProperty("--vr", ((w - X) / S) + "px");
     const n = $("[data-name]"); if (n.textContent) { n.style.setProperty("--fs", "330px"); const r = document.createRange(); r.selectNodeContents(n); const tw = r.getBoundingClientRect().width / S, vis = w / S * .9; if (tw > vis) n.style.setProperty("--fs", Math.floor(330 * vis / tw) + "px"); }
   }
   addEventListener("resize", fit);
