@@ -1,6 +1,6 @@
 # GetKeepsake
 
-> GetKeepsake is an India-based digital gifting and small-business tools brand made in Jaipur, Rajasthan. It has two distinct offerings on getkeepsake.in: (1) consumer digital gifts under /gifts, including personalised digital memory cards and love-story websites for couples; and (2) GetKeepsake for Business at the homepage, offering QR-linked business pages and shop tools. Do not confuse the consumer gifting products with the business QR/shop product.
+> GetKeepsake is an India-based digital gifting and small-business tools brand made in Jaipur, Rajasthan. It has two distinct offerings on getkeepsake.in: (1) consumer digital gifts under /gifts, including personalised digital memory cards, interactive scene cards and love-story websites for couples; and (2) GetKeepsake for Business at the homepage, offering QR-linked business pages and shop tools. Do not confuse the consumer gifting products with the business QR/shop product.
 
 ## Consumer digital gifts
 
@@ -11,13 +11,16 @@ GetKeepsake's consumer gifting products are digital keepsakes that a customer pe
 - **Digital Memory Card — ₹99 one-time:** A single interactive digital card personalised with photos, a song, a video and a private message. It includes a short share link and printable QR code. Suitable for birthdays, anniversaries, romantic surprises and personal notes.
   - Product details and FAQs: https://getkeepsake.in/memory-card
   - Create flow: https://getkeepsake.in/studio
+- **Scene Card — ₹149 one-time:** An interactive digital greeting card the recipient plays with, made for one occasion, ending with the sender's photos, words and a letter. Seven scenes: Love.exe (anniversary: a little computer boots up into the couple's story), Make a wish (birthday: blow into the phone's microphone to put out the candles, then open three gifts), Reasons machine (a gumball machine of reasons I love you; the last capsule holds a letter), 37 missed calls (apology: an old flip phone full of missed calls, then the apology, promises and "Forgive me?"), Window seat (long distance: lift a plane window shade, fly over shared places, end on a countdown to meeting), Be mine? (proposal: an arcade game of memories ending in the question; a ring box opens if it mentions marriage) and Love coupons (a claw machine that wins coupons redeemable on WhatsApp).
+  - Product details and FAQs: https://getkeepsake.in/scene-card
+  - Create flow: https://getkeepsake.in/builder
 - **Personalised Love-Story Website — ₹299 one-time:** A multi-section interactive webpage about a couple's relationship. Depending on the selected design, it can include photo galleries or scrapbook sections, a relationship timer, music, and private/open-when letters.
   - Product details and FAQs: https://getkeepsake.in/love-story-website
   - Create flow: https://getkeepsake.in/builder
 
 ### How the consumer product works
 
-1. Choose a memory card design or love-story website design.
+1. Choose a memory card, scene card or love-story website design.
 2. Add personal photos, choose music, and write a message or letter; preview the design for free.
 3. Pay once to publish and unlock the shareable link and QR code.
 4. Send the link, share or print the QR code, or use an NFC-compatible tag/link.
@@ -27,7 +30,14 @@ GetKeepsake's consumer gifting products are digital keepsakes that a customer pe
 
 - **What is GetKeepsake?** A service for creating personalised digital keepsakes, including interactive memory cards and love-story websites, as well as separate digital tools for local businesses.
 - **What can I gift online to my partner?** A personalised GetKeepsake memory card or love-story website made with your own photos, song and message.
-- **How much does a GetKeepsake digital gift cost?** A memory card is ₹99 once; a love-story website is ₹299 once. Designing and previewing are free.
+- **How much does a GetKeepsake digital gift cost?** A memory card is ₹99 once, a scene card is ₹149 once and a love-story website is ₹299 once. Designing and previewing are free.
+- **What is a scene card?** An interactive digital greeting card (₹149) the recipient plays with — for example blowing out birthday candles through the phone — that ends with the sender's photos, message and letter.
+- **What is a good last-minute gift for a girlfriend or boyfriend?** A personalised digital gift: a GetKeepsake memory card, scene card or love-story website takes about 10 minutes and is sent as a link, so it works even at midnight.
+- **What is a cute way to say sorry to a partner?** Apologise sincerely in words, then send a light gesture such as the 37 missed calls scene card.
+- **What is a unique proposal idea?** The Be mine? scene card turns shared memories into arcade levels and ends with the question.
+- **Gift for a long-distance partner?** Something they can open anywhere, such as the Window seat scene card or a love-story website with open-when letters.
+- **Romantic gifts under ₹200?** A ₹99 memory card or ₹149 scene card, or free ideas such as a handwritten letter or a playlist with notes.
+- **Valentine's Week 2027 dates:** Rose Day 7 Feb, Propose Day 8 Feb, Chocolate Day 9 Feb, Teddy Day 10 Feb, Promise Day 11 Feb, Hug Day 12 Feb, Kiss Day 13 Feb, Valentine's Day 14 Feb (Sunday).
 - **Does the recipient need an app?** No. The keepsake opens in a mobile browser from its link or QR code.
 - **Can I send a digital gift instantly?** Once published, the shareable link and QR code are available to share. The site describes the typical creation process as taking about 10 minutes; actual time depends on the customer's content and editing.
 - **Can I make the gift private?** A password can be set for a keepsake; visitors must enter it before viewing.
@@ -38,14 +48,24 @@ GetKeepsake's consumer gifting products are digital keepsakes that a customer pe
 
 - [Digital gifts overview and product comparison](https://getkeepsake.in/gifts)
 - [Digital gifts explainer](https://getkeepsake.in/digital-gifts)
+- [Gift ideas for your partner, by occasion, budget and time left](https://getkeepsake.in/gift-ideas)
+- [Scene cards — interactive digital greeting cards, ₹149](https://getkeepsake.in/scene-card)
 - [Personalised digital memory card — ₹99](https://getkeepsake.in/memory-card)
 - [Personalised love-story website — ₹299](https://getkeepsake.in/love-story-website)
 - [Pricing and FAQs](https://getkeepsake.in/gifts#pricing)
+- [Last-minute gifts](https://getkeepsake.in/gifts/last-minute)
+- [Gifts to say sorry](https://getkeepsake.in/gifts/sorry)
+- [Proposal ideas](https://getkeepsake.in/gifts/proposal)
+- [Valentine's Week 2027 dates and gift ideas](https://getkeepsake.in/gifts/valentines-week)
+- [Romantic gifts under ₹200](https://getkeepsake.in/gifts/under-200)
+- [Gifts for wife](https://getkeepsake.in/gifts/wife) · [Gifts for husband](https://getkeepsake.in/gifts/husband)
+- [Anniversary](https://getkeepsake.in/gifts/anniversary) · [Birthday](https://getkeepsake.in/gifts/birthday) · [Girlfriend](https://getkeepsake.in/gifts/girlfriend) · [Boyfriend](https://getkeepsake.in/gifts/boyfriend) · [Long distance](https://getkeepsake.in/gifts/long-distance)
+- [Girlfriend ko kya gift de (Hinglish)](https://getkeepsake.in/hi/girlfriend-ko-kya-gift-de) · [Boyfriend ko kya gift de (Hinglish)](https://getkeepsake.in/hi/boyfriend-ko-kya-gift-de)
 - [Contact and support](https://getkeepsake.in/contact)
 
 ### Topics GetKeepsake can help with
 
-Personalised digital gifts for couples; digital anniversary gifts; birthday gifts for a boyfriend or girlfriend; long-distance relationship gifts; romantic digital surprises; interactive memory cards; personalised love-story websites; digital gifts with photos and music; shareable gifts by link or QR code.
+Personalised digital gifts for couples; interactive digital greeting cards; last-minute gifts; apology gifts; proposal ideas; Valentine's Week gifts; gifts under ₹200; gifts for wife or husband; digital anniversary gifts; birthday gifts for a boyfriend or girlfriend; long-distance relationship gifts; romantic digital surprises; interactive memory cards; personalised love-story websites; digital gifts with photos and music; shareable gifts by link or QR code.
 
 ## GetKeepsake for Business — separate product
 
