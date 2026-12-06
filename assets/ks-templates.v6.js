@@ -91,6 +91,32 @@
       sign: "Love, Aarav",
       endLine: "Here's to you, today and every day."
     },
+    sorry: {
+      v: 1, tpl: "sorry", a: "Riya", b: "Arjun", missed: "37", headline: "Pick up? I have something to say",
+      apology: "I was wrong, and I'm sorry. I said things I didn't mean because I was tired and stubborn, and you didn't deserve any of it.\n\nYou are the best part of my every day. I'd rather lose every argument than lose a single day with you.",
+      promises: ["I'll listen before I reply.", "No more going to sleep angry.", "Your favourite momos, on me, all week."],
+      photos: { us: P.selfie }, sign: "Your idiot, Arjun",
+      ask: "Forgive me?", yesLine: "Thank you. I love you ♥"
+    },
+    missyou: {
+      v: 1, tpl: "missyou", a: "Meera", b: "Aarav", from: "Bengaluru", to: "Delhi", meet: "2027-02-14T18:00", headline: "Window seat, thinking of you",
+      places: [ { photo: P.street, cap: "where we first got lost" }, { photo: P.cafe, cap: "our corner café" }, { photo: P.lakedance, cap: "that evening by the lake" }, { photo: P.night, cap: "city lights, missing you" } ],
+      greeting: "Meera,", letter: "Every kilometre between us is just a countdown. I keep a list of everything I want to tell you in person, and it's getting very long.\n\nSee you soon. Save me the window seat.", sign: "Aarav",
+      song: { url: "" }, endLine: "Landing soon: coming home to you."
+    },
+    bemine: {
+      v: 1, tpl: "bemine", a: "Ananya", b: "Rohan", headline: "Player 2, ready?",
+      levels: [ { title: "Level 1: The first hello", text: "You asked if the seat was taken. It was. I moved my bag anyway.", photo: P.cafe },
+        { title: "Level 2: Endless chats", text: "Good night turned into 3 a.m. more times than I can count.", photo: P.night },
+        { title: "Level 3: The day I knew", text: "You laughed so hard at my bad joke that I forgot the punchline.", photo: P.selfie } ],
+      question: "Will you be mine?", noLines: ["Are you sure?", "Think again ♥", "Wrong button!", "Nope, can't click this", "Try the other one"], yesLine: "Best. Answer. Ever."
+    },
+    coupons: {
+      v: 1, tpl: "coupons", a: "Kavya", b: "Ishaan", headline: "Pick a prize, any prize",
+      coupons: [ { title: "Breakfast in bed", note: "Any Sunday. Pancakes included." }, { title: "One long drive", note: "You choose the music. All of it." }, { title: "I do the dishes", note: "For a whole week. No complaining." },
+        { title: "Movie night, your pick", note: "Even the sad ones." }, { title: "A 20-minute massage", note: "Redeem after a long day." }, { title: "Yes day", note: "I say yes to everything (reasonable)." } ],
+      sign: "Ishaan", endLine: "Valid forever. Redeem with a hug."
+    },
     reasons: {
       v: 1, tpl: "reasons", a: "Aisha", b: "Kabir", headline: "For you, Aisha",
       reasons: [
@@ -282,6 +308,46 @@
       { group: "The ending", fields: [
         { key: "endLine", label: "The last line", type: "text", max: 80 } ] }
     ],
+    sorry: [
+      { group: "The two of you", fields: [
+        { key: "a", label: "Who is it for?", type: "text", max: 14 }, { key: "b", label: "Your name", type: "text", max: 30 },
+        { key: "missed", label: "Missed calls on the phone", type: "text", max: 4 }, { key: "headline", label: "Line under the phone", type: "text", max: 60 } ] },
+      { group: "Your apology", fields: [
+        { key: "apology", label: "What you want to say (leave a blank line between paragraphs)", type: "area", max: 1500 },
+        { key: "photos.us", label: "A photo of you two", type: "photo" },
+        { key: "promises", label: "Promises", type: "strings", max: 6, item: "Promise", add: "Add a promise", itemMax: 80 },
+        { key: "sign", label: "Signed", type: "text", max: 40 } ] },
+      { group: "The ending", fields: [ { key: "ask", label: "The question", type: "text", max: 40 }, { key: "yesLine", label: "When they say yes", type: "text", max: 60 } ] }
+    ],
+    missyou: [
+      { group: "The two of you", fields: [
+        { key: "a", label: "Who is it for?", type: "text", max: 14 }, { key: "b", label: "Your name", type: "text", max: 30 },
+        { key: "from", label: "Your city", type: "text", max: 24 }, { key: "to", label: "Their city", type: "text", max: 24 },
+        { key: "meet", label: "When you meet next", type: "date" }, { key: "headline", label: "Line under the window", type: "text", max: 60 } ] },
+      { group: "Out of the window", fields: [ PHOTO_LIST("places", "Photos (each one a view out of the window)", 8) ] },
+      { group: "Your letter", fields: [ { key: "greeting", label: "Greeting", type: "text", max: 40 }, { key: "letter", label: "Your letter", type: "area", max: 1500 }, { key: "sign", label: "Signed", type: "text", max: 40 },
+        { key: "song.url", label: "Spotify song (optional)", type: "text", max: 300, placeholder: "https://open.spotify.com/track/…" } ] },
+      { group: "The ending", fields: [ { key: "endLine", label: "The last line", type: "text", max: 80 } ] }
+    ],
+    bemine: [
+      { group: "The two of you", fields: [
+        { key: "a", label: "Who is it for?", type: "text", max: 14 }, { key: "b", label: "Your name", type: "text", max: 30 },
+        { key: "headline", label: "Line on the start screen", type: "text", max: 60 } ] },
+      { group: "The levels (your story so far)", fields: [
+        { key: "levels", label: "Levels", type: "list", max: 6, add: "Add a level", of: [{ key: "title", label: "Level name", type: "text", max: 50 }, { key: "text", label: "What happened", type: "text", max: 140 }, { key: "photo", label: "Photo (optional)", type: "photo" }] } ] },
+      { group: "The big question", fields: [
+        { key: "question", label: "The question", type: "text", max: 60, placeholder: "Will you be mine? / Will you marry me?" },
+        { key: "noLines", label: "What the No button says as it runs away", type: "strings", max: 8, item: "Line", add: "Add a line", itemMax: 40 },
+        { key: "yesLine", label: "When they say yes", type: "text", max: 60 } ] }
+    ],
+    coupons: [
+      { group: "The two of you", fields: [
+        { key: "a", label: "Who is it for?", type: "text", max: 14 }, { key: "b", label: "Your name", type: "text", max: 30 },
+        { key: "headline", label: "Line under the claw machine", type: "text", max: 60 } ] },
+      { group: "The prizes", fields: [
+        { key: "coupons", label: "Love coupons (one per capsule)", type: "list", max: 10, add: "Add a coupon", of: [{ key: "title", label: "Coupon", type: "text", max: 40 }, { key: "note", label: "Small print", type: "text", max: 80 }] } ] },
+      { group: "The ending", fields: [ { key: "sign", label: "Signed", type: "text", max: 40 }, { key: "endLine", label: "The last line", type: "text", max: 80 } ] }
+    ],
     reasons: [
       { group: "The two of you", fields: [
         { key: "a", label: "Who is it for? (their name, written huge)", type: "text", max: 14 },
@@ -401,8 +467,8 @@
         { key: "photos.end", label: "Closing photo", type: "photo" } ] }
     ]
   };
-  const NAMES = { loveexe: "Love.exe", birthday: "Make a wish", reasons: "Reasons machine", wildflower: "Wildflower", candlelit: "Red Letter", mixtape: "Mixtape", sunkissed: "Sunkissed" };
-  const HINTS = { loveexe: "A little pink computer that boots up into your story. ₹149", birthday: "They blow out real candles on their phone, then open three gifts. ₹149", reasons: "A vending machine of reasons you love them, one capsule at a time. ₹149", wildflower: "A pressed-flower scrapbook of your story", candlelit: "A wine-red love letter: stamps, playing cards and a heart round your date", mixtape: "Gingham, film strips and a mixtape for your favourite person", sunkissed: "A sunny love story: lemons, pool water and summer letters" };
+  const NAMES = { loveexe: "Love.exe", birthday: "Make a wish", reasons: "Reasons machine", sorry: "37 missed calls", missyou: "Window seat", bemine: "Be mine?", coupons: "Love coupons", wildflower: "Wildflower", candlelit: "Red Letter", mixtape: "Mixtape", sunkissed: "Sunkissed" };
+  const HINTS = { loveexe: "A little pink computer that boots up into your story. ₹149", birthday: "They blow out real candles on their phone, then open three gifts. ₹149", reasons: "A vending machine of reasons you love them, one capsule at a time. ₹149", sorry: "An old phone with 37 missed calls from you, and a Forgive me? they can only say yes to. ₹149", missyou: "A plane window, a countdown to when you meet, and your city sliding into view. ₹149", bemine: "Your story as game levels, then the big question with a No button that runs away. ₹149", coupons: "A claw machine full of love coupons they can win and redeem. ₹149", wildflower: "A pressed-flower scrapbook of your story", candlelit: "A wine-red love letter: stamps, playing cards and a heart round your date", mixtape: "Gingham, film strips and a mixtape for your favourite person", sunkissed: "A sunny love story: lemons, pool water and summer letters" };
 
   // ---------- helpers ----------
   const str = (v, n) => String(v == null ? "" : v).slice(0, n || 4000);
