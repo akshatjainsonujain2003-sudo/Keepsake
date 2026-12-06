@@ -55,3 +55,8 @@ test("generated gift pages are up to date with tools/gift-pages", () => {
   const { PAGES } = require("../tools/gift-pages/pages.js");
   for (const p of PAGES) assert.ok(seo.PAGES.includes(p.path), p.path + " in sitemap");
 });
+
+test("no price placeholders are left in generated gift pages", () => {
+  const { PAGES } = require("../tools/gift-pages/pages.js");
+  for (const p of PAGES) assert.ok(!/\{(card|play|site)\}/.test(fs.readFileSync(path.join(root, p.file), "utf8")), p.file);
+});

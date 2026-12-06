@@ -74,7 +74,7 @@ function sceneCard(id, tag) {
 }
 
 function section(x, p) {
-  const head = x.h ? `<div class="sec-head"><div>${x.eyebrow ? `<div class="eyebrow">${x.eyebrow}</div>` : ""}<h2 class="d">${x.h}</h2></div>${x.sub ? `<p>${fill(x.sub)}</p>` : ""}</div>` : "";
+  const head = x.h ? `<div class="sec-head"><div>${x.eyebrow ? `<div class="eyebrow">${fill(x.eyebrow)}</div>` : ""}<h2 class="d">${fill(x.h)}</h2></div>${x.sub ? `<p>${fill(x.sub)}</p>` : ""}</div>` : "";
   let body = "";
   if (x.type === "list") body = `<div class="list">${x.items.map(i => `<div><h3>${fill(i.h)}</h3><p>${fill(i.p)}</p>${i.link ? `<a class="tag" href="${i.link[1]}">${i.link[0]}</a>` : ""}</div>`).join("")}</div>`;
   if (x.type === "ideas") body = `<div class="ideas">${x.items.map(i => `<div><h3>${i.h}</h3><p>${fill(i.p)}</p></div>`).join("")}</div>`;
