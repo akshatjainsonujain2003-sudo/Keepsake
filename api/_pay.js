@@ -94,7 +94,7 @@ async function addPro(memory, days, at) {
 const kindOf = memory => (memory.kind === "site" || memory.kind === "biz" ? memory.kind : "card");
 // Which product a keepsake is priced as: a Love.exe website is the ₹149 "play" card.
 // The ₹149 interactive scene cards. They are website designs priced as the "play" product; add each new scene here.
-const PLAY = ["loveexe", "birthday", "reasons", "sorry", "missyou"];
+const PLAY = ["loveexe", "birthday", "reasons", "sorry", "missyou", "bemine"];
 const productOf = memory => kindOf(memory) === "site" && memory.data && PLAY.includes(memory.data.tpl) ? "play" : kindOf(memory);
 
 // What this customer pays for a delivery option on this memory.
