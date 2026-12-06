@@ -1,4 +1,4 @@
-/* Keepsake designed website templates (Wildflower, Candlelit, Mixtape, Sunkissed) and the ₹149 scene cards (Love.exe, Make a wish).
+/* Keepsake designed website templates (Wildflower, Candlelit, Mixtape, Sunkissed) and the ₹149 scene cards (Love.exe, Make a wish, Reasons machine).
    - KSKit.DEMO[tpl]   : the example content a new website starts with
    - KSKit.FIELDS[tpl] : what the builder lets customers edit
    - KSKit.boot(tpl, render): runs a template with the customer's data (or the demo),
@@ -90,6 +90,21 @@
       letter: "Happy birthday to the person who makes every ordinary day feel like a celebration. I hope this year is as kind, funny and beautiful as you are.\n\nThank you for being you. Now go eat the whole cake.",
       sign: "Love, Aarav",
       endLine: "Here's to you, today and every day."
+    },
+    reasons: {
+      v: 1, tpl: "reasons", a: "Aisha", b: "Kabir", headline: "For you, Aisha",
+      reasons: [
+        { text: "You laugh at my jokes even when they're terrible.", photo: P.selfie },
+        { text: "You make every chai taste better.", photo: P.cafe },
+        { text: "You hold my hand like it's the most natural thing in the world.", photo: P.hands },
+        { text: "You believe in me on the days I don't.", photo: "" },
+        { text: "Rainy days with you are my favourite days.", photo: P.rain },
+        { text: "You're my favourite place to come home to.", photo: P.night }
+      ],
+      greeting: "Aisha,",
+      letter: "I could fill a hundred machines with reasons and still run out of capsules before I ran out of things to love about you.\n\nHappy Valentine's Day. You are my favourite person, every single day.",
+      sign: "Yours, Kabir", song: { url: "" },
+      endLine: "Will you be my Valentine?"
     },
     loveexe: {
       v: 1, tpl: "loveexe", a: "Riya", b: "Arjun", date: "2024-09-14T19:00",
@@ -267,6 +282,21 @@
       { group: "The ending", fields: [
         { key: "endLine", label: "The last line", type: "text", max: 80 } ] }
     ],
+    reasons: [
+      { group: "The two of you", fields: [
+        { key: "a", label: "Who is it for? (their name, written huge)", type: "text", max: 14 },
+        { key: "b", label: "Your name", type: "text", max: 30 },
+        { key: "headline", label: "Line under the machine", type: "text", max: 60 } ] },
+      { group: "The capsules", fields: [
+        { key: "reasons", label: "Reasons you love them (one per capsule, a photo is optional)", type: "list", max: 12, add: "Add a capsule", of: [{ key: "text", label: "Reason", type: "text", max: 110 }, { key: "photo", label: "Photo (optional)", type: "photo" }] } ] },
+      { group: "The last capsule: your letter", fields: [
+        { key: "greeting", label: "Greeting", type: "text", max: 40 },
+        { key: "letter", label: "Your letter (leave a blank line between paragraphs)", type: "area", max: 1500 },
+        { key: "sign", label: "Signed", type: "text", max: 40 },
+        { key: "song.url", label: "Spotify song for the letter (optional)", type: "text", max: 300, placeholder: "https://open.spotify.com/track/…" } ] },
+      { group: "The ending", fields: [
+        { key: "endLine", label: "The big question or last line", type: "text", max: 80 } ] }
+    ],
     loveexe: [
       { group: "The two of you", fields: [
         { key: "a", label: "Who is it for? (their name, written huge)", type: "text", max: 14 },
@@ -371,8 +401,8 @@
         { key: "photos.end", label: "Closing photo", type: "photo" } ] }
     ]
   };
-  const NAMES = { loveexe: "Love.exe", birthday: "Make a wish", wildflower: "Wildflower", candlelit: "Red Letter", mixtape: "Mixtape", sunkissed: "Sunkissed" };
-  const HINTS = { loveexe: "A little pink computer that boots up into your story. ₹149", birthday: "They blow out real candles on their phone, then open three gifts. ₹149", wildflower: "A pressed-flower scrapbook of your story", candlelit: "A wine-red love letter: stamps, playing cards and a heart round your date", mixtape: "Gingham, film strips and a mixtape for your favourite person", sunkissed: "A sunny love story: lemons, pool water and summer letters" };
+  const NAMES = { loveexe: "Love.exe", birthday: "Make a wish", reasons: "Reasons machine", wildflower: "Wildflower", candlelit: "Red Letter", mixtape: "Mixtape", sunkissed: "Sunkissed" };
+  const HINTS = { loveexe: "A little pink computer that boots up into your story. ₹149", birthday: "They blow out real candles on their phone, then open three gifts. ₹149", reasons: "A vending machine of reasons you love them, one capsule at a time. ₹149", wildflower: "A pressed-flower scrapbook of your story", candlelit: "A wine-red love letter: stamps, playing cards and a heart round your date", mixtape: "Gingham, film strips and a mixtape for your favourite person", sunkissed: "A sunny love story: lemons, pool water and summer letters" };
 
   // ---------- helpers ----------
   const str = (v, n) => String(v == null ? "" : v).slice(0, n || 4000);
