@@ -184,6 +184,14 @@ html.ks-preview .dark{display:none}
 .slip .sg{font:600 26px var(--hand)}
 .slip .x{margin-top:18px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* desktop: the scene sits in a phone-shaped card over a soft, blurred copy of its own room */
+@media (min-width:720px) and (min-height:560px){
+  html{background:#2a1d22}body{background:transparent}
+  body{display:grid;place-items:center;min-height:100vh}
+  body::before{content:"";position:fixed;inset:-60px;z-index:-1;background:url(/assets/loveexe/bg.webp) center/cover;filter:blur(30px) saturate(1.15) brightness(.9);transform:scale(1.1)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,#0000,#0003)}
+  .col{width:min(470px,calc((100vh - 64px) * .52));height:min(calc(100vh - 64px),940px);border-radius:38px;box-shadow:0 50px 100px -30px #000a,0 0 0 9px #ffffff30,0 0 0 10px #ffffff55}
+}
 </style>
 <script src="/assets/ks-templates.v6.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">

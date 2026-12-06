@@ -488,7 +488,12 @@
     .occ-head p{margin:0 auto;max-width:46ch;color:var(--c-ink-2,#7E4A57)}
     .occ-row{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:none;scroll-snap-type:x mandatory;margin:clamp(24px,4vw,40px) -20px 0;padding:6px 20px 18px;scrollbar-width:none}
     .occ-row::-webkit-scrollbar{display:none}
-    @media (min-width:980px){.occ-row{justify-content:flex-start}}
+    @media (min-width:980px){
+      .occ-row{flex-wrap:wrap;justify-content:center;overflow:visible;gap:22px;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+      .occ .occ-row .occ-card{width:258px;display:flex;flex-direction:column}
+      .occ-card .occ-cta{margin-top:auto}
+      .occ-card p{min-height:4.2em}
+    }
     .occ .occ-row .occ-card{display:block;flex:none;width:min(76vw,290px);scroll-snap-align:center;border-radius:28px;padding:10px 10px 18px;background:var(--bg,#FFF6EE);border:1px solid var(--c-line,#F6CFD3);text-align:center}
     .occ-ph{position:relative;display:block;aspect-ratio:600/1022;border-radius:22px;overflow:hidden;background:#2A0A12}
     .occ-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}

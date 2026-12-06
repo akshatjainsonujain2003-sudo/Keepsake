@@ -98,6 +98,14 @@ img:not([src]){visibility:hidden}
 .wallet li .rd{margin-left:auto;flex:none;min-height:40px;padding:0 14px;border-radius:99px;background:var(--mint);color:var(--ink);font:600 14px var(--round);text-decoration:none;display:inline-flex;align-items:center}
 .wallet .end{margin:14px 0 0;text-align:center;font:700 26px/1.15 var(--hand);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* desktop: the scene sits in a phone-shaped card over a soft, blurred copy of its own room */
+@media (min-width:720px) and (min-height:560px){
+  html{background:#2a1d22}body{background:transparent}
+  body{display:grid;place-items:center;min-height:100vh}
+  body::before{content:"";position:fixed;inset:-60px;z-index:-1;background:url(/assets/coupons/bg.webp) center/cover;filter:blur(30px) saturate(1.15) brightness(.9);transform:scale(1.1)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,#0000,#0003)}
+  .col{width:min(470px,calc((100vh - 64px) * .52));height:min(calc(100vh - 64px),940px);border-radius:38px;box-shadow:0 50px 100px -30px #000a,0 0 0 9px #ffffff30,0 0 0 10px #ffffff55}
+}
 </style>
 <script src="/assets/ks-templates.v6.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
