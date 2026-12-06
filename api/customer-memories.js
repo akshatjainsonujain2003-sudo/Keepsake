@@ -120,9 +120,9 @@ module.exports = async (req, res) => {
       if (!memory || memory.owner !== user.id) return db.reply(res, 404, { error: "Memory not found in your account." });
       const kind = kindOf(memory.kind);
       if (!validData(data, kind) || tooBig(data, kind, memory)) return db.reply(res, 400, { error: kind === "biz" && !bigPage(memory) && JSON.stringify(data || {}).length > MAX.biz ? "Your page is too big. Add the Online store to list all your products." : "This memory is empty or too large." });
-      // A Love.exe card paid at ₹149 stays a Love.exe card: it can't be switched to a ₹299 website design.
-      if (kind === "site" && memory.paid !== false && memory.product === "play" && !(data && data.tpl === "loveexe"))
-        return db.reply(res, 400, { error: "This is a Love.exe card, so it keeps the Love.exe design. To make a full love-story website, start a new one." });
+      // A ₹149 scene card stays a scene card: it can switch to another scene, but not to a ₹299 website design.
+      if (kind === "site" && memory.paid !== false && memory.product === "play" && !(data && require("./_pay").PLAY.includes(data.tpl)))
+        return db.reply(res, 400, { error: "This is a ₹149 card, so it keeps one of the card scenes. To make a full love-story website, start a new one." });
       const lockErr = setLock(memory, b); if (lockErr) return db.reply(res, 400, { error: lockErr });
       // A card made from a printed code keeps that card's design.
       memory.data = memory.design && kind === "card" ? require("./_cardtpl").fix(data, memory.design) : data; memory.title = clip(data.t || "Our Memories", 80) || "Our Memories"; memory.updated = Date.now();

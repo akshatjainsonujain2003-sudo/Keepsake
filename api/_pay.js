@@ -93,7 +93,9 @@ async function addPro(memory, days, at) {
 }
 const kindOf = memory => (memory.kind === "site" || memory.kind === "biz" ? memory.kind : "card");
 // Which product a keepsake is priced as: a Love.exe website is the ₹149 "play" card.
-const productOf = memory => kindOf(memory) === "site" && memory.data && memory.data.tpl === "loveexe" ? "play" : kindOf(memory);
+// The ₹149 interactive scene cards. They are website designs priced as the "play" product; add each new scene here.
+const PLAY = ["loveexe"];
+const productOf = memory => kindOf(memory) === "site" && memory.data && PLAY.includes(memory.data.tpl) ? "play" : kindOf(memory);
 
 // What this customer pays for a delivery option on this memory.
 // An already-active memory only pays for the frame.
@@ -254,4 +256,4 @@ async function markPaid(orderId, paymentId) {
   }
 }
 
-module.exports = { catalog, productOf, amountFor, addPro, isPro, storeOn, proPlan, describe, isFrame, isShip, hasQr, kindOf, keyId, configured, createOrder, verifyPayment, verifyWebhook, markPaid };
+module.exports = { catalog, PLAY, productOf, amountFor, addPro, isPro, storeOn, proPlan, describe, isFrame, isShip, hasQr, kindOf, keyId, configured, createOrder, verifyPayment, verifyWebhook, markPaid };

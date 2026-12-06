@@ -434,10 +434,11 @@ function cover() {
   $$("[data-k]").forEach(i => { i.value = D[i.dataset.k] || ""; i.oninput = () => { D[i.dataset.k] = i.value; changed(); }; });
   photoField($("#coverPhoto"), () => D.cover, v => D.cover = v);
 }
-// Love.exe is the ₹149 card; every other design is the ₹299 website.
+// The scene cards (Love.exe and the ones after it) are ₹149; every other design is the ₹299 website.
+const PLAY = ["loveexe"], isPlay = () => !!(D && PLAY.includes(D.tpl));
 function priceFor() {
-  const lx = D && D.tpl === "loveexe", p = $("#pubPrice"); if (!p) return;
-  p.dataset.price = lx ? "play" : "site"; $("#pageH").textContent = lx ? "Your Love.exe card" : "Your love-story website";
+  const lx = isPlay(), p = $("#pubPrice"); if (!p) return;
+  p.dataset.price = lx ? "play" : "site"; $("#pageH").textContent = lx ? "Your ₹149 card" : "Your love-story website";
   p.textContent = lx ? "₹149" : "₹299";
   KSCheckout.catalog().then(c => { const pr = c.products[lx ? "play" : "site"]; if (pr) p.textContent = "₹" + pr.price; });
 }
@@ -470,7 +471,7 @@ function setEdit(id) { EDIT_ID = id; const u = new URL(location.href); u.searchP
 let CLAIM = null;
 function claimPanel() { $("#livePanel").hidden = true; KSClaim.panel($("#payPanel"), { code: CLAIM.code, getId: () => EDIT_ID, onDone: url => { CLAIM = null; ACTIVE = true; const bn = $("#ksClaimBanner"); if (bn) bn.remove(); live(url); status("Activated with your prepaid code. Your website is live ♡", "ok"); } }); }
 function checkout(mode) {
-  if (!CHECKOUT) CHECKOUT = KSCheckout.mount($("#payPanel"), { get kind() { return D && D.tpl === "loveexe" ? "play" : "site"; }, getId: () => EDIT_ID, customer: () => USER, onPaid: v => { ACTIVE = true; live(v.url); const fr = v.plan === "frameQr" || v.plan === "frameNfc"; status(fr ? "Paid. Your website is live and we'll ship your photo frame soon." : "Paid. Your website is live ♡", "ok"); } });
+  if (!CHECKOUT) CHECKOUT = KSCheckout.mount($("#payPanel"), { get kind() { return isPlay() ? "play" : "site"; }, getId: () => EDIT_ID, customer: () => USER, onPaid: v => { ACTIVE = true; live(v.url); const fr = v.plan === "frameQr" || v.plan === "frameNfc"; status(fr ? "Paid. Your website is live and we'll ship your photo frame soon." : "Paid. Your website is live ♡", "ok"); } });
   $("#payPanel").hidden = false; if (mode !== "upgrade") $("#livePanel").hidden = true;
   CHECKOUT.open(mode).then(() => $("#payPanel").scrollIntoView({ behavior: "smooth", block: "start" }));
 }
