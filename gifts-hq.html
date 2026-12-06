@@ -192,7 +192,7 @@ td:last-child,th:last-child{padding-right:0}
   var digits=function(p){return String(p||"").replace(/\D/g,"")};
   var wa=function(p,text){var d=digits(p);if(d.length===10)d="91"+d;return "https://wa.me/"+d+(text?"?text="+encodeURIComponent(text):"")};
   var KIND={site:"Love-story website",card:"Memory card"};
-  var SCENE={loveexe:"Love.exe",birthday:"Make a wish",reasons:"Reasons machine"};
+  var SCENE={loveexe:"Love.exe",birthday:"Make a wish",reasons:"Reasons machine",sorry:"37 missed calls",missyou:"Window seat",bemine:"Be mine?",coupons:"Love coupons"};
   var kname=function(x){if(x&&SCENE[x.tpl])return SCENE[x.tpl]+" card";return x&&x.product==="play"?"Scene card":KIND[x&&x.kind]||"Keepsake"};
   var STG={printing:"At the printer",stock:"In stock",shop:"With a shop",sold:"Sold directly",active:"Activated",void:"Cancelled"},ORD=["printing","stock","shop","sold","active","void"];
   var frame=function(o){return o.plan==="frameQr"||o.plan==="frameNfc"};

@@ -30,7 +30,7 @@ function catalog() {
     products: {
       card: { name: "Template", price: onSale(card, s), ...(s ? { was: card } : {}), desc: "One beautiful memory card from our designs." },
       site: { name: "Custom website", price: onSale(site, s), ...(s ? { was: site } : {}), desc: "A full page for your story: photos, videos, songs, timeline and letters." },
-      // The ₹149 scene cards (Love.exe, Make a wish, Reasons machine…): website designs priced on their own. PRICE_PLAY changes it.
+      // The ₹149 scene cards (Love.exe, Make a wish, Reasons machine, 37 missed calls, Window seat, Be mine?, Love coupons): website designs priced on their own. PRICE_PLAY changes it.
       play: { name: "Scene card", price: onSale(rupees(env.PRICE_PLAY, 149), s), ...(s ? { was: rupees(env.PRICE_PLAY, 149) } : {}), desc: "A little world they play with: one magic moment, then your photos and letter." },
       // Business pages for shops and cafes (sold by QR card, paid online by the shop). Never on sale.
       biz: { name: "Business page", price: rupees(env.PRICE_BUSINESS, 1000), desc: "A premium page for your shop: menu, photos, offers, UPI and a loyalty stamp card." }
@@ -94,7 +94,7 @@ async function addPro(memory, days, at) {
 const kindOf = memory => (memory.kind === "site" || memory.kind === "biz" ? memory.kind : "card");
 // Which product a keepsake is priced as: a Love.exe website is the ₹149 "play" card.
 // The ₹149 interactive scene cards. They are website designs priced as the "play" product; add each new scene here.
-const PLAY = ["loveexe", "birthday", "reasons", "sorry", "missyou", "bemine"];
+const PLAY = ["loveexe", "birthday", "reasons", "sorry", "missyou", "bemine", "coupons"];
 const productOf = memory => kindOf(memory) === "site" && memory.data && PLAY.includes(memory.data.tpl) ? "play" : kindOf(memory);
 
 // What this customer pays for a delivery option on this memory.

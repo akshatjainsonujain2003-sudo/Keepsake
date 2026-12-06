@@ -120,6 +120,9 @@ textarea.in{min-height:110px;resize:vertical;line-height:1.5}
 .art.wf .pol img.ph{position:absolute;left:16.4%;top:14.6%;width:67.9%;height:60.8%;object-fit:cover}
 .art.wf .pol img.edge{position:relative;width:100%}
 .art.wf .fl{position:absolute;right:-6px;top:-8px;width:44%;rotate:18deg}
+.art.cp{background:url(/assets/coupons/bg.webp) center 30%/cover}
+.art.cp .cp{width:44%;filter:drop-shadow(0 8px 10px #1f3b3344)}
+.art.cp .nw{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;background:#1F3B33;color:#FFF8EC;font:700 11px/1.3 system-ui,sans-serif}
 .art.bm{background:url(/assets/bemine/bg.webp) center 40%/cover}
 .art.bm .cp{width:44%;filter:drop-shadow(0 8px 10px #2a1a1a44)}
 .art.bm .nw{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:99px;background:#E2373F;color:#FFF4E2;font:700 11px/1.3 system-ui,sans-serif}
@@ -278,7 +281,8 @@ function openBig() {
 }
 function designs() {
   const box = $("#designs"); box.textContent = "";
-  [["bemine", '<div class="art bm"><span class="nw">New · ₹149</span><img class="cp" src="/assets/bemine/arcade.webp" alt=""></div>'],
+  [["coupons", '<div class="art cp"><span class="nw">New · ₹149</span><img class="cp" src="/assets/coupons/machine.webp" alt=""></div>'],
+   ["bemine", '<div class="art bm"><span class="nw">New · ₹149</span><img class="cp" src="/assets/bemine/arcade.webp" alt=""></div>'],
    ["missyou", '<div class="art mu"><span class="nw">New · ₹149</span><img class="cp" src="/assets/missyou/bear-wave.webp" alt=""></div>'],
    ["sorry", '<div class="art so"><span class="nw">New · ₹149</span><img class="cp" src="/assets/sorry/phone-closed.webp" alt=""></div>'],
    ["reasons", '<div class="art rs"><span class="nw">New · ₹149</span><img class="cp" src="/assets/reasons/machine.webp" alt=""></div>'],
@@ -455,7 +459,7 @@ function cover() {
   photoField($("#coverPhoto"), () => D.cover, v => D.cover = v);
 }
 // The scene cards (Love.exe and the ones after it) are ₹149; every other design is the ₹299 website.
-const PLAY = ["loveexe", "birthday", "reasons", "sorry", "missyou", "bemine"], isPlay = () => !!(D && PLAY.includes(D.tpl));
+const PLAY = ["loveexe", "birthday", "reasons", "sorry", "missyou", "bemine", "coupons"], isPlay = () => !!(D && PLAY.includes(D.tpl));
 function priceFor() {
   const lx = isPlay(), p = $("#pubPrice"); if (!p) return;
   p.dataset.price = lx ? "play" : "site"; $("#pageH").textContent = lx ? "Your ₹149 card" : "Your love-story website";
